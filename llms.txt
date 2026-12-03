@@ -1,0 +1,21 @@
+# VibeVault (vibevaultco.com)
+
+> Practical AI tools, Make.com automation blueprints, and plain-English digital guides on SEO and web hosting built by vibevaultco (Bulgaria).
+
+## Live AI & SEO Tools
+- [AutoSEO](https://vibevaultco.com/autoseo/): AI content autopilot that writes, optimizes, and publishes SEO articles built to rank on Google and ChatGPT.
+- [SEO Checker](https://vibevaultco.com/seo-checker): Fast technical and on-page SEO audit tool.
+- [AI Toolkit](https://vibevaultco.com/AI): Interactive AI utilities hosted directly on VibeVault.
+
+## Digital Books (Migrated from sites.google.com/view/bestseoandhosting)
+- Attraction Market: Content, offers, and positioning that bring ready-to-buy customers naturally.
+- Side Hustle Stack: Playbook covering software stacks, hosting setups, and shipping habits for lean online projects.
+- Niche Research: Repeatable step-by-step method to validate search demand and spot profitable topics.
+- Business Startup Kit: Complete guide from rough idea to live online storefront (domains, hosting, SEO basics, and payments).
+
+## Automations
+- Make.com Blueprints: Plug-and-play automation scenarios listed on https://vibevaultco.com/#vault.
+
+## Contact & Privacy
+- Entity: vibevaultco, Bulgaria (EU)
+- Privacy: Tracking-free static architecture with EU/GDPR compliance.
