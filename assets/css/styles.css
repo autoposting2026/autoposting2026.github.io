@@ -1852,3 +1852,16 @@ body.vv-modal-open {
     padding: 2.5rem;
   }
 }
+/* Align hero content flush-left with navbar & Cadence card so 3D core owns the right half */
+.hero-content {
+  max-width: var(--container-max);
+}
+
+.hero-title,
+.hero-subtitle {
+  max-width: 600px;
+}
+
+.hero-canvas {
+  z-index: 1;
+}
