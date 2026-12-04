@@ -1,2 +1,2 @@
-# Autoseo
-AutoSEO writes, optimizes, and posts SEO content proven to rank on Google and ChatGPT.
+# vibevaultco.com
+Practical AI tools and automations built to save you hours, not add another dashboard.
