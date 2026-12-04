@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#09090B" />
 
   <!-- Primary SEO -->
-  <title>VibeVault — Practical AI Tools, Make.com Automations &amp; Digital Guides</title>
-  <meta name="description" content="Explore practical AI tools like AutoSEO, SEO Checker, Make.com automation blueprints, and plain-English digital guides on hosting and SEO by VibeVault." />
+  <title>VibeVault — Practical AI Tools, Cadence, Automations & Digital Guides</title>
+  <meta name="description" content="Explore practical AI tools including Cadence, AutoSEO, SEO Checker, Make.com automations, and plain-English digital books by VibeVault." />
   <link rel="canonical" href="https://vibevaultco.com/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
 
@@ -15,11 +15,11 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://vibevaultco.com/" />
   <meta property="og:site_name" content="VibeVault" />
-  <meta property="og:title" content="VibeVault — Practical AI Tools, Automations &amp; Digital Guides" />
-  <meta property="og:description" content="AI tools, Make.com blueprints, and straightforward digital books built to save you hours." />
+  <meta property="og:title" content="VibeVault — Practical AI Tools, Cadence, Automations & Digital Guides" />
+  <meta property="og:description" content="AI tools, Make.com blueprints, Cadence for LinkedIn, and straightforward digital books built to save you hours." />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <!-- Fast Typography (Space Grotesk + Plus Jakarta Sans) -->
+  <!-- Fast Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -38,18 +38,23 @@
         "name": "VibeVault",
         "legalName": "vibevaultco",
         "url": "https://vibevaultco.com/",
-        "address": {
-          "@type": "PostalAddress",
-          "addressCountry": "BG"
-        }
+        "address": { "@type": "PostalAddress", "addressCountry": "BG" }
       },
       {
-        "@type": "WebSite",
-        "@id": "https://vibevaultco.com/#website",
-        "url": "https://vibevaultco.com/",
-        "name": "VibeVault",
-        "publisher": { "@id": "https://vibevaultco.com/#organization" },
-        "inLanguage": ["en", "es", "zh", "hi", "ar", "fr", "pt", "de", "ja", "bg"]
+        "@type": "Person",
+        "@id": "https://vibevaultco.com/#founder",
+        "name": "VibeVault Founder",
+        "worksFor": { "@id": "https://vibevaultco.com/#organization" },
+        "homeLocation": { "@type": "Place", "name": "Bulgaria" },
+        "knowsAbout": ["AI Tools", "SEO", "Make.com Automations", "WordPress Hosting", "Digital Publishing"]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Cadence",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "url": "https://vibevaultco.com/cadence/",
+        "description": "Brand Voice Memory Engine that writes AI LinkedIn posts that actually sound like you, built for fractional executives and boutique consultants."
       },
       {
         "@type": "SoftwareApplication",
@@ -57,15 +62,13 @@
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Web",
         "url": "https://vibevaultco.com/autoseo/",
-        "description": "AI content autopilot that writes, optimizes, and publishes SEO articles built to rank on Google and ChatGPT.",
-        "publisher": { "@id": "https://vibevaultco.com/#organization" }
+        "description": "AI content autopilot that writes, optimizes, and publishes SEO articles built to rank on Google and ChatGPT."
       }
     ]
   }
   </script>
 </head>
 <body>
-  <!-- Skip Link for Accessibility -->
   <a href="#main-content" class="skip-link" data-i18n="a11y.skip">Skip to main content</a>
 
   <!-- Sticky Glassmorphic Navigation -->
@@ -77,54 +80,42 @@
       </a>
 
       <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#cadence">Cadence</a>
         <a href="#vault" data-i18n="nav.vault">The Vault</a>
         <a href="#books" data-i18n="nav.books">Digital Books</a>
+        <a href="#resources">SEO &amp; Hosting</a>
+        <a href="#about">About</a>
         <a href="#contact" data-i18n="nav.contact">Contact</a>
       </nav>
 
       <div class="header-actions">
-        <!-- Language Switcher -->
         <div class="lang-switcher" id="lang-switcher">
-          <button
-            type="button"
-            class="lang-btn"
-            id="lang-toggle"
-            aria-haspopup="listbox"
-            aria-expanded="false"
-            aria-label="Choose language"
-          >
+          <button type="button" class="lang-btn" id="lang-toggle" aria-haspopup="listbox" aria-expanded="false" aria-label="Choose language">
             <span class="lang-globe" aria-hidden="true">🌐</span>
             <span id="current-lang-code">EN</span>
             <span class="lang-caret" aria-hidden="true">▾</span>
           </button>
-          <ul class="lang-menu" id="lang-menu" role="listbox" hidden>
-            <!-- Populated automatically by assets/js/i18n.js -->
-          </ul>
+          <ul class="lang-menu" id="lang-menu" role="listbox" hidden></ul>
         </div>
 
-        <!-- Mobile Menu Toggle -->
-        <button
-          type="button"
-          class="mobile-menu-btn"
-          id="mobile-menu-btn"
-          aria-label="Toggle navigation menu"
-          aria-expanded="false"
-        >
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
           <span></span><span></span>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Drawer -->
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation" hidden>
+      <a href="#cadence">Cadence</a>
       <a href="#vault" data-i18n="nav.vault">The Vault</a>
       <a href="#books" data-i18n="nav.books">Digital Books</a>
+      <a href="#resources">SEO &amp; Hosting</a>
+      <a href="#about">About</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
   </header>
 
   <main id="main-content">
-    <!-- HERO SECTION (Three.js Ambient Canvas mounts inside #hero-canvas) -->
+    <!-- HERO SECTION WITH KINETIC 3D CORE -->
     <section id="top" class="hero" aria-labelledby="hero-title">
       <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
       <div class="hero-glow" aria-hidden="true"></div>
@@ -142,11 +133,51 @@
           <a href="#vault" class="btn btn-primary" data-i18n="hero.ctaPrimary">Explore the Vault</a>
           <a href="#books" class="btn btn-glass" data-i18n="hero.ctaSecondary">Browse Digital Books</a>
         </div>
+
+        <!-- Animated Scroll Cue (Eliminates dead space & invites scrolling) -->
+        <a href="#cadence" class="scroll-cue" aria-label="Scroll down to featured launch">
+          <span class="scroll-mouse" aria-hidden="true"><span class="scroll-wheel"></span></span>
+          <span>Scroll to explore the 3D vault</span>
+        </a>
       </div>
     </section>
 
-    <!-- SOFTWARE, AI TOOLS & AUTOMATIONS VAULT (Populated from data/products.js) -->
-    <section id="vault" class="section" aria-labelledby="vault-heading">
+    <!-- FEATURED LAUNCH SPOTLIGHT: CADENCE (/cadence/) -->
+    <section id="cadence" class="section section-cadence reveal-on-scroll" aria-labelledby="cadence-heading">
+      <div class="container">
+        <div class="cadence-card" data-tilt data-tilt-max="5" data-tilt-glare="true" data-tilt-max-glare="0.14">
+          <div class="cadence-top-ribbon">
+            <span class="cadence-dot" aria-hidden="true"></span>
+            <span>Founding Member Pre-Order · Limited to 20 Executives (14 left) · 100% refundable before launch</span>
+          </div>
+
+          <div class="cadence-grid">
+            <div class="cadence-copy">
+              <span class="cadence-kicker">FOR FRACTIONAL EXECUTIVES &amp; BOUTIQUE CONSULTANTS · COHORT #1</span>
+              <h2 id="cadence-heading" class="cadence-title">
+                Cadence — AI LinkedIn posts that <em>actually sound like you.</em>
+              </h2>
+              <p class="cadence-lead">
+                Stop spending hours fighting ChatGPT to strip out generic "LinkedIn-speak." Our Brand Voice Memory Engine studies your past posts and memos so every draft reads like you wrote it yourself.
+              </p>
+            </div>
+
+            <div class="cadence-offer">
+              <div class="cadence-price-box">
+                <span class="cadence-price-main">€24.50<span>/mo</span></span>
+                <span class="cadence-price-sub">Locked for life · 50% off €49/mo</span>
+              </div>
+              <a href="/cadence/" class="btn btn-cadence">
+                Reserve Founding Spot <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOFTWARE, AI TOOLS & AUTOMATIONS VAULT -->
+    <section id="vault" class="section reveal-on-scroll" aria-labelledby="vault-heading">
       <div class="container">
         <div class="section-header">
           <div>
@@ -154,7 +185,6 @@
             <h2 id="vault-heading" class="section-title" data-i18n="vault.title">Inside the Vault</h2>
           </div>
 
-          <!-- Filter Pills -->
           <div class="filter-bar" role="tablist" aria-label="Filter products">
             <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true" data-i18n="filter.all">All</button>
             <button type="button" class="filter-pill" data-filter="ai-tool" role="tab" aria-selected="false" data-i18n="filter.ai">AI Tools</button>
@@ -162,15 +192,12 @@
           </div>
         </div>
 
-        <!-- 3D Tilt Cards Grid -->
-        <div id="products-grid" class="bento-grid" aria-live="polite">
-          <!-- Automatically generated from data/products.js -->
-        </div>
+        <div id="products-grid" class="bento-grid" aria-live="polite"></div>
       </div>
     </section>
 
-    <!-- DIGITAL BOOKS SECTION (3D Standing Bookshelf populated from data/products.js) -->
-    <section id="books" class="section section-books" aria-labelledby="books-heading">
+    <!-- DIGITAL BOOKS SECTION (3D Standing Bookshelf) -->
+    <section id="books" class="section section-books reveal-on-scroll" aria-labelledby="books-heading">
       <div class="container">
         <div class="section-header section-header-stacked">
           <span class="section-kicker kicker-amber" data-i18n="books.kicker">Digital Library</span>
@@ -182,14 +209,67 @@
           </p>
         </div>
 
-        <div id="books-grid" class="bookshelf-grid" aria-live="polite">
-          <!-- Automatically generated 3D standing books from data/products.js -->
+        <div id="books-grid" class="bookshelf-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- BEST SEO, HOSTING & EXTENDED LIBRARY HUB -->
+    <section id="resources" class="section reveal-on-scroll" aria-labelledby="resources-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker kicker-mint">Partner Site &amp; Full Catalog</span>
+            <h2 id="resources-heading" class="section-title">Best SEO, Hosting &amp; More Books</h2>
+            <p class="section-lead">
+              Looking for verified WordPress hosting deals, SEO articles, or my wider collection of health, self-help, and kids' books? Everything on my companion resource site is linked below.
+            </p>
+          </div>
+          <a href="https://sites.google.com/view/bestseoandhosting/" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm">
+            Open Best SEO &amp; Hosting <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div id="resources-grid" class="resources-grid"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT ME SECTION -->
+    <section id="about" class="section section-about reveal-on-scroll" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="about-card">
+          <div class="about-copy">
+            <span class="section-kicker">About Me</span>
+            <h2 id="about-heading" class="section-title">
+              Built by one person who got tired of overcomplicated tools.
+            </h2>
+            <p class="section-lead">
+              Hi—I'm the solo creator behind VibeVault, working out of Bulgaria. Almost everything on this site started the same way: I ran into a repetitive problem, got frustrated with bloated software or recycled advice, and built a simpler fix myself.
+            </p>
+            <p class="about-body">
+              That's how tools like <strong>AutoSEO</strong>, <strong>Cadence</strong>, and my <strong>Make.com</strong> automations came to life—and why I also publish straightforward guides covering WordPress hosting, SEO, personal growth, health, and kids' learning books. No giant agency layers and no hidden trackers—just practical tools and reads you can put to work today.
+            </p>
+          </div>
+
+          <div class="about-pillars">
+            <div class="pillar-item">
+              <span class="pillar-label">Location</span>
+              <strong>Bulgaria (EU)</strong>
+            </div>
+            <div class="pillar-item">
+              <span class="pillar-label">Focus</span>
+              <strong>AI Tools, SEO &amp; Make.com</strong>
+            </div>
+            <div class="pillar-item">
+              <span class="pillar-label">Support</span>
+              <strong>Direct human replies by email</strong>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- EMAIL-ONLY 3D CONTACT VAULT -->
-    <section id="contact" class="section section-contact" aria-labelledby="contact-heading">
+    <section id="contact" class="section section-contact reveal-on-scroll" aria-labelledby="contact-heading">
       <div class="container contact-layout">
         <div class="contact-copy">
           <span class="section-kicker kicker-mint" data-i18n="contact.kicker">Direct Line</span>
@@ -201,7 +281,6 @@
           </p>
         </div>
 
-        <!-- 3D Holographic Contact Pass -->
         <div class="contact-stage">
           <div id="contact-pass" class="contact-pass" data-tilt data-tilt-max="12" data-tilt-glare="true" data-tilt-max-glare="0.25">
             <div class="pass-sheen" aria-hidden="true"></div>
@@ -215,7 +294,6 @@
 
             <div class="pass-body">
               <p class="pass-label" data-i18n="contact.emailLabel">Direct Email</p>
-              <!-- Populated via JS in hero-3d.js to block basic spam scrapers -->
               <p id="contact-email-display" class="pass-email">Loading secure address…</p>
             </div>
 
@@ -229,7 +307,6 @@
     </section>
   </main>
 
-  <!-- FOOTER WITH GDPR & PRIVACY CONTROLS -->
   <footer class="site-footer" role="contentinfo">
     <div class="container footer-inner">
       <div class="footer-brand">
@@ -248,11 +325,9 @@
     </div>
   </footer>
 
-  <!-- GDPR Banner & Privacy Policy Modal Mount Points -->
   <div id="gdpr-banner-root"></div>
   <div id="privacy-modal-root"></div>
 
-  <!-- Modular ES Scripts -->
   <script type="module" src="assets/js/main.js"></script>
   <script type="module" src="assets/js/hero-3d.js"></script>
   <script type="module" src="assets/js/i18n.js"></script>
