@@ -1,17 +1,9 @@
 /**
  * ============================================================================
- * VIBEVAULT PRODUCT CATALOG (data/products.js)
+ * VIBEVAULT PRODUCT & RESOURCE CATALOG (data/products.js)
  * ============================================================================
- * Edit ONLY this file on GitHub to add, update, or remove products and books.
- *
- * Categories:
- *   "ai-tool"    -> Renders in "Inside the Vault" with a Mint badge
- *   "automation" -> Renders in "Inside the Vault" with an Indigo badge
- *   "book"       -> Renders in the 3D Standing Bookshelf with an Amber accent
- *
- * Cover Images:
- *   Leave `image: ""` to automatically generate a clean 3D cover with CSS,
- *   or add a path like "assets/images/my-cover.webp" to show custom artwork.
+ * Edit ONLY this file on GitHub to add, update, or remove products, books,
+ * and Best SEO & Hosting resource collections.
  * ============================================================================
  */
 
@@ -19,6 +11,23 @@ export const PRODUCTS = [
   // --------------------------------------------------------------------------
   // AI TOOLS (Hosted directly on vibevaultco.com)
   // --------------------------------------------------------------------------
+  {
+    id: "cadence",
+    category: "ai-tool",
+    badge: "Cohort #1 Pre-Order",
+    image: "",
+    price: "€24.50 / mo",
+    link: "/cadence/",
+    external: false,
+    translations: {
+      en: {
+        title: "Cadence",
+        description:
+          "AI LinkedIn posts that actually sound like you. Built for fractional executives and boutique consultants using a Brand Voice Memory Engine.",
+        cta: "Reserve Spot"
+      }
+    }
+  },
   {
     id: "autoseo",
     category: "ai-tool",
@@ -56,23 +65,23 @@ export const PRODUCTS = [
   {
     id: "ai-hub",
     category: "ai-tool",
-    badge: "AI Workspace",
+    badge: "AI Suite",
     image: "",
-    price: "Free",
+    price: "Check Prices",
     link: "/AI",
     external: false,
     translations: {
       en: {
         title: "VibeVault AI Tools",
         description:
-          "A growing shelf of small, focused AI helpers built to handle repetitive writing, planning, and research tasks.",
-        cta: "Launch Tools"
+          "A growing collection of focused AI tools built to handle writing, planning, and everyday business workflows.",
+        cta: "Check Prices"
       }
     }
   },
 
   // --------------------------------------------------------------------------
-  // MAKE.COM AUTOMATIONS (Paste your Make.com blueprint links right here)
+  // MAKE.COM AUTOMATIONS
   // --------------------------------------------------------------------------
   {
     id: "make-blueprint-starter",
@@ -93,19 +102,16 @@ export const PRODUCTS = [
   },
 
   // --------------------------------------------------------------------------
-  // DIGITAL BOOKS (Migrated from sites.google.com/view/bestseoandhosting)
-  // Double-check that each Stripe URL matches the right book in your Stripe dashboard.
+  // DIGITAL BOOKS (Books for Online Success — Direct Stripe Checkouts)
   // --------------------------------------------------------------------------
   {
     id: "book-attraction-market",
     category: "book",
     badge: "Digital Guide · PDF",
-    accent: "indigo", // "indigo" | "mint" | "amber" | "violet"
+    accent: "indigo",
     image: "",
-    price: "Instant Download", // Replace with exact price e.g. "€19"
+    price: "Instant Download",
     link: "https://buy.stripe.com/8wM3eM8Z5fZPeTCeVs",
-    infoLink:
-      "https://sites.google.com/view/bestseoandhosting/books-for-online-success/attraction-market",
     external: true,
     translations: {
       en: {
@@ -123,10 +129,8 @@ export const PRODUCTS = [
     badge: "Digital Guide · PDF",
     accent: "mint",
     image: "",
-    price: "Instant Download", // Replace with exact price e.g. "€19"
+    price: "Instant Download",
     link: "https://buy.stripe.com/fZe8z64IP14V6n65kC",
-    infoLink:
-      "https://sites.google.com/view/bestseoandhosting/books-for-online-success/side-hustle-stack",
     external: true,
     translations: {
       en: {
@@ -144,10 +148,8 @@ export const PRODUCTS = [
     badge: "Digital Guide · PDF",
     accent: "amber",
     image: "",
-    price: "Instant Download", // Replace with exact price e.g. "€19"
+    price: "Instant Download",
     link: "https://buy.stripe.com/4gwcPma39cNDfXG7sN",
-    infoLink:
-      "https://sites.google.com/view/bestseoandhosting/books-for-online-success/niche-research",
     external: true,
     translations: {
       en: {
@@ -165,10 +167,8 @@ export const PRODUCTS = [
     badge: "Digital Guide · PDF",
     accent: "violet",
     image: "",
-    price: "Instant Download", // Replace with exact price e.g. "€29"
+    price: "Instant Download",
     link: "https://buy.stripe.com/dR67v24IP00R8veeV7",
-    infoLink:
-      "https://sites.google.com/view/bestseoandhosting/books-for-online-success/business-startup-kit",
     external: true,
     translations: {
       en: {
@@ -179,5 +179,53 @@ export const PRODUCTS = [
         cta: "Get the Kit"
       }
     }
+  }
+];
+
+/**
+ * ============================================================================
+ * BEST SEO & HOSTING HUB COLLECTIONS (sites.google.com/view/bestseoandhosting/)
+ * ============================================================================
+ */
+export const RESOURCES = [
+  {
+    id: "res-hosting-wp",
+    tag: "Hosting & WordPress",
+    title: "Best SEO, WordPress & Hosting Deals",
+    description:
+      "Curated hosting offers (including GreenGeeks), WordPress setup guides, and blog posts built to help you launch fast without overpaying.",
+    highlights: ["Verified Hosting Deals", "WordPress Guides", "SEO Blog"],
+    link: "https://sites.google.com/view/bestseoandhosting/",
+    cta: "Visit Hub"
+  },
+  {
+    id: "res-health",
+    tag: "Books for Health",
+    title: "Health & Nutrition Guides",
+    description:
+      "Practical eating plans and straightforward fitness books—including free meal plans you can start using right away.",
+    highlights: ["FREE Meal Plans", "Lose Your Belly Diet", "Diet Plan Secrets"],
+    link: "https://sites.google.com/view/bestseoandhosting/",
+    cta: "Explore Health Books"
+  },
+  {
+    id: "res-self-help",
+    tag: "Books for Self Help",
+    title: "Mindset & Personal Growth",
+    description:
+      "Actionable reads focused on clarity, daily momentum, and following through on the goals you keep putting off.",
+    highlights: ["Make It Happen", "Law of Attraction", "Your True Potential"],
+    link: "https://sites.google.com/view/bestseoandhosting/",
+    cta: "Explore Self Help"
+  },
+  {
+    id: "res-kids",
+    tag: "Books for Kids · Amazon KDP",
+    title: "Kids' Learning & Activity Books",
+    description:
+      "Playful early-learning books published for young readers and families looking for screen-free fun.",
+    highlights: ["Amazon KDP", "Learning made Fun", "A-Z Adventure"],
+    link: "https://sites.google.com/view/bestseoandhosting/",
+    cta: "Explore Kids Books"
   }
 ];
