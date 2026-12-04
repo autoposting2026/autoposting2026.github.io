@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * VIBEVAULT STEP 3 — Three.js Ambient Node Field + 3D Contact Pass
+ * VIBEVAULT — Upgraded Kinetic 3D Hero Core + Scroll Reveal + Contact Pass
  * File: assets/js/hero-3d.js
  * ============================================================================
  */
@@ -8,21 +8,21 @@
 const THREE_CDN =
   "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
 
+/* ============================================================================
+   PART A: Kinetic 3D Sculpture (TorusKnot Core + Dual Orbital Rings + Vortex)
+   ============================================================================ */
 async function initHero3D() {
   const canvas = document.getElementById("hero-canvas");
   const heroSection = document.getElementById("top");
   if (!canvas || !heroSection) return;
 
-  const prefersReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-  if (prefersReducedMotion) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   let THREE;
   try {
     THREE = await import(THREE_CDN);
   } catch (err) {
-    console.warn("VibeVault 3D: Three.js failed to load, falling back to CSS glow.", err);
+    console.warn("VibeVault 3D: Three.js failed to load.", err);
     return;
   }
 
@@ -44,117 +44,126 @@ async function initHero3D() {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(
-    52,
+    50,
     heroSection.clientWidth / Math.max(heroSection.clientHeight, 1),
     0.1,
     100
   );
-  camera.position.z = isMobile ? 16 : 14;
+  camera.position.z = isMobile ? 14.5 : 12.5;
 
   const worldGroup = new THREE.Group();
   scene.add(worldGroup);
 
-  const coreGeo = new THREE.IcosahedronGeometry(isMobile ? 2.1 : 2.6, 1);
-  const coreWire = new THREE.WireframeGeometry(coreGeo);
-  const coreMat = new THREE.LineBasicMaterial({
-    color: 0x6366f1,
-    transparent: true,
-    opacity: 0.24
-  });
-  const coreMesh = new THREE.LineSegments(coreWire, coreMat);
-  coreMesh.position.set(isMobile ? 0 : 4.2, isMobile ? 1.1 : 0.2, -1.5);
-  worldGroup.add(coreMesh);
+  // Focal Kinetic Sculpture Group (sits beside copy on desktop, softly centered on mobile)
+  const coreGroup = new THREE.Group();
+  coreGroup.position.set(isMobile ? 0 : 4.2, isMobile ? 0.6 : 0.15, -0.5);
+  worldGroup.add(coreGroup);
 
-  const innerGeo = new THREE.OctahedronGeometry(isMobile ? 1.05 : 1.35, 0);
-  const innerWire = new THREE.WireframeGeometry(innerGeo);
-  const innerMat = new THREE.LineBasicMaterial({
+  // 1. Sculptural Wireframe TorusKnot (Electric Indigo)
+  const knotGeo = new THREE.TorusKnotGeometry(
+    isMobile ? 1.65 : 2.15,
+    isMobile ? 0.42 : 0.54,
+    isMobile ? 84 : 128,
+    16,
+    2,
+    3
+  );
+  const knotWireMat = new THREE.MeshBasicMaterial({
+    color: 0x6366f1,
+    wireframe: true,
+    transparent: true,
+    opacity: isMobile ? 0.28 : 0.42
+  });
+  const knotMesh = new THREE.Mesh(knotGeo, knotWireMat);
+  coreGroup.add(knotMesh);
+
+  // 2. Inner Glowing Particle Shell tracing the TorusKnot vertices (Cyber Mint)
+  const knotPointsMat = new THREE.PointsMaterial({
+    color: 0x2dd4bf,
+    size: isMobile ? 0.055 : 0.06,
+    transparent: true,
+    opacity: 0.72
+  });
+  const knotPoints = new THREE.Points(knotGeo, knotPointsMat);
+  knotPoints.scale.setScalar(1.03);
+  coreGroup.add(knotPoints);
+
+  // 3. Dual Tilted Orbital Gyro Rings
+  const ringGeo1 = new THREE.TorusGeometry(isMobile ? 2.85 : 3.55, 0.022, 12, 90);
+  const ringMat1 = new THREE.MeshBasicMaterial({
     color: 0x2dd4bf,
     transparent: true,
-    opacity: 0.35
+    opacity: 0.45
   });
-  const innerMesh = new THREE.LineSegments(innerWire, innerMat);
-  coreMesh.add(innerMesh);
+  const ring1 = new THREE.Mesh(ringGeo1, ringMat1);
+  ring1.rotation.x = Math.PI / 2.6;
+  coreGroup.add(ring1);
 
-  const nodeCount = isMobile ? 34 : 62;
-  const spreadX = isMobile ? 14 : 22;
-  const spreadY = isMobile ? 11 : 12;
-  const spreadZ = 8;
-  const maxLinkDist = isMobile ? 3.2 : 3.6;
+  const ringGeo2 = new THREE.TorusGeometry(isMobile ? 3.25 : 4.05, 0.018, 12, 90);
+  const ringMat2 = new THREE.MeshBasicMaterial({
+    color: 0xf59e0b, // Warm Amber accent linking books & software
+    transparent: true,
+    opacity: 0.28
+  });
+  const ring2 = new THREE.Mesh(ringGeo2, ringMat2);
+  ring2.rotation.y = Math.PI / 3;
+  ring2.rotation.x = -Math.PI / 4;
+  coreGroup.add(ring2);
 
-  const positions = new Float32Array(nodeCount * 3);
-  const colors = new Float32Array(nodeCount * 3);
-  const velocities = [];
+  // 4. Ambient 3D Particle Vortex Field
+  const starCount = isMobile ? 120 : 240;
+  const starPositions = new Float32Array(starCount * 3);
+  const starColors = new Float32Array(starCount * 3);
+  const cIndigo = new THREE.Color(0x818cf8);
+  const cMint = new THREE.Color(0x2dd4bf);
+  const cSnow = new THREE.Color(0xf8fafc);
 
-  const colorIndigo = new THREE.Color(0x6366f1);
-  const colorMint = new THREE.Color(0x2dd4bf);
-  const colorSnow = new THREE.Color(0xcbd5e1);
-
-  for (let i = 0; i < nodeCount; i++) {
+  for (let i = 0; i < starCount; i++) {
     const i3 = i * 3;
-    positions[i3] = (Math.random() - 0.5) * spreadX;
-    positions[i3 + 1] = (Math.random() - 0.5) * spreadY;
-    positions[i3 + 2] = (Math.random() - 0.5) * spreadZ - 1;
+    const radius = 3.5 + Math.random() * (isMobile ? 9 : 13);
+    const angle = Math.random() * Math.PI * 2;
+    starPositions[i3] = Math.cos(angle) * radius;
+    starPositions[i3 + 1] = (Math.random() - 0.5) * 12;
+    starPositions[i3 + 2] = Math.sin(angle) * radius - 3;
 
-    velocities.push({
-      x: (Math.random() - 0.5) * 0.008,
-      y: (Math.random() - 0.5) * 0.008,
-      z: (Math.random() - 0.5) * 0.004
-    });
-
-    const chosen = i % 3 === 0 ? colorMint : i % 3 === 1 ? colorIndigo : colorSnow;
-    colors[i3] = chosen.r;
-    colors[i3 + 1] = chosen.g;
-    colors[i3 + 2] = chosen.b;
+    const c = i % 3 === 0 ? cMint : i % 3 === 1 ? cIndigo : cSnow;
+    starColors[i3] = c.r;
+    starColors[i3 + 1] = c.g;
+    starColors[i3 + 2] = c.b;
   }
 
-  const pointsGeo = new THREE.BufferGeometry();
-  pointsGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-  pointsGeo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+  const starsGeo = new THREE.BufferGeometry();
+  starsGeo.setAttribute("position", new THREE.BufferAttribute(starPositions, 3));
+  starsGeo.setAttribute("color", new THREE.BufferAttribute(starColors, 3));
 
-  const pointsMat = new THREE.PointsMaterial({
-    size: isMobile ? 0.14 : 0.12,
+  const starsMat = new THREE.PointsMaterial({
+    size: isMobile ? 0.08 : 0.075,
     vertexColors: true,
     transparent: true,
-    opacity: 0.85
+    opacity: 0.78
   });
+  const starsMesh = new THREE.Points(starsGeo, starsMat);
+  worldGroup.add(starsMesh);
 
-  const nodesMesh = new THREE.Points(pointsGeo, pointsMat);
-  worldGroup.add(nodesMesh);
-
-  const maxConnections = (nodeCount * (nodeCount - 1)) / 2;
-  const linePositions = new Float32Array(maxConnections * 6);
-  const lineGeo = new THREE.BufferGeometry();
-  lineGeo.setAttribute(
-    "position",
-    new THREE.BufferAttribute(linePositions, 3).setUsage(THREE.DynamicDrawUsage)
-  );
-
-  const lineMat = new THREE.LineBasicMaterial({
-    color: 0x6366f1,
-    transparent: true,
-    opacity: 0.17
-  });
-
-  const linksMesh = new THREE.LineSegments(lineGeo, lineMat);
-  worldGroup.add(linksMesh);
-
-  const pointer = { targetX: 0, targetY: 0, currentX: 0, currentY: 0 };
+  // Interactive Pointer + Scroll Physics
+  const pointer = { tx: 0, ty: 0, cx: 0, cy: 0 };
+  let targetScroll = 0;
+  let currentScroll = 0;
 
   window.addEventListener(
     "pointermove",
     (e) => {
       if (e.pointerType !== "mouse") return;
-      pointer.targetX = (e.clientX / window.innerWidth - 0.5) * 2;
-      pointer.targetY = (e.clientY / window.innerHeight - 0.5) * 2;
+      pointer.tx = (e.clientX / window.innerWidth - 0.5) * 2;
+      pointer.ty = (e.clientY / window.innerHeight - 0.5) * 2;
     },
     { passive: true }
   );
 
-  let scrollOffset = 0;
   window.addEventListener(
     "scroll",
     () => {
-      scrollOffset = Math.min(window.scrollY / 600, 1);
+      targetScroll = Math.min(window.scrollY / 500, 1.4);
     },
     { passive: true }
   );
@@ -168,6 +177,7 @@ async function initHero3D() {
   }
   window.addEventListener("resize", handleResize, { passive: true });
 
+  // Pause WebGL when off-screen or tab hidden
   let isHeroVisible = true;
   let animFrameId = null;
 
@@ -188,6 +198,8 @@ async function initHero3D() {
     }
   });
 
+  const clock = new THREE.Clock();
+
   function animate() {
     if (!isHeroVisible || document.hidden) {
       animFrameId = null;
@@ -195,65 +207,30 @@ async function initHero3D() {
     }
 
     animFrameId = requestAnimationFrame(animate);
+    const t = clock.getElapsedTime();
 
-    pointer.currentX += (pointer.targetX - pointer.currentX) * 0.04;
-    pointer.currentY += (pointer.targetY - pointer.currentY) * 0.04;
+    pointer.cx += (pointer.tx - pointer.cx) * 0.05;
+    pointer.cy += (pointer.ty - pointer.cy) * 0.05;
+    currentScroll += (targetScroll - currentScroll) * 0.08;
 
-    worldGroup.rotation.y = pointer.currentX * 0.14;
-    worldGroup.rotation.x = pointer.currentY * 0.09 + scrollOffset * 0.18;
+    // Gentle floating breath + scroll zoom
+    coreGroup.position.y = (isMobile ? 0.6 : 0.15) + Math.sin(t * 1.15) * 0.22 - currentScroll * 1.2;
+    const scaleBoost = 1 + currentScroll * 0.18;
+    coreGroup.scale.setScalar(scaleBoost);
 
-    coreMesh.rotation.y += 0.0022;
-    coreMesh.rotation.x += 0.0011;
-    innerMesh.rotation.y -= 0.0045;
-    innerMesh.rotation.z += 0.002;
+    // Kinetic rotation that speeds up smoothly as you scroll
+    const spinBoost = 1 + currentScroll * 2.2;
+    knotMesh.rotation.x = t * 0.26 * spinBoost + pointer.cy * 0.35;
+    knotMesh.rotation.y = t * 0.38 * spinBoost + pointer.cx * 0.45;
+    knotPoints.rotation.copy(knotMesh.rotation);
 
-    const halfX = spreadX / 2;
-    const halfY = spreadY / 2;
-    const halfZ = spreadZ / 2;
+    ring1.rotation.z = t * 0.42;
+    ring1.rotation.y = pointer.cx * 0.5;
+    ring2.rotation.z = -t * 0.28;
+    ring2.rotation.x = -Math.PI / 4 + pointer.cy * 0.4;
 
-    for (let i = 0; i < nodeCount; i++) {
-      const i3 = i * 3;
-      const v = velocities[i];
-
-      positions[i3] += v.x;
-      positions[i3 + 1] += v.y;
-      positions[i3 + 2] += v.z;
-
-      if (positions[i3] > halfX || positions[i3] < -halfX) v.x *= -1;
-      if (positions[i3 + 1] > halfY || positions[i3 + 1] < -halfY) v.y *= -1;
-      if (positions[i3 + 2] > halfZ - 1 || positions[i3 + 2] < -halfZ - 1) v.z *= -1;
-    }
-    pointsGeo.attributes.position.needsUpdate = true;
-
-    let vertexIndex = 0;
-    const maxDistSq = maxLinkDist * maxLinkDist;
-
-    for (let i = 0; i < nodeCount; i++) {
-      const i3 = i * 3;
-      const ax = positions[i3];
-      const ay = positions[i3 + 1];
-      const az = positions[i3 + 2];
-
-      for (let j = i + 1; j < nodeCount; j++) {
-        const j3 = j * 3;
-        const dx = ax - positions[j3];
-        const dy = ay - positions[j3 + 1];
-        const dz = az - positions[j3 + 2];
-        const distSq = dx * dx + dy * dy + dz * dz;
-
-        if (distSq < maxDistSq) {
-          linePositions[vertexIndex++] = ax;
-          linePositions[vertexIndex++] = ay;
-          linePositions[vertexIndex++] = az;
-          linePositions[vertexIndex++] = positions[j3];
-          linePositions[vertexIndex++] = positions[j3 + 1];
-          linePositions[vertexIndex++] = positions[j3 + 2];
-        }
-      }
-    }
-
-    lineGeo.setDrawRange(0, vertexIndex / 3);
-    lineGeo.attributes.position.needsUpdate = true;
+    starsMesh.rotation.y = t * 0.045 + pointer.cx * 0.12;
+    starsMesh.rotation.x = pointer.cy * 0.08 + currentScroll * 0.25;
 
     renderer.render(scene, camera);
   }
@@ -261,11 +238,42 @@ async function initHero3D() {
   animFrameId = requestAnimationFrame(animate);
 }
 
+/* ============================================================================
+   PART B: Smooth 3D Scroll Reveal for Sections
+   ============================================================================ */
+function initScrollReveal() {
+  const targets = document.querySelectorAll(".reveal-on-scroll");
+  if (targets.length === 0) return;
+
+  if (
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    !("IntersectionObserver" in window)
+  ) {
+    targets.forEach((el) => el.classList.add("is-visible"));
+    return;
+  }
+
+  const revealObserver = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          obs.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
+  );
+
+  targets.forEach((el) => revealObserver.observe(el));
+}
+
+/* ============================================================================
+   PART C: Spam-Protected 3D Holographic Contact Pass
+   ============================================================================ */
 function getProtectedEmail() {
-  const userCodes = [111, 102, 102, 105, 99, 101, 46, 108, 108, 116, 100];
-  const domainCodes = [103, 109, 97, 105, 108, 46, 99, 111, 109];
-  const user = String.fromCharCode(...userCodes);
-  const domain = String.fromCharCode(...domainCodes);
+  const user = String.fromCharCode(111, 102, 102, 105, 99, 101, 46, 108, 108, 116, 100);
+  const domain = String.fromCharCode(103, 109, 97, 105, 108, 46, 99, 111, 109);
   return `${user}@${domain}`;
 }
 
@@ -278,7 +286,6 @@ async function copyTextSafe(text) {
       // Fallback below
     }
   }
-
   const helper = document.createElement("textarea");
   helper.value = text;
   helper.setAttribute("readonly", "");
@@ -286,7 +293,6 @@ async function copyTextSafe(text) {
   helper.style.opacity = "0";
   document.body.appendChild(helper);
   helper.select();
-
   let ok = false;
   try {
     ok = document.execCommand("copy");
@@ -306,10 +312,8 @@ function initContactPass() {
   if (!passEl || !emailDisplay || !mailtoBtn || !copyBtn) return;
 
   const email = getProtectedEmail();
-  const subject = encodeURIComponent("Hello VibeVault");
-
   emailDisplay.textContent = email;
-  mailtoBtn.setAttribute("href", `mailto:${email}?subject=${subject}`);
+  mailtoBtn.setAttribute("href", `mailto:${email}?subject=${encodeURIComponent("Hello VibeVault")}`);
 
   passEl.addEventListener("pointermove", (e) => {
     const rect = passEl.getBoundingClientRect();
@@ -332,9 +336,7 @@ function initContactPass() {
     if (!copyBtn.dataset.originalLabel) {
       copyBtn.dataset.originalLabel = copyBtn.textContent.trim();
     }
-
-    const copiedText = copyBtn.dataset.copiedLabel || "Copied ✓";
-    copyBtn.textContent = copiedText;
+    copyBtn.textContent = copyBtn.dataset.copiedLabel || "Copied ✓";
     copyBtn.classList.add("is-copied");
     passEl.classList.add("is-copied");
 
@@ -354,5 +356,6 @@ function initContactPass() {
 
 document.addEventListener("DOMContentLoaded", () => {
   initHero3D();
+  initScrollReveal();
   initContactPass();
 });
