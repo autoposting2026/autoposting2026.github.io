@@ -1,4 +1,4 @@
-import { PRODUCTS } from "../../data/products.js";
+import { PRODUCTS, RESOURCES } from "../../data/products.js";
 
 const VANILLA_TILT_CDN =
   "https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js";
@@ -232,7 +232,32 @@ function injectCatalogSchema() {
   });
   document.head.appendChild(script);
 }
+function renderResources() {
+  const grid = document.getElementById("resources-grid");
+  if (!grid || !Array.isArray(RESOURCES)) return;
 
+  grid.innerHTML = RESOURCES.map(
+    (item) => `
+      <article class="resource-card">
+        <div class="card-depth-layer">
+          <span class="card-badge badge-ai">${escapeHTML(item.tag)}</span>
+          <h3 class="card-title">${escapeHTML(item.title)}</h3>
+          <p class="card-desc">${escapeHTML(item.description)}</p>
+          <ul class="resource-tags">
+            ${item.highlights.map((h) => `<li>${escapeHTML(h)}</li>`).join("")}
+          </ul>
+        </div>
+        <div class="card-footer card-depth-layer">
+          <a href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm">
+            ${escapeHTML(item.cta)} <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+    `
+  ).join("");
+
+  initTiltElements("#resources-grid .resource-card");
+}
 function bindUIEvents() {
   const filterButtons = document.querySelectorAll(".filter-pill");
   filterButtons.forEach((btn) => {
@@ -283,4 +308,12 @@ document.addEventListener("DOMContentLoaded", () => {
   renderVaultGrid();
   renderBookshelf();
   injectCatalogSchema();
+});
+document.addEventListener("DOMContentLoaded", () => {
+  bindUIEvents();
+  renderVaultGrid();
+  renderBookshelf();
+  renderResources();
+  injectCatalogSchema();
+  initTiltElements(".cadence-card, #contact-pass");
 });
