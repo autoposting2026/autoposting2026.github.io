@@ -1297,3 +1297,285 @@ body.vv-modal-open {
     animation-duration: 0.01ms !important;
   }
 }
+/* ==========================================================================
+   VibeVault Visual Upgrade: Tighter Hero, Scroll Cue, Cadence, Resources & About
+   ========================================================================== */
+
+/* 1. Fix the empty gap below "Browse Digital Books" */
+.hero {
+  min-height: auto;
+  padding: 4.25rem 0 2.75rem;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.section {
+  padding: 3.5rem 0;
+}
+
+/* 2. Animated Scroll-Down Cue */
+.scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 2.25rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.scroll-cue:hover {
+  color: var(--accent-mint);
+  transform: translateY(2px);
+}
+
+.scroll-mouse {
+  width: 22px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(45, 212, 191, 0.55);
+  display: flex;
+  justify-content: center;
+  padding-top: 6px;
+}
+
+.scroll-wheel {
+  width: 3px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--accent-mint);
+  animation: vvScrollWheel 1.8s ease-in-out infinite;
+}
+
+@keyframes vvScrollWheel {
+  0%   { opacity: 1; transform: translateY(0); }
+  70%  { opacity: 0.2; transform: translateY(10px); }
+  100% { opacity: 0; transform: translateY(12px); }
+}
+
+/* 3. Smooth 3D Scroll Reveal */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(28px) scale(0.985);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* 4. Cadence Spotlight Card (Forest Emerald & Cream Accent on Dark Glass) */
+.section-cadence {
+  padding-top: 1.25rem;
+  padding-bottom: 2.5rem;
+}
+
+.cadence-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: linear-gradient(145deg, rgba(16, 61, 46, 0.55), rgba(18, 22, 24, 0.92) 60%);
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  transform-style: preserve-3d;
+}
+
+.cadence-top-ribbon {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.7rem 1.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #ECFDF5;
+  background: rgba(15, 76, 56, 0.75);
+  border-bottom: 1px solid rgba(52, 211, 153, 0.2);
+}
+
+.cadence-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #FBBF24;
+  flex-shrink: 0;
+}
+
+.cadence-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  padding: 1.85rem 1.5rem;
+  align-items: center;
+}
+
+.cadence-kicker {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #FCD34D;
+  margin-bottom: 0.65rem;
+}
+
+.cadence-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 3vw, 2.2rem);
+  line-height: 1.15;
+  margin-bottom: 0.75rem;
+}
+
+.cadence-title em {
+  color: #6EE7B7;
+  font-style: italic;
+}
+
+.cadence-lead {
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+  max-width: 58ch;
+}
+
+.cadence-offer {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.35rem;
+  border-radius: var(--radius-md);
+  background: rgba(9, 9, 11, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cadence-price-main {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.cadence-price-main span {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.cadence-price-sub {
+  font-size: 0.82rem;
+  color: #6EE7B7;
+}
+
+.btn-cadence {
+  background: linear-gradient(135deg, #10B981, #047857);
+  color: #fff;
+  box-shadow: 0 8px 26px rgba(16, 185, 129, 0.3);
+}
+
+.btn-cadence:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(16, 185, 129, 0.45);
+}
+
+/* 5. Best SEO & Hosting Resource Grid */
+.resources-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.4rem;
+}
+
+.resource-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.55rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  transform-style: preserve-3d;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.resource-card:hover {
+  border-color: rgba(45, 212, 191, 0.35);
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.42);
+}
+
+.resource-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.35rem;
+}
+
+.resource-tags li {
+  font-size: 0.76rem;
+  padding: 0.26rem 0.65rem;
+  border-radius: 999px;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+}
+
+/* 6. About Me Card */
+.about-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding: 2rem 1.75rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(20, 20, 25, 0.85) 60%);
+  border: 1px solid var(--border-subtle);
+}
+
+.about-body {
+  color: var(--text-secondary);
+  margin-top: 1rem;
+  font-size: 0.98rem;
+  max-width: 66ch;
+}
+
+.about-body strong {
+  color: var(--text-primary);
+}
+
+.about-pillars {
+  display: grid;
+  gap: 0.9rem;
+  align-content: center;
+}
+
+.pillar-item {
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-sm);
+  background: rgba(9, 9, 11, 0.55);
+  border: 1px solid var(--border-subtle);
+}
+
+.pillar-label {
+  display: block;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-mint);
+  margin-bottom: 0.2rem;
+}
+
+@media (min-width: 768px) {
+  .cadence-grid {
+    grid-template-columns: 1.45fr 0.75fr;
+    padding: 2.25rem;
+  }
+
+  .resources-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-card {
+    grid-template-columns: 1.45fr 0.85fr;
+    padding: 2.5rem;
+  }
+}
