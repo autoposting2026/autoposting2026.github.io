@@ -1,32 +1,32 @@
-/**
- * ============================================================================
- * VIBEVAULT STEP 4 — Auto-Detect Multi-Language Engine & Switcher
- * File: assets/js/i18n.js
- * ============================================================================
- */
-
 import {
   SUPPORTED_LANGUAGES,
   UI_TRANSLATIONS,
   PRODUCT_TRANSLATIONS
 } from "../../data/translations.js";
-import { PRODUCTS } from "../../data/products.js";
+import { RESOURCE_TRANSLATIONS } from "../../data/site-translations.js";
+import { PRODUCTS, RESOURCES } from "../../data/products.js";
 
 const STORAGE_KEY = "vv_lang";
 const DEFAULT_LANG = "en";
-const SUPPORTED_CODES = new Set(SUPPORTED_LANGUAGES.map((l) => l.code));
-
+const SUPPORTED_CODES = new Set(SUPPORTED_LANGUAGES.map((language) => language.code));
 let activeLang = DEFAULT_LANG;
 
-function hydrateProductTranslations() {
+function hydrateTranslations() {
   PRODUCTS.forEach((product) => {
     const extras = PRODUCT_TRANSLATIONS[product.id];
     if (!extras) return;
-    if (!product.translations) product.translations = {};
-    Object.entries(extras).forEach(([langCode, copy]) => {
-      if (!product.translations[langCode]) {
-        product.translations[langCode] = copy;
-      }
+    product.translations ||= {};
+    Object.entries(extras).forEach(([lang, copy]) => {
+      if (!product.translations[lang]) product.translations[lang] = copy;
+    });
+  });
+
+  RESOURCES.forEach((resource) => {
+    const extras = RESOURCE_TRANSLATIONS[resource.id];
+    if (!extras) return;
+    resource.translations ||= {};
+    Object.entries(extras).forEach(([lang, copy]) => {
+      if (!resource.translations[lang]) resource.translations[lang] = copy;
     });
   });
 }
@@ -48,29 +48,25 @@ function saveLanguageChoice(langCode) {
   try {
     window.localStorage.setItem(STORAGE_KEY, langCode);
   } catch {
-    // Ignore storage restrictions in strict private browsing modes
+    // Ignore storage restrictions in strict private browsing modes.
   }
 }
 
 function detectInitialLanguage() {
-  const urlLang = normalizeLangCode(
-    new URLSearchParams(window.location.search).get("lang")
-  );
+  const urlLang = normalizeLangCode(new URLSearchParams(window.location.search).get("lang"));
   if (urlLang) return urlLang;
 
   const saved = readSavedLanguage();
   if (saved) return saved;
 
-  const browserList =
-    Array.isArray(navigator.languages) && navigator.languages.length > 0
-      ? navigator.languages
-      : [navigator.language || DEFAULT_LANG];
-
-  for (const tag of browserList) {
+  const browserLanguages = Array.isArray(navigator.languages)
+    ? navigator.languages
+    : [];
+  const candidates = [...browserLanguages, navigator.language, DEFAULT_LANG].filter(Boolean);
+  for (const tag of candidates) {
     const matched = normalizeLangCode(tag);
     if (matched) return matched;
   }
-
   return DEFAULT_LANG;
 }
 
@@ -87,55 +83,37 @@ function t(key, lang = activeLang) {
 
 function applyLanguage(langCode, { persist = false } = {}) {
   const resolved = normalizeLangCode(langCode) || DEFAULT_LANG;
-  const meta =
-    SUPPORTED_LANGUAGES.find((l) => l.code === resolved) || SUPPORTED_LANGUAGES[0];
+  const meta = SUPPORTED_LANGUAGES.find((language) => language.code === resolved) || SUPPORTED_LANGUAGES[0];
 
   activeLang = resolved;
   window.__VIBEVAULT_LANG__ = resolved;
-
-  if (persist) {
-    saveLanguageChoice(resolved);
-  }
+  if (persist) saveLanguageChoice(resolved);
 
   document.documentElement.lang = meta.code;
   document.documentElement.dir = meta.dir;
 
   const localizedTitle = t("meta.title", resolved);
   if (localizedTitle) document.title = localizedTitle;
-
   const metaDesc = document.querySelector('meta[name="description"]');
   const localizedDesc = t("meta.description", resolved);
-  if (metaDesc && localizedDesc) {
-    metaDesc.setAttribute("content", localizedDesc);
-  }
+  if (metaDesc && localizedDesc) metaDesc.setAttribute("content", localizedDesc);
 
-  document.querySelectorAll("[data-i18n]").forEach((el) => {
-    const key = el.getAttribute("data-i18n");
-    const text = t(key, resolved);
-    if (text) {
-      el.textContent = text;
-    }
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    const text = t(element.getAttribute("data-i18n"), resolved);
+    if (text) element.textContent = text;
   });
 
   const copyBtn = document.getElementById("contact-copy-btn");
-  if (copyBtn) {
-    copyBtn.dataset.copiedLabel = t("contact.copiedBtn", resolved) || "Copied ✓";
-  }
-
+  if (copyBtn) copyBtn.dataset.copiedLabel = t("contact.copiedBtn", resolved) || "Copied ✓";
   const currentCodeEl = document.getElementById("current-lang-code");
-  if (currentCodeEl) {
-    currentCodeEl.textContent = meta.short;
-  }
-
-  document.querySelectorAll(".lang-option").forEach((opt) => {
-    opt.setAttribute("aria-selected", String(opt.dataset.lang === resolved));
+  if (currentCodeEl) currentCodeEl.textContent = meta.short;
+  document.querySelectorAll(".lang-option").forEach((option) => {
+    option.setAttribute("aria-selected", String(option.dataset.lang === resolved));
   });
 
-  window.dispatchEvent(
-    new CustomEvent("vibevault:langchange", {
-      detail: { lang: resolved, dir: meta.dir }
-    })
-  );
+  window.dispatchEvent(new CustomEvent("vibevault:langchange", {
+    detail: { lang: resolved, dir: meta.dir }
+  }));
 }
 
 function initLanguageSwitcher() {
@@ -144,29 +122,21 @@ function initLanguageSwitcher() {
   const menu = document.getElementById("lang-menu");
   if (!switcher || !toggleBtn || !menu) return;
 
-  menu.innerHTML = SUPPORTED_LANGUAGES.map(
-    (lang) => `
-      <li role="none">
-        <button
-          type="button"
-          class="lang-option"
-          role="option"
-          data-lang="${lang.code}"
-          aria-selected="${lang.code === activeLang}"
-        >
-          <span class="lang-native">${lang.name}</span>
-          <span class="lang-tag">${lang.short}</span>
-        </button>
-      </li>
-    `
-  ).join("");
+  menu.innerHTML = SUPPORTED_LANGUAGES.map((lang) => `
+    <li role="none">
+      <button type="button" class="lang-option" role="option" data-lang="${lang.code}"
+        aria-selected="${lang.code === activeLang}">
+        <span class="lang-native">${lang.name}</span>
+        <span class="lang-tag">${lang.short}</span>
+      </button>
+    </li>
+  `).join("");
 
   function openMenu() {
     menu.hidden = false;
     toggleBtn.setAttribute("aria-expanded", "true");
     switcher.classList.add("is-open");
   }
-
   function closeMenu({ focusToggle = false } = {}) {
     menu.hidden = true;
     toggleBtn.setAttribute("aria-expanded", "false");
@@ -174,51 +144,44 @@ function initLanguageSwitcher() {
     if (focusToggle) toggleBtn.focus();
   }
 
-  toggleBtn.addEventListener("click", () => {
-    if (menu.hidden) {
-      openMenu();
-    } else {
-      closeMenu();
-    }
-  });
-
-  menu.addEventListener("click", (e) => {
-    const option = e.target.closest(".lang-option");
+  toggleBtn.addEventListener("click", () => menu.hidden ? openMenu() : closeMenu());
+  menu.addEventListener("click", (event) => {
+    const option = event.target.closest(".lang-option");
     if (!option) return;
     applyLanguage(option.dataset.lang, { persist: true });
     closeMenu({ focusToggle: true });
   });
-
-  document.addEventListener("click", (e) => {
-    if (!menu.hidden && !switcher.contains(e.target)) {
-      closeMenu();
-    }
+  document.addEventListener("click", (event) => {
+    if (!menu.hidden && !switcher.contains(event.target)) closeMenu();
   });
-
-  switcher.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !menu.hidden) {
-      e.preventDefault();
+  switcher.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !menu.hidden) {
+      event.preventDefault();
       closeMenu({ focusToggle: true });
       return;
     }
-
     if (menu.hidden) return;
     const options = Array.from(menu.querySelectorAll(".lang-option"));
     const currentIdx = options.indexOf(document.activeElement);
-
-    if (e.key === "ArrowDown") {
-      e.preventDefault();
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
       options[(currentIdx + 1) % options.length]?.focus();
-    } else if (e.key === "ArrowUp") {
-      e.preventDefault();
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
       options[(currentIdx - 1 + options.length) % options.length]?.focus();
     }
   });
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  hydrateProductTranslations();
+function bootI18n() {
+  hydrateTranslations();
   activeLang = detectInitialLanguage();
   initLanguageSwitcher();
   applyLanguage(activeLang, { persist: false });
-});
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", bootI18n, { once: true });
+} else {
+  bootI18n();
+}
