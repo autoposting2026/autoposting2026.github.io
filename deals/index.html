@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#09090B" />
 
-  <title>Best Digital Deals — Hosting, WordPress Plugins, eBooks &amp; Amazon KDP | VibeVault</title>
-  <meta name="description" content="Curated web hosting deals (GreenGeeks, SiteGround), top WordPress plugins, online business eBooks & audiobooks, free meal plans, self-help guides, and Amazon KDP kids' books." />
+  <title>Best Digital Deals — Hosting, WordPress Plugins &amp; Digital Books | VibeVault</title>
+  <meta name="description" content="Curated web hosting deals (GreenGeeks, SiteGround), top WordPress plugins, online business eBooks & audiobooks, free meal plans, self-help guides, and kids' books." />
   <link rel="canonical" href="https://vibevaultco.com/deals/" />
   <meta name="robots" content="index, follow" />
 
@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/assets/css/styles.css?v=9" />
+  <link rel="stylesheet" href="/assets/css/styles.css?v=12" />
 
   <style>
     .deals-hero {
@@ -69,14 +69,14 @@
     .deals-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1.35rem;
+      gap: 1.45rem;
     }
     .deal-card {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1.25rem;
-      padding: 1.5rem;
+      gap: 1.15rem;
+      padding: 1.25rem;
       border-radius: var(--radius-lg);
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
@@ -87,6 +87,176 @@
       border-color: rgba(45, 212, 191, 0.38);
       box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
     }
+
+    /* Visual stage at the top of every deal card */
+    .deal-visual {
+      position: relative;
+      width: 100%;
+      height: 175px;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 25%, rgba(45, 212, 191, 0.14), rgba(9, 9, 11, 0.92) 72%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 1rem;
+    }
+    .deal-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 3D Book Cover Mockup */
+    .deal-book-mockup {
+      position: relative;
+      width: 112px;
+      height: 148px;
+      border-radius: 4px 10px 10px 4px;
+      padding: 0.72rem 0.7rem 0.65rem 0.92rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #F8FAFC;
+      box-shadow:
+        -6px 10px 22px rgba(0, 0, 0, 0.65),
+        inset 9px 0 12px rgba(0, 0, 0, 0.32),
+        inset 1px 0 0 rgba(255, 255, 255, 0.28);
+      transform: perspective(500px) rotateY(-10deg);
+      transition: transform 0.25s ease;
+    }
+    .deal-card:hover .deal-book-mockup {
+      transform: perspective(500px) rotateY(-2deg) translateY(-2px);
+    }
+    .deal-book-format {
+      font-size: 0.58rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.88;
+    }
+    .deal-book-icon {
+      opacity: 0.92;
+      display: inline-flex;
+    }
+    .deal-book-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1.18;
+      color: #FFFFFF;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .deal-book-brand {
+      font-size: 0.56rem;
+      opacity: 0.75;
+      letter-spacing: 0.04em;
+    }
+
+    /* Plugin & Tool Banner Artwork */
+    .deal-banner-mockup {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 1.1rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #F8FAFC;
+    }
+    .deal-banner-mockup::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(255, 255, 255, 0.18), transparent 45%),
+        linear-gradient(180deg, rgba(9, 9, 11, 0.05), rgba(9, 9, 11, 0.45));
+      pointer-events: none;
+    }
+    .deal-banner-top,
+    .deal-banner-bottom {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+    .deal-banner-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(9, 9, 11, 0.36);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(6px);
+    }
+    .deal-banner-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.28rem 0.62rem;
+      border-radius: 999px;
+      background: rgba(9, 9, 11, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .deal-banner-name {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.2;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Expandable Product Description & Highlights */
+    .deal-details {
+      margin-top: 0.85rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 0.55rem 0.8rem;
+    }
+    .deal-details summary {
+      cursor: pointer;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--accent-mint);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      user-select: none;
+    }
+    .deal-details summary::-webkit-details-marker { display: none; }
+    .deal-details summary::after {
+      content: "▾";
+      font-size: 0.9rem;
+      transition: transform 0.2s ease;
+    }
+    .deal-details[open] summary::after {
+      transform: rotate(180deg);
+    }
+    .deal-details-list {
+      margin: 0.65rem 0 0.2rem;
+      padding-left: 1.05rem;
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    /* Price Display */
     .deal-card .card-footer {
       display: flex;
       flex-wrap: wrap;
@@ -95,6 +265,22 @@
       gap: 0.75rem;
       padding-top: 1rem;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .deal-price-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+    .deal-price-regular {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      text-decoration: line-through;
+      opacity: 0.75;
+    }
+    .deal-price-free {
+      color: #2DD4BF !important;
+      font-weight: 700;
     }
     .deal-actions {
       display: flex;
@@ -105,6 +291,7 @@
     .deal-actions .btn {
       white-space: nowrap;
     }
+
     .wfh-panel {
       margin-top: 3.5rem;
       padding: 2rem 1.65rem;
@@ -222,7 +409,7 @@
         <span class="eyebrow">Best Digital Deals · Full Catalog</span>
         <h1 class="hero-title">Hosting deals, WordPress plugins &amp; every digital book in one fast hub.</h1>
         <p class="hero-subtitle">
-          Everything from our Best Digital Deals collection now lives right here on <span class="notranslate">VibeVault</span>—filter by hosting &amp; SEO tools, favorite WordPress plugins, online success books, health &amp; free meal plans, self-help, or Amazon KDP kids' books.
+          Browse verified hosting &amp; SEO tools, favorite WordPress plugins, online success books, health &amp; free meal plans, self-help guides, and kids' learning books—with full descriptions and instant links right inside <span class="notranslate">VibeVault</span>.
         </p>
 
         <div class="deals-controls" id="catalog">
@@ -230,7 +417,7 @@
             type="search"
             id="deals-search"
             class="deals-search"
-            placeholder="Search GreenGeeks, WPML, SEO, meal plans, KDP…"
+            placeholder="Search GreenGeeks, WPML, SEO, meal plans, kids…"
             aria-label="Search deals and books"
           />
 
@@ -241,17 +428,17 @@
             <button type="button" class="filter-pill" data-cat="online" role="tab" aria-selected="false">Online Success</button>
             <button type="button" class="filter-pill" data-cat="health" role="tab" aria-selected="false">Health &amp; Free Meals</button>
             <button type="button" class="filter-pill" data-cat="selfhelp" role="tab" aria-selected="false">Self Help</button>
-            <button type="button" class="filter-pill" data-cat="kids" role="tab" aria-selected="false">Kids &amp; Amazon KDP</button>
+            <button type="button" class="filter-pill" data-cat="kids" role="tab" aria-selected="false">Kids' Books</button>
           </div>
         </div>
 
         <div id="deals-grid" class="deals-grid" aria-live="polite"></div>
 
         <section class="wfh-panel" aria-labelledby="wfh-heading">
-          <span class="section-kicker kicker-mint">Work From Home Directory</span>
-          <h2 id="wfh-heading" class="section-title">22 Website &amp; App User-Testing Platforms</h2>
+          <span class="section-kicker kicker-mint">Work From Home Directory · Verified Active</span>
+          <h2 id="wfh-heading" class="section-title">13 Active Website &amp; App User-Testing Platforms</h2>
           <p class="section-lead">
-            Get paid to test websites, apps, and prototypes from home. Click any platform below to apply directly.
+            Get paid to test websites, apps, and prototypes from home. All links below have been verified active—click any platform to apply directly.
           </p>
           <div id="wfh-chips" class="wfh-chips"></div>
         </section>
@@ -279,9 +466,9 @@
   <div id="gdpr-banner-root"></div>
   <div id="privacy-modal-root"></div>
 
-  <script type="module" src="/assets/js/gdpr.js?v=9"></script>
+  <script type="module" src="/assets/js/gdpr.js?v=12"></script>
   <script type="module">
-    import { DEALS, WFH_TESTING_SITES } from "/data/deals.js?v=9";
+    import { DEALS, WFH_TESTING_SITES } from "/data/deals.js?v=12";
 
     const escapeHTML = (s = "") =>
       String(s)
@@ -289,6 +476,68 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+
+    const ICONS = {
+      leaf: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+      bolt: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+      funnel: '<polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>',
+      chart: '<path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>',
+      gears: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1Z"/>',
+      mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+      phone: '<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',
+      layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+      globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+      radar: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/><path d="m12 12 6-6"/>',
+      bot: '<rect width="18" height="12" x="3" y="8" rx="2"/><path d="M12 8V4H8"/><path d="M9 14h.01"/><path d="M15 14h.01"/>',
+      speed: '<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+      magnet: '<path d="m6 15-4-4 6.75-6.77a7.79 7.79 0 0 1 11 11L13 22l-4-4 6.39-6.36a2.14 2.14 0 0 0-3-3L6 15"/>',
+      rocket: '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>',
+      briefcase: '<rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+      spark: '<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>',
+      gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/>',
+      heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+      star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+      book: '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>'
+    };
+
+    function renderIcon(name, size = 22) {
+      const path = ICONS[name] || ICONS.spark;
+      return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
+    }
+
+    function renderVisual(item) {
+      if (item.image) {
+        return `<div class="deal-visual"><img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.title)}" loading="lazy" /></div>`;
+      }
+      const bg = item.gradient || "linear-gradient(135deg, #312E81, #1E1B4B)";
+      if (item.kind === "book") {
+        return `
+          <div class="deal-visual">
+            <div class="deal-book-mockup" style="background: ${escapeHTML(bg)};">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;">
+                <span class="deal-book-format">${escapeHTML(item.format || "eBook")}</span>
+                <span class="deal-book-icon">${renderIcon(item.icon, 16)}</span>
+              </div>
+              <span class="deal-book-title">${escapeHTML(item.title)}</span>
+              <span class="deal-book-brand notranslate">VibeVault</span>
+            </div>
+          </div>
+        `;
+      }
+      return `
+        <div class="deal-visual">
+          <div class="deal-banner-mockup" style="background: ${escapeHTML(bg)};">
+            <div class="deal-banner-top">
+              <span class="deal-banner-icon">${renderIcon(item.icon, 24)}</span>
+              <span class="deal-banner-pill">${escapeHTML(item.format || "Tool")}</span>
+            </div>
+            <div class="deal-banner-bottom">
+              <span class="deal-banner-name">${escapeHTML(item.title)}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
 
     let activeCat = "all";
     let searchTerm = "";
@@ -300,11 +549,13 @@
       const q = searchTerm.trim().toLowerCase();
       const filtered = DEALS.filter((item) => {
         const catOk = activeCat === "all" || item.category === activeCat;
+        const detailsText = Array.isArray(item.details) ? item.details.join(" ").toLowerCase() : "";
         const textOk =
           !q ||
           item.title.toLowerCase().includes(q) ||
           item.description.toLowerCase().includes(q) ||
-          item.badge.toLowerCase().includes(q);
+          item.badge.toLowerCase().includes(q) ||
+          detailsText.includes(q);
         return catOk && textOk;
       });
 
@@ -328,15 +579,37 @@
             ? `<a href="${escapeHTML(item.secondaryLink)}" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm">${escapeHTML(item.secondaryCta || "Details")} ↗</a>`
             : "";
 
+          const detailsHTML =
+            Array.isArray(item.details) && item.details.length > 0
+              ? `
+                <details class="deal-details">
+                  <summary>Full description &amp; highlights</summary>
+                  <ul class="deal-details-list">
+                    ${item.details.map((line) => `<li>${escapeHTML(line)}</li>`).join("")}
+                  </ul>
+                </details>
+              `
+              : "";
+
+          const isFree = /^free/i.test(item.price || "");
+          const regPrice = item.regularPrice
+            ? `<span class="deal-price-regular">${escapeHTML(item.regularPrice)}</span>`
+            : "";
+
           return `
             <article class="deal-card">
               <div>
+                ${renderVisual(item)}
                 <span class="card-badge ${badgeClass}">${escapeHTML(item.badge)}</span>
                 <h3 class="card-title">${escapeHTML(item.title)}</h3>
                 <p class="card-desc">${escapeHTML(item.description)}</p>
+                ${detailsHTML}
               </div>
               <div class="card-footer">
-                <span class="card-price">${escapeHTML(item.price)}</span>
+                <div class="deal-price-wrap">
+                  <span class="card-price ${isFree ? "deal-price-free" : ""}">${escapeHTML(item.price)}</span>
+                  ${regPrice}
+                </div>
                 <div class="deal-actions">
                   ${secondaryBtn}
                   <a href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
