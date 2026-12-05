@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="../assets/css/styles.css?v=8" />
+  <link rel="stylesheet" href="/assets/css/styles.css?v=9" />
 
   <style>
     .deals-hero {
@@ -143,6 +143,45 @@
       border-radius: var(--radius-md);
       border: 1px dashed var(--border-subtle);
     }
+
+    /* Integrated dark-glass GTranslate pill inside the top navbar */
+    .gtranslate_wrapper {
+      display: inline-flex;
+      align-items: center;
+    }
+    .gtranslate_wrapper select.gt_selector {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      background-color: rgba(20, 20, 25, 0.9);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%232DD4BF' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.72rem center;
+      background-size: 12px;
+      color: #F8FAFC;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 0.44rem 2.05rem 0.44rem 0.88rem;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+      max-width: 148px;
+    }
+    .gtranslate_wrapper select.gt_selector:hover,
+    .gtranslate_wrapper select.gt_selector:focus {
+      outline: none;
+      border-color: rgba(45, 212, 191, 0.65);
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.14);
+      background-color: rgba(28, 28, 36, 0.98);
+    }
+    .gtranslate_wrapper select.gt_selector option {
+      background-color: #141419;
+      color: #F8FAFC;
+    }
+
     @media (min-width: 768px) {
       .deals-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
@@ -154,18 +193,22 @@
 <body>
   <header class="site-header" role="banner">
     <div class="container header-inner">
-      <a href="../" class="brand" aria-label="VibeVault Home">
+      <a href="/" class="brand" aria-label="VibeVault Home">
         <span class="brand-mark" aria-hidden="true"></span>
         <span class="brand-name notranslate">VibeVault</span>
       </a>
 
       <nav class="main-nav" aria-label="Primary Navigation">
-        <a href="../#cadence" class="notranslate">Cadence</a>
-        <a href="../#vault">The Vault</a>
-        <a href="../#books">Digital Books</a>
+        <a href="/#cadence" class="notranslate">Cadence</a>
+        <a href="/#vault">The Vault</a>
+        <a href="/#books">Digital Books</a>
         <a href="#catalog">Best Digital Deals</a>
-        <a href="../#contact">Contact</a>
+        <a href="/#contact">Contact</a>
       </nav>
+
+      <div class="header-actions">
+        <div class="gtranslate_wrapper" aria-label="Language switcher"></div>
+      </div>
     </div>
   </header>
 
@@ -173,7 +216,7 @@
     <section class="deals-hero">
       <div class="container">
         <div class="deals-hero-top">
-          <a href="../" class="back-home-link">← Back to <span class="notranslate">VibeVault</span> Hub</a>
+          <a href="/" class="back-home-link">← Back to <span class="notranslate">VibeVault</span> Hub</a>
         </div>
 
         <span class="eyebrow">Best Digital Deals · Full Catalog</span>
@@ -228,7 +271,7 @@
       <div class="footer-links">
         <button type="button" class="footer-link-btn" id="open-privacy-btn">Privacy Policy (EU/GDPR)</button>
         <button type="button" class="footer-link-btn" id="open-consent-btn">Cookie Preferences</button>
-        <a href="../" class="footer-link-btn notranslate">vibevaultco.com</a>
+        <a href="/" class="footer-link-btn notranslate">vibevaultco.com</a>
       </div>
     </div>
   </footer>
@@ -236,9 +279,9 @@
   <div id="gdpr-banner-root"></div>
   <div id="privacy-modal-root"></div>
 
-  <script type="module" src="../assets/js/gdpr.js?v=8"></script>
+  <script type="module" src="/assets/js/gdpr.js?v=9"></script>
   <script type="module">
-    import { DEALS, WFH_TESTING_SITES } from "../data/deals.js?v=8";
+    import { DEALS, WFH_TESTING_SITES } from "/data/deals.js?v=9";
 
     const escapeHTML = (s = "") =>
       String(s)
@@ -357,20 +400,16 @@
     }
   </script>
 
-  <!-- GTranslate Auto-Translator Widget -->
-  <div class="gtranslate_wrapper"></div>
+  <!-- Integrated GTranslate Dropdown inside Navbar -->
   <script>
     window.gtranslateSettings = {
       default_language: "en",
       native_language_names: true,
       detect_browser_language: true,
       languages: ["en", "bg", "es", "de", "fr", "pt", "zh-CN", "hi", "ar", "ja"],
-      wrapper_selector: ".gtranslate_wrapper",
-      switcher_horizontal_position: "right",
-      switcher_vertical_position: "bottom",
-      float_switcher_open_direction: "top"
+      wrapper_selector: ".gtranslate_wrapper"
     };
   </script>
-  <script src="https://cdn.gtranslate.net/widgets/latest/float.js" defer></script>
+  <script src="https://cdn.gtranslate.net/widgets/latest/dropdown.js" defer></script>
 </body>
 </html>
