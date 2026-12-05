@@ -203,7 +203,6 @@
 
         <div id="deals-grid" class="deals-grid" aria-live="polite"></div>
 
-        <!-- Work from Home Testing Platforms Directory -->
         <section class="wfh-panel" aria-labelledby="wfh-heading">
           <span class="section-kicker kicker-mint" data-t="wfhKicker">Work From Home Directory</span>
           <h2 id="wfh-heading" class="section-title" data-t="wfhTitle">22 Website &amp; App User-Testing Platforms</h2>
@@ -238,7 +237,7 @@
 
   <script type="module" src="../assets/js/gdpr.js"></script>
   <script type="module">
-    import { DEALS, WFH_TESTING_SITES } from "../data/deals.js";
+    import { DEALS, WFH_TESTING_SITES } from "../data/deals.js?v=2";
 
     const LANGS = [
       { code: "en", short: "EN", name: "English", dir: "ltr" },
@@ -359,9 +358,25 @@
     const escapeHTML = (s = "") =>
       String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+    let DEALS_TRANSLATIONS = {};
     let activeCat = "all";
     let searchTerm = "";
     let activeLang = "en";
+
+    async function loadDealTranslations() {
+      try {
+        const mod = await import("../data/deals-translations.js?v=1");
+        DEALS_TRANSLATIONS = mod.DEALS_TRANSLATIONS || {};
+      } catch {
+        DEALS_TRANSLATIONS = {};
+      }
+    }
+
+    function getLocalizedDeal(item) {
+      const fromFile = DEALS_TRANSLATIONS?.[item.id]?.[activeLang] || {};
+      const fromInline = item.translations?.[activeLang] || {};
+      return { ...item, ...fromFile, ...fromInline };
+    }
 
     function detectLang() {
       const codes = new Set(LANGS.map((l) => l.code));
@@ -400,12 +415,16 @@
       const q = searchTerm.trim().toLowerCase();
 
       const filtered = DEALS.filter((item) => {
+        const tItem = getLocalizedDeal(item);
         const catOk = activeCat === "all" || item.category === activeCat;
         const textOk =
           !q ||
           item.title.toLowerCase().includes(q) ||
           item.description.toLowerCase().includes(q) ||
-          item.badge.toLowerCase().includes(q);
+          item.badge.toLowerCase().includes(q) ||
+          tItem.title.toLowerCase().includes(q) ||
+          tItem.description.toLowerCase().includes(q) ||
+          tItem.badge.toLowerCase().includes(q);
         return catOk && textOk;
       });
 
@@ -416,28 +435,29 @@
 
       grid.innerHTML = filtered
         .map((item) => {
+          const tItem = getLocalizedDeal(item);
           const badgeClass =
             item.category === "hosting" ? "badge-ai" :
             item.category === "plugins" ? "badge-automation" :
             item.category === "health" ? "badge-emerald" : "badge-ai";
 
           const secondaryBtn = item.secondaryLink
-            ? `<a href="${escapeHTML(item.secondaryLink)}" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm">${escapeHTML(item.secondaryCta || "Details")} ↗</a>`
+            ? `<a href="${escapeHTML(item.secondaryLink)}" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm">${escapeHTML(tItem.secondaryCta || "Details")} ↗</a>`
             : "";
 
           return `
             <article class="deal-card">
               <div>
-                <span class="card-badge ${badgeClass}">${escapeHTML(item.badge)}</span>
-                <h3 class="card-title">${escapeHTML(item.title)}</h3>
-                <p class="card-desc">${escapeHTML(item.description)}</p>
+                <span class="card-badge ${badgeClass}">${escapeHTML(tItem.badge)}</span>
+                <h3 class="card-title">${escapeHTML(tItem.title)}</h3>
+                <p class="card-desc">${escapeHTML(tItem.description)}</p>
               </div>
               <div class="card-footer">
-                <span class="card-price">${escapeHTML(item.price)}</span>
+                <span class="card-price">${escapeHTML(tItem.price)}</span>
                 <div class="deal-actions">
                   ${secondaryBtn}
                   <a href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-                    ${escapeHTML(item.cta)} <span aria-hidden="true">↗</span>
+                    ${escapeHTML(tItem.cta)} <span aria-hidden="true">↗</span>
                   </a>
                 </div>
               </div>
@@ -482,8 +502,7 @@
       });
     }
 
-    function boot() {
-      // Allow deep-linking via URL hash e.g. /deals/#plugins or /deals/#health
+    async function boot() {
       const hashCat = location.hash.replace("#", "").toLowerCase();
       if (["hosting", "plugins", "online", "health", "selfhelp", "kids"].includes(hashCat)) {
         activeCat = hashCat;
@@ -516,6 +535,7 @@
 
       initLangMenu();
       renderWFH();
+      await loadDealTranslations();
       applyLang(detectLang(), false);
     }
 
