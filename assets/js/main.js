@@ -1,228 +1,223 @@
-import { PRODUCTS, RESOURCES } from "../../data/products.js";
-import { RESOURCE_TRANSLATIONS } from "../../data/site-translations.js";
+/**
+ * ============================================================================
+ * VIBEVAULT — CORE UI RENDERER & SCHEMA ENGINE (assets/js/main.js)
+ * ============================================================================
+ */
 
-const VANILLA_TILT_CDN =
-  "https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js";
+import { PRODUCTS, RESOURCES } from "../data/products.js?v=5";
 
-let currentFilter = "all";
-let currentLang = window.__VIBEVAULT_LANG__ || "en";
+let activeFilter = "all";
+let currentLang = window.__VIBEVAULT_LANG__ || document.documentElement.lang || "en";
 
 function escapeHTML(str = "") {
   return String(str)
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
+    .replace(/"/g, "&quot;");
 }
 
-function getProductCopy(product, lang) {
-  return product.translations?.[lang] || product.translations?.en || {};
+function getLocalized(item) {
+  const tr = item.translations?.[currentLang] || {};
+  return { ...item, ...tr };
 }
 
-function loadVanillaTilt() {
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const hasFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  if (prefersReducedMotion || !hasFinePointer) return Promise.resolve(null);
-  if (window.VanillaTilt) return Promise.resolve(window.VanillaTilt);
-
-  return new Promise((resolve) => {
-    const script = document.createElement("script");
-    script.src = VANILLA_TILT_CDN;
-    script.async = true;
-    script.onload = () => resolve(window.VanillaTilt || null);
-    script.onerror = () => resolve(null);
-    document.head.appendChild(script);
-  });
+function isExternalUrl(url = "") {
+  return /^https?:\/\//i.test(url);
 }
 
 function initTiltElements(selector) {
-  loadVanillaTilt().then((VanillaTilt) => {
-    if (!VanillaTilt) return;
-    const nodes = document.querySelectorAll(selector);
-    nodes.forEach((node) => {
-      if (node.vanillaTilt) node.vanillaTilt.destroy();
+  if (typeof window.VanillaTilt === "undefined") return;
+  if (!window.matchMedia("(hover: hover)").matches) return;
+  const nodes = document.querySelectorAll(selector);
+  if (nodes.length > 0) {
+    window.VanillaTilt.init(nodes, {
+      max: 6,
+      speed: 400,
+      glare: true,
+      "max-glare": 0.12
     });
-    if (nodes.length) {
-      VanillaTilt.init(Array.from(nodes), {
-        max: 9, speed: 450, glare: true, "max-glare": 0.16, scale: 1.015
-      });
-    }
-  });
+  }
 }
 
 function renderVaultGrid() {
-  const grid = document.getElementById("products-grid");
+  const grid = document.getElementById("vault-grid");
   if (!grid) return;
-  const vaultItems = PRODUCTS.filter((item) => item.category !== "book");
-  const visibleItems = currentFilter === "all"
-    ? vaultItems
-    : vaultItems.filter((item) => item.category === currentFilter);
 
-  if (!visibleItems.length) {
-    grid.innerHTML = `<p class="empty-state">More tools are on the way—check back soon or drop an email below.</p>`;
-    return;
-  }
+  const tools = PRODUCTS.filter((item) => item.type !== "book");
+  const visible =
+    activeFilter === "all"
+      ? tools
+      : tools.filter((item) => item.category === activeFilter);
 
-  grid.innerHTML = visibleItems.map((item) => {
-    const copy = getProductCopy(item, currentLang);
-    const badgeClass = item.category === "automation" ? "badge-automation" : "badge-ai";
-    const externalAttrs = item.external ? `target="_blank" rel="noopener noreferrer"` : "";
-    const thumbMarkup = item.image
-      ? `<div class="card-thumb"><img src="${escapeHTML(item.image)}" alt="${escapeHTML(copy.title)}" loading="lazy" /></div>`
-      : "";
+  grid.innerHTML = visible
+    .map((item) => {
+      const copy = getLocalized(item);
+      const badgeClass =
+        item.category === "automation"
+          ? "badge-automation"
+          : item.category === "seo"
+          ? "badge-emerald"
+          : "badge-ai";
+      const externalAttrs = isExternalUrl(item.link)
+        ? 'target="_blank" rel="noopener noreferrer"'
+        : "";
+      const arrow = isExternalUrl(item.link) ? "↗" : "→";
 
-    return `
-      <article class="product-card" data-category="${escapeHTML(item.category)}">
-        ${thumbMarkup}
-        <div class="card-depth-layer">
-          <span class="card-badge ${badgeClass}">${escapeHTML(item.badge)}</span>
-          <h3 class="card-title">${escapeHTML(copy.title)}</h3>
-          <p class="card-desc">${escapeHTML(copy.description)}</p>
-        </div>
-        <div class="card-footer card-depth-layer">
-          <span class="card-price">${escapeHTML(copy.price || item.price)}</span>
-          <a href="${escapeHTML(item.link)}" class="btn btn-primary btn-sm" ${externalAttrs}>
-            ${escapeHTML(copy.cta || "Open")} <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      </article>
-    `;
-  }).join("");
-  initTiltElements("#products-grid .product-card");
+      return `
+        <article class="vault-card">
+          <div>
+            <span class="card-badge ${badgeClass}">${escapeHTML(copy.badge || item.category)}</span>
+            <h3 class="card-title">${escapeHTML(copy.title)}</h3>
+            <p class="card-desc">${escapeHTML(copy.description)}</p>
+          </div>
+          <div class="card-footer">
+            <span class="card-price">${escapeHTML(copy.price || "")}</span>
+            <a href="${escapeHTML(item.link)}" ${externalAttrs} class="btn btn-primary btn-sm">
+              ${escapeHTML(copy.cta || "Open")} <span aria-hidden="true">${arrow}</span>
+            </a>
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+
+  initTiltElements(".vault-card");
 }
 
 function renderBookshelf() {
   const grid = document.getElementById("books-grid");
   if (!grid) return;
-  const books = PRODUCTS.filter((item) => item.category === "book");
 
-  grid.innerHTML = books.map((book) => {
-    const copy = getProductCopy(book, currentLang);
-    const accent = escapeHTML(book.accent || "indigo");
-    const externalAttrs = book.external ? `target="_blank" rel="noopener noreferrer"` : "";
-    const coverInterior = book.image
-      ? `<img src="${escapeHTML(book.image)}" alt="${escapeHTML(copy.title)} book cover" loading="lazy" />`
-      : `
-        <span class="book-cover-brand">VIBEVAULT EDITION</span>
-        <div class="book-cover-titles">
-          <span class="book-cover-heading">${escapeHTML(copy.title)}</span>
-          ${copy.subtitle ? `<span class="book-cover-sub">${escapeHTML(copy.subtitle)}</span>` : ""}
-        </div>
-        <span class="book-cover-pill">${escapeHTML(book.badge)}</span>
-      `;
+  const books = PRODUCTS.filter((item) => item.type === "book");
 
-    return `
-      <article class="book-item book-theme-${accent}">
-        <div class="book-stage">
-          <a href="${escapeHTML(book.link)}" class="book-3d"
-            aria-label="${escapeHTML(copy.title)} — ${escapeHTML(copy.cta || "Get the Guide")}" ${externalAttrs}>
-            <div class="book-spine" aria-hidden="true"></div>
-            <div class="book-pages" aria-hidden="true"></div>
-            <div class="book-cover">${coverInterior}</div>
-          </a>
-        </div>
-        <div class="book-details">
-          <span class="book-meta-badge">${escapeHTML(book.badge)}</span>
-          <h3 class="card-title">${escapeHTML(copy.title)}</h3>
-          <p class="card-desc">${escapeHTML(copy.description)}</p>
-          <div class="card-footer">
-            <span class="card-price">${escapeHTML(book.price)}</span>
-            <div class="book-actions">
-              <a href="${escapeHTML(book.link)}" class="btn btn-primary btn-sm" ${externalAttrs}>
-                ${escapeHTML(copy.cta || "Get the Guide")} <span aria-hidden="true">→</span>
+  grid.innerHTML = books
+    .map((item) => {
+      const copy = getLocalized(item);
+      const bg = item.accent || "linear-gradient(145deg, #4338CA, #1E1B4B)";
+
+      return `
+        <article class="book-item">
+          <div class="book-stage">
+            <div class="book-3d">
+              <div class="book-spine" style="background: ${escapeHTML(bg)};"></div>
+              <div class="book-pages"></div>
+              <div class="book-cover" style="background: ${escapeHTML(bg)};">
+                <span class="book-cover-badge">${escapeHTML(copy.badge || "eBook")}</span>
+                <h3 class="book-cover-title">${escapeHTML(copy.title)}</h3>
+                <span class="book-cover-brand">VibeVault</span>
+              </div>
+            </div>
+          </div>
+          <div class="book-meta">
+            <h3 class="card-title">${escapeHTML(copy.title)}</h3>
+            <p class="card-desc">${escapeHTML(copy.description)}</p>
+            <div class="card-footer">
+              <span class="card-price">${escapeHTML(copy.price || "Instant Download")}</span>
+              <a href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                ${escapeHTML(copy.cta || "Get eBook")} <span aria-hidden="true">↗</span>
               </a>
             </div>
           </div>
-        </div>
-      </article>
-    `;
-  }).join("");
-}
-
-function injectCatalogSchema() {
-  const existing = document.getElementById("dynamic-catalog-schema");
-  if (existing) existing.remove();
-  const itemListElements = PRODUCTS.map((item, idx) => {
-    const copy = getProductCopy(item, "en");
-    const isBook = item.category === "book";
-    const resolvedUrl = item.link.startsWith("http")
-      ? item.link
-      : `https://vibevaultco.com${item.link.startsWith("/") ? item.link : "/" + item.link}`;
-    return {
-      "@type": "ListItem", position: idx + 1,
-      item: isBook
-        ? { "@type": "Book", name: copy.title, description: copy.description,
-            bookFormat: "https://schema.org/EBook", url: resolvedUrl,
-            publisher: { "@type": "Organization", name: "VibeVault" } }
-        : { "@type": "SoftwareApplication", name: copy.title, description: copy.description,
-            applicationCategory: "BusinessApplication", operatingSystem: "Web", url: resolvedUrl }
-    };
-  });
-  const script = document.createElement("script");
-  script.id = "dynamic-catalog-schema";
-  script.type = "application/ld+json";
-  script.textContent = JSON.stringify({
-    "@context": "https://schema.org", "@type": "ItemList",
-    name: "VibeVault AI Tools, Make.com Automations & Digital Books", itemListElement: itemListElements
-  });
-  document.head.appendChild(script);
+        </article>
+      `;
+    })
+    .join("");
 }
 
 function renderResources() {
   const grid = document.getElementById("resources-grid");
-  if (!grid || !Array.isArray(RESOURCES)) return;
+  if (!grid) return;
+
   grid.innerHTML = RESOURCES.map((item) => {
-    const copy = RESOURCE_TRANSLATIONS[item.id]?.[currentLang]
-      || RESOURCE_TRANSLATIONS[item.id]?.en
-      || item;
-    const highlights = copy.highlights || item.highlights || [];
+    const copy = getLocalized(item);
+    const highlights = Array.isArray(copy.highlights)
+      ? copy.highlights
+      : item.highlights || [];
+    const externalAttrs = isExternalUrl(item.link)
+      ? 'target="_blank" rel="noopener noreferrer"'
+      : "";
+    const arrow = isExternalUrl(item.link) ? "↗" : "→";
+
     return `
       <article class="resource-card">
-        <div class="card-depth-layer">
-          <span class="card-badge badge-ai">${escapeHTML(copy.tag || item.tag)}</span>
-          <h3 class="card-title">${escapeHTML(copy.title || item.title)}</h3>
-          <p class="card-desc">${escapeHTML(copy.description || item.description)}</p>
-          <ul class="resource-tags">${highlights.map((highlight) => `<li>${escapeHTML(highlight)}</li>`).join("")}</ul>
+        <div>
+          <span class="card-badge badge-emerald">${escapeHTML(copy.tag || "")}</span>
+          <h3 class="card-title">${escapeHTML(copy.title)}</h3>
+          <p class="card-desc">${escapeHTML(copy.description)}</p>
+          <ul class="resource-tags">
+            ${highlights.map((h) => `<li>${escapeHTML(h)}</li>`).join("")}
+          </ul>
         </div>
-        <div class="card-footer card-depth-layer">
-          <a href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm">
-            ${escapeHTML(copy.cta || item.cta)} <span aria-hidden="true">↗</span>
+        <div class="card-footer">
+          <a href="${escapeHTML(item.link)}" ${externalAttrs} class="btn btn-primary btn-sm">
+            ${escapeHTML(copy.cta || "Explore")} <span aria-hidden="true">${arrow}</span>
           </a>
         </div>
       </article>
     `;
   }).join("");
-  initTiltElements("#resources-grid .resource-card");
+
+  initTiltElements(".resource-card");
+}
+
+function injectCatalogSchema() {
+  if (document.getElementById("vv-catalog-schema")) return;
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        name: "VibeVault",
+        url: "https://vibevaultco.com/",
+        areaServed: "Worldwide",
+        location: { "@type": "Country", name: "Bulgaria" }
+      },
+      ...PRODUCTS.map((item) => ({
+        "@type": item.type === "book" ? "Book" : "SoftwareApplication",
+        name: item.title,
+        description: item.description,
+        url: item.link.startsWith("/")
+          ? `https://vibevaultco.com${item.link}`
+          : item.link
+      }))
+    ]
+  };
+  const script = document.createElement("script");
+  script.id = "vv-catalog-schema";
+  script.type = "application/ld+json";
+  script.textContent = JSON.stringify(schema);
+  document.head.appendChild(script);
 }
 
 function bindUIEvents() {
-  const filterButtons = document.querySelectorAll(".filter-pill");
-  filterButtons.forEach((btn) => btn.addEventListener("click", () => {
-    currentFilter = btn.dataset.filter || "all";
-    filterButtons.forEach((other) => {
-      const active = other === btn;
-      other.classList.toggle("is-active", active);
-      other.setAttribute("aria-selected", String(active));
+  document.querySelectorAll("#vault .filter-pill").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeFilter = btn.dataset.filter || "all";
+      document.querySelectorAll("#vault .filter-pill").forEach((other) => {
+        const active = other === btn;
+        other.classList.toggle("is-active", active);
+        other.setAttribute("aria-selected", String(active));
+      });
+      renderVaultGrid();
     });
-    renderVaultGrid();
-  }));
+  });
 
-  const menuBtn = document.getElementById("mobile-menu-btn");
+  const navToggle = document.getElementById("nav-toggle");
   const mobileNav = document.getElementById("mobile-nav");
-  if (menuBtn && mobileNav) {
-    menuBtn.addEventListener("click", () => {
-      const isOpen = !mobileNav.hidden;
-      mobileNav.hidden = isOpen;
-      menuBtn.setAttribute("aria-expanded", String(!isOpen));
+  if (navToggle && mobileNav) {
+    navToggle.addEventListener("click", () => {
+      const opening = mobileNav.hidden;
+      mobileNav.hidden = !opening;
+      navToggle.setAttribute("aria-expanded", String(opening));
     });
-    mobileNav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
-      mobileNav.hidden = true;
-      menuBtn.setAttribute("aria-expanded", "false");
-    }));
+    mobileNav.addEventListener("click", (e) => {
+      if (e.target.closest("a")) {
+        mobileNav.hidden = true;
+        navToggle.setAttribute("aria-expanded", "false");
+      }
+    });
   }
-  const yearEl = document.getElementById("footer-year");
-  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   window.addEventListener("vibevault:langchange", (event) => {
     currentLang = event.detail?.lang || "en";
@@ -230,11 +225,13 @@ function bindUIEvents() {
     renderBookshelf();
     renderResources();
   });
-  initTiltElements("#contact-pass");
 }
 
 function bootMain() {
-  currentLang = window.__VIBEVAULT_LANG__ || "en";
+  currentLang = window.__VIBEVAULT_LANG__ || document.documentElement.lang || currentLang;
+  const yearEl = document.getElementById("footer-year");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
   bindUIEvents();
   renderVaultGrid();
   renderBookshelf();
@@ -244,7 +241,7 @@ function bootMain() {
 }
 
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", bootMain, { once: true });
+  document.addEventListener("DOMContentLoaded", bootMain);
 } else {
   bootMain();
 }
