@@ -19,9 +19,37 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="assets/css/styles.css?v=5" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=6" />
   <style>
-    /* Layout safety rules so grids always align cleanly */
+    /* Keep every section header cleanly stacked (never sideways) */
+    .section-header {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      gap: 0.75rem !important;
+      max-width: 780px;
+      margin-bottom: 2rem !important;
+    }
+    .section-header .section-title,
+    .section-header .section-lead {
+      margin: 0 !important;
+      max-width: 100%;
+    }
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+    .section-header-row > div {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+      max-width: 740px;
+    }
     .vault-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -51,14 +79,6 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.55rem;
-      margin-bottom: 1.75rem;
-    }
-    .section-header-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 1rem;
       margin-bottom: 1.75rem;
     }
   </style>
@@ -107,7 +127,6 @@
   </header>
 
   <main id="main-content">
-    <!-- 3D Kinetic Hero -->
     <section id="top" class="hero">
       <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
       <div class="container hero-content">
@@ -129,7 +148,6 @@
       </div>
     </section>
 
-    <!-- Cadence Flagship Spotlight -->
     <section id="cadence" class="section section-cadence reveal-on-scroll" aria-labelledby="cadence-heading">
       <div class="container">
         <div class="cadence-card" data-tilt data-tilt-max="4" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.1">
@@ -142,20 +160,20 @@
             <div>
               <span class="cadence-kicker" data-i18n="cadence.kicker">FLAGSHIP LAUNCH · CADENCE</span>
               <h2 id="cadence-heading" class="cadence-title" data-i18n="cadence.title">
-                Executive clarity, <em>without</em> another bloated dashboard.
+                Cadence — LinkedIn posts that actually sound like you.
               </h2>
               <p class="cadence-lead" data-i18n="cadence.lead">
-                Cadence turns scattered priorities, meetings, and follow-ups into one calm daily operating rhythm built specifically for busy founders and executives.
+                Stop spending hours making ChatGPT drop generic LinkedIn clichés. Our Brand Voice Memory engine learns from your past posts and notes so every draft sounds unmistakably like you.
               </p>
             </div>
 
             <div class="cadence-offer">
               <div>
-                <span class="cadence-price-main" data-i18n="cadence.price">Founding Access</span>
+                <span class="cadence-price-main" data-i18n="cadence.price">€24.50</span>
                 <span class="cadence-price-sub" data-i18n="cadence.guarantee">100% refundable before launch</span>
               </div>
               <a href="/cadence/" class="btn btn-cadence" data-i18n="cadence.cta">
-                Reserve Your Spot <span aria-hidden="true">→</span>
+                Reserve Founding Spot <span aria-hidden="true">→</span>
               </a>
             </div>
           </div>
@@ -163,7 +181,6 @@
       </div>
     </section>
 
-    <!-- The Vault: AI Tools, SEO & Automations -->
     <section id="vault" class="section reveal-on-scroll" aria-labelledby="vault-heading">
       <div class="container">
         <div class="section-header">
@@ -185,7 +202,6 @@
       </div>
     </section>
 
-    <!-- 3D Digital Bookshelf -->
     <section id="books" class="section reveal-on-scroll" aria-labelledby="books-heading">
       <div class="container">
         <div class="section-header">
@@ -200,7 +216,6 @@
       </div>
     </section>
 
-    <!-- Best Digital Deals Hub -->
     <section id="resources" class="section reveal-on-scroll" aria-labelledby="resources-heading">
       <div class="container">
         <div class="section-header-row">
@@ -220,7 +235,6 @@
       </div>
     </section>
 
-    <!-- About Section -->
     <section id="about" class="section reveal-on-scroll" aria-labelledby="about-heading">
       <div class="container">
         <div class="about-card">
@@ -250,7 +264,6 @@
       </div>
     </section>
 
-    <!-- Spam-Protected 3D Contact Pass -->
     <section id="contact" class="section reveal-on-scroll" aria-labelledby="contact-heading">
       <div class="container">
         <div class="section-header">
@@ -296,9 +309,9 @@
   <div id="privacy-modal-root"></div>
 
   <script defer src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
-  <script type="module" src="assets/js/i18n.js?v=5"></script>
-  <script type="module" src="assets/js/main.js?v=5"></script>
-  <script type="module" src="assets/js/hero-3d.js?v=5"></script>
-  <script type="module" src="assets/js/gdpr.js?v=5"></script>
+  <script type="module" src="assets/js/i18n.js?v=6"></script>
+  <script type="module" src="assets/js/main.js?v=6"></script>
+  <script type="module" src="assets/js/hero-3d.js?v=6"></script>
+  <script type="module" src="assets/js/gdpr.js?v=6"></script>
 </body>
 </html>
