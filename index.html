@@ -19,8 +19,25 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/assets/css/styles.css?v=10" />
+  <link rel="stylesheet" href="/assets/css/styles.css?v=11" />
   <style>
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    section[id] {
+      scroll-margin-top: 84px;
+    }
+
+    /* Never hide sections at opacity:0 where links/buttons could be missed */
+    .reveal-on-scroll,
+    .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+    }
+
     /* Keep every section header cleanly stacked (never sideways) */
     .section-header {
       display: flex !important;
@@ -50,6 +67,31 @@
       gap: 0.75rem;
       max-width: 740px;
     }
+
+    /* Clean, undistorted button styling (never combined with VanillaTilt) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      white-space: nowrap;
+      width: auto;
+      transform: none;
+      will-change: background-color, border-color, box-shadow, color;
+      transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+    }
+    .btn:hover {
+      transform: none !important;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+    .btn:active {
+      transform: scale(0.985) !important;
+    }
+    .btn [aria-hidden="true"] {
+      pointer-events: none;
+      flex-shrink: 0;
+    }
+
     .vault-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -59,16 +101,16 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 1.15rem;
       padding: 1.55rem;
       border-radius: var(--radius-lg);
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      transform-style: preserve-3d;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .vault-card:hover {
       border-color: rgba(45, 212, 191, 0.35);
-      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.38);
     }
 
     /* Fix 3D book card layout so book cover and text never collide */
@@ -257,7 +299,7 @@
 
     <section id="cadence" class="section section-cadence reveal-on-scroll" aria-labelledby="cadence-heading">
       <div class="container">
-        <div class="cadence-card" data-tilt data-tilt-max="4" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.1">
+        <div class="cadence-card">
           <div class="cadence-top-ribbon">
             <span class="cadence-dot" aria-hidden="true"></span>
             <span>Founding Member Pre-Order · Limited to 20 Executives (14 left) · 100% refundable before launch</span>
@@ -381,12 +423,12 @@
           </p>
         </div>
 
-        <div id="contact-pass" class="contact-pass" data-tilt data-tilt-max="6" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.14">
+        <div id="contact-pass" class="contact-pass">
           <div class="contact-pass-inner">
             <span class="card-badge badge-ai">Verified Direct Contact</span>
-            <p id="contact-email-display" class="contact-email notranslate">Loading secure address…</p>
+            <p id="contact-email-display" class="contact-email notranslate">office.lltd@gmail.com</p>
             <div class="contact-actions">
-              <a id="contact-mailto-btn" href="#contact" class="btn btn-primary">Send an Email</a>
+              <a id="contact-mailto-btn" href="mailto:office.lltd@gmail.com" class="btn btn-primary">Send an Email</a>
               <button type="button" id="contact-copy-btn" class="btn btn-glass" data-copied-label="Copied ✓">Copy Address</button>
             </div>
           </div>
@@ -418,12 +460,34 @@
   <script>
     try { localStorage.removeItem("vv_lang"); } catch {}
     window.__VIBEVAULT_LANG__ = "en";
+
+    /* Reliable same-page anchor & mobile nav handler so links never get blocked */
+    document.addEventListener("click", function (event) {
+      const link = event.target.closest("a[href]");
+      if (!link) return;
+      const href = link.getAttribute("href") || "";
+
+      if (href.startsWith("#")) {
+        const targetId = href.slice(1);
+        const targetEl = targetId ? document.getElementById(targetId) : document.body;
+        if (targetEl) {
+          event.preventDefault();
+          targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          try { history.replaceState(null, "", href); } catch {}
+        }
+        const mobileNav = document.getElementById("mobile-nav");
+        const navToggle = document.getElementById("nav-toggle");
+        if (mobileNav && !mobileNav.hidden) {
+          mobileNav.hidden = true;
+          if (navToggle) navToggle.setAttribute("aria-expanded", "false");
+        }
+      }
+    });
   </script>
 
-  <script defer src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
-  <script type="module" src="/assets/js/main.js?v=10"></script>
-  <script type="module" src="/assets/js/hero-3d.js?v=10"></script>
-  <script type="module" src="/assets/js/gdpr.js?v=10"></script>
+  <script type="module" src="/assets/js/main.js?v=11"></script>
+  <script type="module" src="/assets/js/hero-3d.js?v=11"></script>
+  <script type="module" src="/assets/js/gdpr.js?v=11"></script>
 
   <!-- Integrated GTranslate Dropdown inside Navbar -->
   <script>
