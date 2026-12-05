@@ -14,12 +14,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Shared VibeVault Obsidian & Electric Mint Stylesheet -->
-  <link rel="stylesheet" href="../assets/css/styles.css?v=5" />
+  <link rel="stylesheet" href="../assets/css/styles.css?v=7" />
 
   <style>
     .deals-hero {
-      padding: 3.5rem 0 2rem;
+      padding: 4.5rem 0 2.5rem;
       position: relative;
     }
     .deals-hero-top {
@@ -76,6 +75,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 1.25rem;
       padding: 1.5rem;
       border-radius: var(--radius-lg);
       background: var(--bg-surface);
@@ -87,11 +87,23 @@
       border-color: rgba(45, 212, 191, 0.38);
       box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
     }
+    .deal-card .card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
     .deal-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.5rem;
+    }
+    .deal-actions .btn {
+      white-space: nowrap;
     }
     .wfh-panel {
       margin-top: 3.5rem;
@@ -178,7 +190,7 @@
         <span class="eyebrow" data-t="eyebrow">Best Digital Deals · Full Catalog</span>
         <h1 class="hero-title" data-t="title">Hosting deals, WordPress plugins &amp; every digital book in one fast hub.</h1>
         <p class="hero-subtitle" data-t="subtitle">
-          Everything previously hosted on our separate Google Site now lives right here on VibeVault—filter by hosting &amp; SEO tools, favorite WordPress plugins, online success books, health &amp; free meal plans, self-help, or Amazon KDP kids' books.
+          Everything from our Best Digital Deals collection now lives right here on VibeVault—filter by hosting &amp; SEO tools, favorite WordPress plugins, online success books, health &amp; free meal plans, self-help, or Amazon KDP kids' books.
         </p>
 
         <div class="deals-controls" id="catalog">
@@ -235,9 +247,9 @@
   <div id="gdpr-banner-root"></div>
   <div id="privacy-modal-root"></div>
 
-  <script type="module" src="../assets/js/gdpr.js"></script>
+  <script type="module" src="../assets/js/gdpr.js?v=7"></script>
   <script type="module">
-    import { DEALS, WFH_TESTING_SITES } from "../data/deals.js?v=2";
+    import { DEALS, WFH_TESTING_SITES } from "../data/deals.js?v=7";
 
     const LANGS = [
       { code: "en", short: "EN", name: "English", dir: "ltr" },
@@ -264,7 +276,7 @@
         noTracking: "Built without tracking cookies.", privacy: "Privacy Policy (EU/GDPR)", cookies: "Cookie Preferences", empty: "No matching deals found—try another keyword or tab."
       },
       bg: {
-        backHome: "← Обратно към VibeVault", navVault: "Инструменти", navBooks: "Книги", navDeals: "Best Digital Deals", navContact: "Контакт",
+        backHome: "← Обратно към VibeVault", navVault: "Инструменти", navBooks: "Книги", navDeals: "Най-добри дигитални оферти", navContact: "Контакт",
         eyebrow: "Best Digital Deals · Пълен каталог",
         title: "Хостинг оферти, WordPress плъгини и всички дигитални книги на едно място.",
         subtitle: "Цялата колекция от Best Digital Deals вече е директно във VibeVault — филтрирайте по хостинг и SEO, WordPress плъгини, книги за онлайн успех, здраве и безплатни хранителни планове, самопомощ или детски книги в Amazon KDP.",
@@ -355,27 +367,349 @@
       }
     };
 
+    /* Built-in full Bulgarian translations for all 42 cards (zero external fetch) */
+    const BG_DEALS = {
+      "deal-greengeeks": {
+        badge: "Топ избор · Еко хостинг",
+        price: "Специална оферта",
+        title: "GreenGeeks Web Hosting",
+        description: "Бърз, сигурен и екологичен уеб хостинг — нашият №1 избор след реални тестове за WordPress и контентни сайтове.",
+        cta: "Започни сега"
+      },
+      "deal-siteground": {
+        badge: "Високоскоростен хостинг",
+        price: "До 500% по-бърз",
+        title: "SiteGround Hosting",
+        description: "Управляван WordPress хостинг, създаден за висока скорост, стабилен ъптайм и лесно разрастване.",
+        cta: "Виж SiteGround"
+      },
+      "deal-systeme": {
+        badge: "Всичко в едно маркетинг",
+        price: "Безплатен завинаги",
+        title: "Systeme.io",
+        description: "Фунии, имейл маркетинг, курсове и сайт на едно място — започнете безплатно без кредитна карта.",
+        cta: "Безплатен акаунт"
+      },
+      "deal-surfer": {
+        badge: "AI SEO инструмент",
+        price: "Виж плановете",
+        title: "Surfer SEO",
+        description: "AI платформа за SEO оптимизация на съдържание, която помага на статиите ви да се класират по-високо в Google.",
+        cta: "Изпробвай Surfer",
+        secondaryCta: "Виж цени"
+      },
+      "deal-moneyrobot": {
+        badge: "SEO автоматизация",
+        price: "Партньорска оферта",
+        title: "Money Robot SEO Software",
+        description: "Софтуер за автоматизирани SEO кампании и изграждане на линкове за по-добра онлайн видимост.",
+        cta: "Виж Money Robot"
+      },
+      "deal-mlgs": {
+        badge: "Генериране на лийдове",
+        price: "Дневни лийдове",
+        title: "MyLeadGenSecret",
+        description: "Система за ежедневни opt-in лийдове с вграден инструмент за имейл кампании за афилиейт маркетинг.",
+        cta: "Виж офертата"
+      },
+      "deal-appcreator": {
+        badge: "Създаване на приложения",
+        price: "Безплатен инструмент",
+        title: "Създай свое приложение (AppCreator24)",
+        description: "Създавайте и публикувайте мобилни приложения без да пишете код от нулата.",
+        cta: "Отвори инструмента"
+      },
+      "deal-sidehustlestack": {
+        badge: "Каталог с ресурси",
+        price: "Безплатен каталог",
+        title: "Side Hustle Stack",
+        description: "Подбран каталог от платформи и гъвкави начини за допълнителен онлайн доход.",
+        cta: "Разгледай каталога",
+        secondaryCta: "Чаша чай"
+      },
+      "deal-blog": {
+        badge: "SEO и хостинг блог",
+        price: "Безплатни статии",
+        title: "Best SEO & Hosting Blog",
+        description: "Практически статии, съвети за хостинг и SEO ръководства в нашия блог.",
+        cta: "Чети блога"
+      },
+      "wp-wpml": {
+        badge: "Многоезичност · WP плъгин",
+        price: "Мигновен достъп",
+        title: "WPML Multilingual Plugin",
+        description: "Превърнете всеки WordPress сайт в многоезичен с управление на преводи и SEO-приятелски URL адреси.",
+        cta: "Вземи плъгина",
+        secondaryCta: "Официално демо"
+      },
+      "wp-smartcrawl": {
+        badge: "SEO и анализи · WP плъгин",
+        price: "Мигновен достъп",
+        title: "SmartCrawl Pro SEO",
+        description: "Автоматизиран WordPress SEO пакет от WPMU DEV с карти на сайта, schema и проверки за четимост.",
+        cta: "Вземи плъгина",
+        secondaryCta: "Официално демо"
+      },
+      "wp-crawler": {
+        badge: "AI и автоматизация · WP плъгин",
+        price: "Мигновен достъп",
+        title: "WP Content Crawler",
+        description: "Автоматично събиране и организиране на уеб съдържание директно във вашия WordPress сайт по график.",
+        cta: "Вземи плъгина",
+        secondaryCta: "Официално демо"
+      },
+      "wp-hummingbird": {
+        badge: "Скорост и кеширане · WP плъгин",
+        price: "Мигновен достъп",
+        title: "WP Hummingbird Pro",
+        description: "Пълно кеширане на страници, оптимизация на ресурси и Core Web Vitals за по-бърз WordPress.",
+        cta: "Вземи плъгина",
+        secondaryCta: "Официално демо"
+      },
+      "wp-seopress": {
+        badge: "SEO пакет · WP плъгин",
+        price: "Мигновен достъп",
+        title: "SEOPress PRO",
+        description: "Бърз и лек WordPress SEO плъгин със структурирани данни, WooCommerce SEO и пренасочвания.",
+        cta: "Вземи плъгина",
+        secondaryCta: "Официално демо"
+      },
+      "wp-w3tc": {
+        badge: "Кеширане · WP плъгин",
+        price: "Мигновен достъп",
+        title: "W3 Total Cache",
+        description: "Професионално кеширане на страници, обекти и бази данни с CDN интеграция за натоварени сайтове.",
+        cta: "Вземи плъгина",
+        secondaryCta: "Официално демо"
+      },
+      "wp-optimize": {
+        badge: "Оптимизация · WP плъгин",
+        price: "Мигновен достъп",
+        title: "WP-Optimize",
+        description: "Всичко в едно инструмент за компресия на изображения, почистване на база данни и кеширане.",
+        cta: "Вземи плъгина",
+        secondaryCta: "Официално демо"
+      },
+      "wp-perfmatters": {
+        badge: "Управление на скриптове · WP плъгин",
+        price: "Мигновен достъп",
+        title: "Perfmatters",
+        description: "Изключете ненужните WordPress скриптове по страници и намалете заявките за максимален PageSpeed резултат.",
+        cta: "Вземи плъгина",
+        secondaryCta: "Официално демо"
+      },
+      "book-attraction-market": {
+        badge: "Онлайн успех · Е-книга",
+        price: "Мигновено изтегляне",
+        title: "Attraction Market",
+        description: "Спрете студените продажби и изградете позициониране и съдържание, което само привлича клиенти.",
+        cta: "Вземи е-книгата"
+      },
+      "book-side-hustle-success": {
+        badge: "Онлайн успех · Е-книга + Аудио",
+        price: "Мигновено изтегляне",
+        title: "Side Hustle Success",
+        description: "Практическо ръководство за печеливш страничен проект успоредно с основната ви работа — налично и като аудиокнига.",
+        cta: "Вземи е-книгата",
+        secondaryCta: "Аудиокнига"
+      },
+      "book-web-domination": {
+        badge: "Онлайн успех · Е-книга",
+        price: "Мигновено изтегляне",
+        title: "Web Domination",
+        description: "План стъпка по стъпка за изграждане на устойчив онлайн бизнес, таргетиран трафик и продажби.",
+        cta: "Вземи е-книгата"
+      },
+      "book-niche-research": {
+        badge: "Онлайн успех · Е-книга + Аудио",
+        price: "Мигновено изтегляне",
+        title: "Niche Research",
+        description: "Открийте как бързо да намирате печеливши ниши и да проверявате реалното търсене преди старта.",
+        cta: "Вземи е-книгата",
+        secondaryCta: "Аудиокнига"
+      },
+      "book-business-startup-kit": {
+        badge: "Онлайн успех · Комплект",
+        price: "Мигновено изтегляне",
+        title: "Business Startup Kit",
+        description: "От празна страница до работещ онлайн магазин — домейни, хостинг, SEO основи и списъци за старт.",
+        cta: "Вземи комплекта"
+      },
+      "book-marketing-secrets": {
+        badge: "Онлайн успех · Е-книга",
+        price: "Мигновено изтегляне",
+        title: "Internet Marketing Secrets",
+        description: "Ключови принципи на дигиталния маркетинг, фунии и конверсии, които работят независимо от алгоритмите.",
+        cta: "Вземи е-книгата"
+      },
+      "book-seo-1": {
+        badge: "SEO поредица · Част 1",
+        price: "Мигновено изтегляне",
+        title: "SEO Strategies — Част 1",
+        description: "Основни on-page SEO техники, ключови думи и структура на сайта за по-добро класиране.",
+        cta: "Вземи Част 1"
+      },
+      "book-seo-2": {
+        badge: "SEO поредица · Част 2",
+        price: "$6.99",
+        title: "SEO Strategies — Част 2",
+        description: "Напреднали тактики за класиране, авторитет и оптимизация за дългосрочен органичен трафик.",
+        cta: "Вземи Част 2"
+      },
+      "book-chatgpt-guide": {
+        badge: "AI наръчник · Е-книга",
+        price: "Мигновено изтегляне",
+        title: "ChatGPT: Пълно ръководство за NLP и текст",
+        description: "Практическо обяснение как да пишете промптове, автоматизирате текстове и получавате по-точни резултати.",
+        cta: "Вземи наръчника"
+      },
+      "book-500-prompts": {
+        badge: "AI промптове · Пакет",
+        price: "$6.99",
+        title: "Пакет с 500+ GPT промпта",
+        description: "Над 500 готови ChatGPT промпта за маркетинг, създаване на съдържание, продуктивност и онлайн бизнес.",
+        cta: "Вземи 500+ промпта",
+        secondaryCta: "Чаша чай"
+      },
+      "book-free-ebooks": {
+        badge: "Безплатно изтегляне",
+        price: "БЕЗПЛАТНО",
+        title: "Стартов пакет безплатни е-книги",
+        description: "Изтеглете безплатната ни стартова дигитална книга директно от Google Drive — без регистрация.",
+        cta: "Изтегли безплатно"
+      },
+      "health-free-meals": {
+        badge: "Безплатно · Здраве",
+        price: "БЕЗПЛАТНО",
+        title: "БЕЗПЛАТНИ хранителни планове",
+        description: "Готови дневни хранителни планове за балансирано хранене без колебания — мигновено безплатно PDF изтегляне.",
+        cta: "Изтегли безплатно"
+      },
+      "health-belly-diet": {
+        badge: "Здраве · Deluxe е-книга",
+        price: "Мигновено изтегляне",
+        title: "Lose Your Belly Diet Deluxe",
+        description: "Ясно ръководство за хранене и устойчиви навици за намаляване на коремните мазнини.",
+        cta: "Поръчай копие"
+      },
+      "health-diet-bundle": {
+        badge: "Най-добра стойност · 3 книги",
+        price: "$27 (Всички 3 книги)",
+        title: "Diet Plan Secrets — Пълен пакет от 3 книги",
+        description: "Вземете Detox Diet Basics, Exercise Without Effort и Low Carb Diet Book заедно с отстъпка.",
+        cta: "Вземи 3-те ($27)"
+      },
+      "health-detox": {
+        badge: "Diet Plan Secrets · Е-книга",
+        price: "Мигновено изтегляне",
+        title: "Detox Diet Basics",
+        description: "Лек и ясен план за рестарт на хранителните навици и премахване на умората от преработени храни.",
+        cta: "Вземи е-книгата"
+      },
+      "health-exercise": {
+        badge: "Diet Plan Secrets · Е-книга",
+        price: "Мигновено изтегляне",
+        title: "Exercise Without Effort",
+        description: "Лесни за следване двигателни рутини, които се вписват дори в най-натоварените работни дни.",
+        cta: "Вземи е-книгата"
+      },
+      "health-lowcarb": {
+        badge: "Diet Plan Secrets · Е-книга",
+        price: "Мигновено изтегляне",
+        title: "Low Carb Diet Book",
+        description: "Практични нисковъглехидратни заместители и структура на храненията без сложно броене.",
+        cta: "Вземи е-книгата"
+      },
+      "self-make-it-happen": {
+        badge: "Самопомощ · Бонус пакет",
+        price: "Специална оферта",
+        title: "Make It Happen",
+        description: "Превърнете отлагането в действие с практическо ръководство за нагласа и включени бонус ресурси.",
+        cta: "Започни днес"
+      },
+      "self-law-attraction": {
+        badge: "Самопомощ · Е-книга",
+        price: "$9.99",
+        title: "Law of Attraction — Вашето истинско призвание",
+        description: "Съчетайте фокус, ежедневни навици и ясни цели, за да постигате значими лични и професионални резултати.",
+        cta: "Вземи ($9.99)"
+      },
+      "self-true-potential": {
+        badge: "Самопомощ · Е-книга",
+        price: "Мигновено изтегляне",
+        title: "Your True Potential",
+        description: "Преодолейте съмненията и изградете практична увереност, която расте всяка седмица.",
+        cta: "Вземи е-книгата"
+      },
+      "kids-kdp-store": {
+        badge: "Amazon KDP · Авторски магазин",
+        price: "Хартиени и Kindle",
+        title: "Inkwell Press в Amazon KDP",
+        description: "Разгледайте пълния каталог от печатни и Kindle книги на Inkwell Press директно в Amazon.",
+        cta: "Към Amazon"
+      },
+      "kids-az-adventure": {
+        badge: "Деца · Дигитална книжка",
+        price: "Мигновено изтегляне",
+        title: "A-Z Adventure",
+        description: "Забавна приключенска книжка с азбуката, създадена да помогне на малките читатели да учат буквите с усмивка.",
+        cta: "Вземи книжката"
+      },
+      "kids-counting": {
+        badge: "Деца · Учене чрез игра",
+        price: "Мигновено изтегляне",
+        title: "Counting with Friends",
+        description: "Приятелска книжка със задачи за броене, която превръща ученето на числата в игра без екрани.",
+        cta: "Вземи книжката"
+      },
+      "kids-fun-1": {
+        badge: "Деца · Учене чрез игра",
+        price: "Мигновено изтегляне",
+        title: "Learning Made Fun — Издание 1",
+        description: "Занимателна образователна книжка от поредицата Fun With за най-малките.",
+        cta: "Вземи книжката"
+      },
+      "kids-fun-2": {
+        badge: "Деца · Учене чрез игра",
+        price: "Мигновено изтегляне",
+        title: "Learning Made Fun — Издание 2",
+        description: "Допълнително заглавие от колекцията Fun With за ранно обучение чрез игра.",
+        cta: "Вземи книжката"
+      }
+    };
+
+    const PHRASES = {
+      es: { "Special Deal": "Oferta especial", "Up to 500% Faster": "Hasta 500% más rápido", "Free Forever Plan": "Gratis para siempre", "Check Plans": "Ver planes", "Instant Access": "Acceso inmediato", "Instant Download": "Descarga inmediata", "FREE": "GRATIS", "Get Started": "Empezar", "Explore SiteGround": "Ver SiteGround", "Get Free Account": "Cuenta gratis", "See Pricing": "Ver precios", "Try Surfer": "Probar Surfer", "Get Plugin": "Obtener plugin", "Official Demo": "Demo oficial", "Get eBook": "Obtener eBook", "Get Audiobook": "Audiolibro", "Download Free": "Descargar gratis", "Get Book": "Obtener libro", "Visit Amazon Store": "Ver en Amazon" },
+      de: { "Special Deal": "Sonderangebot", "Up to 500% Faster": "Bis zu 500 % schneller", "Free Forever Plan": "Dauerhaft kostenlos", "Check Plans": "Tarife ansehen", "Instant Access": "Sofortzugriff", "Instant Download": "Sofort-Download", "FREE": "GRATIS", "Get Started": "Jetzt starten", "Explore SiteGround": "Zu SiteGround", "Get Free Account": "Gratis starten", "See Pricing": "Preise ansehen", "Try Surfer": "Surfer testen", "Get Plugin": "Plugin holen", "Official Demo": "Offizielle Demo", "Get eBook": "E-Book holen", "Get Audiobook": "Hörbuch", "Download Free": "Gratis laden", "Get Book": "Buch holen", "Visit Amazon Store": "Zu Amazon" },
+      fr: { "Special Deal": "Offre spéciale", "Up to 500% Faster": "Jusqu'à 500 % plus rapide", "Free Forever Plan": "Gratuit à vie", "Check Plans": "Voir les offres", "Instant Access": "Accès immédiat", "Instant Download": "Téléchargement immédiat", "FREE": "GRATUIT", "Get Started": "Commencer", "Explore SiteGround": "Voir SiteGround", "Get Free Account": "Compte gratuit", "See Pricing": "Voir tarifs", "Try Surfer": "Essayer Surfer", "Get Plugin": "Obtenir le plugin", "Official Demo": "Démo officielle", "Get eBook": "Obtenir l'eBook", "Get Audiobook": "Livre audio", "Download Free": "Télécharger", "Get Book": "Obtenir le livre", "Visit Amazon Store": "Voir sur Amazon" },
+      pt: { "Special Deal": "Oferta especial", "Up to 500% Faster": "Até 500% mais rápido", "Free Forever Plan": "Grátis para sempre", "Check Plans": "Ver planos", "Instant Access": "Acesso imediato", "Instant Download": "Download imediato", "FREE": "GRÁTIS", "Get Started": "Começar", "Explore SiteGround": "Ver SiteGround", "Get Free Account": "Conta grátis", "See Pricing": "Ver preços", "Try Surfer": "Testar Surfer", "Get Plugin": "Obter plugin", "Official Demo": "Demo oficial", "Get eBook": "Obter eBook", "Get Audiobook": "Audiolivro", "Download Free": "Baixar grátis", "Get Book": "Obter livro", "Visit Amazon Store": "Ir à Amazon" },
+      zh: { "Special Deal": "特惠方案", "Up to 500% Faster": "提速最高 500%", "Free Forever Plan": "永久免费版", "Check Plans": "查看方案", "Instant Access": "即时获取", "Instant Download": "立即下载", "FREE": "免费", "Get Started": "立即开始", "Explore SiteGround": "查看 SiteGround", "Get Free Account": "免费注册", "See Pricing": "查看价格", "Try Surfer": "试用 Surfer", "Get Plugin": "获取插件", "Official Demo": "官方演示", "Get eBook": "获取电子书", "Get Audiobook": "有声书", "Download Free": "免费下载", "Get Book": "获取图书", "Visit Amazon Store": "访问 Amazon" },
+      hi: { "Special Deal": "विशेष ऑफर", "Up to 500% Faster": "500% तक तेज़", "Free Forever Plan": "हमेशा के लिए मुफ्त", "Check Plans": "प्लान देखें", "Instant Access": "तुरंत एक्सेस", "Instant Download": "तुरंत डाउनलोड", "FREE": "मुफ्त", "Get Started": "शुरू करें", "Explore SiteGround": "SiteGround देखें", "Get Free Account": "मुफ्त खाता", "See Pricing": "कीमत देखें", "Try Surfer": "Surfer आज़माएं", "Get Plugin": "प्लगइन लें", "Official Demo": "डेमो देखें", "Get eBook": "ई-बुक लें", "Get Audiobook": "ऑडियोबुक", "Download Free": "मुफ्त डाउनलोड", "Get Book": "किताब लें", "Visit Amazon Store": "Amazon देखें" },
+      ar: { "Special Deal": "عرض خاص", "Up to 500% Faster": "أسرع حتى 500%", "Free Forever Plan": "مجاني للأبد", "Check Plans": "عرض الخطط", "Instant Access": "وصول فوري", "Instant Download": "تحميل فوري", "FREE": "مجاني", "Get Started": "ابدأ الآن", "Explore SiteGround": "استكشف SiteGround", "Get Free Account": "حساب مجاني", "See Pricing": "عرض الأسعار", "Try Surfer": "جرّب Surfer", "Get Plugin": "احصل على الإضافة", "Official Demo": "العرض الرسمي", "Get eBook": "احصل على الكتاب", "Get Audiobook": "الكتاب الصوتي", "Download Free": "تحميل مجاني", "Get Book": "احصل على الكتاب", "Visit Amazon Store": "متجر أمازون" },
+      ja: { "Special Deal": "特別オファー", "Up to 500% Faster": "最大500%高速化", "Free Forever Plan": "ずっと無料", "Check Plans": "プランを見る", "Instant Access": "即時アクセス", "Instant Download": "即時ダウンロード", "FREE": "無料", "Get Started": "今すぐ始める", "Explore SiteGround": "SiteGroundを見る", "Get Free Account": "無料アカウント", "See Pricing": "料金を見る", "Try Surfer": "Surferを試す", "Get Plugin": "プラグイン入手", "Official Demo": "公式デモ", "Get eBook": "電子書籍を入手", "Get Audiobook": "オーディオブック", "Download Free": "無料ダウンロード", "Get Book": "本を入手", "Visit Amazon Store": "Amazonへ" }
+    };
+
     const escapeHTML = (s = "") =>
       String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-    let DEALS_TRANSLATIONS = {};
     let activeCat = "all";
     let searchTerm = "";
     let activeLang = "en";
 
-    async function loadDealTranslations() {
-      try {
-        const mod = await import("../data/deals-translations.js?v=1");
-        DEALS_TRANSLATIONS = mod.DEALS_TRANSLATIONS || {};
-      } catch {
-        DEALS_TRANSLATIONS = {};
-      }
-    }
-
     function getLocalizedDeal(item) {
-      const fromFile = DEALS_TRANSLATIONS?.[item.id]?.[activeLang] || {};
-      const fromInline = item.translations?.[activeLang] || {};
-      return { ...item, ...fromFile, ...fromInline };
+      if (activeLang === "bg" && BG_DEALS[item.id]) {
+        return { ...item, ...BG_DEALS[item.id] };
+      }
+      const pMap = PHRASES[activeLang];
+      if (pMap) {
+        return {
+          ...item,
+          price: pMap[item.price] || item.price,
+          cta: pMap[item.cta] || item.cta,
+          secondaryCta: item.secondaryCta ? (pMap[item.secondaryCta] || item.secondaryCta) : item.secondaryCta
+        };
+      }
+      return item;
     }
 
     function detectLang() {
@@ -502,7 +836,7 @@
       });
     }
 
-    async function boot() {
+    function boot() {
       const hashCat = location.hash.replace("#", "").toLowerCase();
       if (["hosting", "plugins", "online", "health", "selfhelp", "kids"].includes(hashCat)) {
         activeCat = hashCat;
@@ -535,7 +869,6 @@
 
       initLangMenu();
       renderWFH();
-      await loadDealTranslations();
       applyLang(detectLang(), false);
     }
 
