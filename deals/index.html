@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="../assets/css/styles.css?v=7" />
+  <link rel="stylesheet" href="../assets/css/styles.css?v=8" />
 
   <style>
     .deals-hero {
@@ -156,27 +156,16 @@
     <div class="container header-inner">
       <a href="../" class="brand" aria-label="VibeVault Home">
         <span class="brand-mark" aria-hidden="true"></span>
-        <span class="brand-name">VibeVault</span>
+        <span class="brand-name notranslate">VibeVault</span>
       </a>
 
       <nav class="main-nav" aria-label="Primary Navigation">
-        <a href="../#cadence">Cadence</a>
-        <a href="../#vault" data-t="navVault">The Vault</a>
-        <a href="../#books" data-t="navBooks">Digital Books</a>
-        <a href="#catalog" data-t="navDeals">Best Digital Deals</a>
-        <a href="../#contact" data-t="navContact">Contact</a>
+        <a href="../#cadence" class="notranslate">Cadence</a>
+        <a href="../#vault">The Vault</a>
+        <a href="../#books">Digital Books</a>
+        <a href="#catalog">Best Digital Deals</a>
+        <a href="../#contact">Contact</a>
       </nav>
-
-      <div class="header-actions">
-        <div class="lang-switcher" id="lang-switcher">
-          <button type="button" class="lang-btn" id="lang-toggle" aria-haspopup="listbox" aria-expanded="false" aria-label="Choose language">
-            <span class="lang-globe" aria-hidden="true">🌐</span>
-            <span id="current-lang-code">EN</span>
-            <span class="lang-caret" aria-hidden="true">▾</span>
-          </button>
-          <ul class="lang-menu" id="lang-menu" role="listbox" hidden></ul>
-        </div>
-      </div>
     </div>
   </header>
 
@@ -184,13 +173,13 @@
     <section class="deals-hero">
       <div class="container">
         <div class="deals-hero-top">
-          <a href="../" class="back-home-link" data-t="backHome">← Back to VibeVault Hub</a>
+          <a href="../" class="back-home-link">← Back to <span class="notranslate">VibeVault</span> Hub</a>
         </div>
 
-        <span class="eyebrow" data-t="eyebrow">Best Digital Deals · Full Catalog</span>
-        <h1 class="hero-title" data-t="title">Hosting deals, WordPress plugins &amp; every digital book in one fast hub.</h1>
-        <p class="hero-subtitle" data-t="subtitle">
-          Everything from our Best Digital Deals collection now lives right here on VibeVault—filter by hosting &amp; SEO tools, favorite WordPress plugins, online success books, health &amp; free meal plans, self-help, or Amazon KDP kids' books.
+        <span class="eyebrow">Best Digital Deals · Full Catalog</span>
+        <h1 class="hero-title">Hosting deals, WordPress plugins &amp; every digital book in one fast hub.</h1>
+        <p class="hero-subtitle">
+          Everything from our Best Digital Deals collection now lives right here on <span class="notranslate">VibeVault</span>—filter by hosting &amp; SEO tools, favorite WordPress plugins, online success books, health &amp; free meal plans, self-help, or Amazon KDP kids' books.
         </p>
 
         <div class="deals-controls" id="catalog">
@@ -203,22 +192,22 @@
           />
 
           <div class="deals-tabs" role="tablist" aria-label="Filter deals by category">
-            <button type="button" class="filter-pill is-active" data-cat="all" role="tab" aria-selected="true" data-t="tabAll">All</button>
-            <button type="button" class="filter-pill" data-cat="hosting" role="tab" aria-selected="false" data-t="tabHosting">Hosting &amp; SEO</button>
-            <button type="button" class="filter-pill" data-cat="plugins" role="tab" aria-selected="false" data-t="tabPlugins">WordPress Plugins</button>
-            <button type="button" class="filter-pill" data-cat="online" role="tab" aria-selected="false" data-t="tabOnline">Online Success</button>
-            <button type="button" class="filter-pill" data-cat="health" role="tab" aria-selected="false" data-t="tabHealth">Health &amp; Free Meals</button>
-            <button type="button" class="filter-pill" data-cat="selfhelp" role="tab" aria-selected="false" data-t="tabSelfHelp">Self Help</button>
-            <button type="button" class="filter-pill" data-cat="kids" role="tab" aria-selected="false" data-t="tabKids">Kids &amp; Amazon KDP</button>
+            <button type="button" class="filter-pill is-active" data-cat="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-pill" data-cat="hosting" role="tab" aria-selected="false">Hosting &amp; SEO</button>
+            <button type="button" class="filter-pill" data-cat="plugins" role="tab" aria-selected="false">WordPress Plugins</button>
+            <button type="button" class="filter-pill" data-cat="online" role="tab" aria-selected="false">Online Success</button>
+            <button type="button" class="filter-pill" data-cat="health" role="tab" aria-selected="false">Health &amp; Free Meals</button>
+            <button type="button" class="filter-pill" data-cat="selfhelp" role="tab" aria-selected="false">Self Help</button>
+            <button type="button" class="filter-pill" data-cat="kids" role="tab" aria-selected="false">Kids &amp; Amazon KDP</button>
           </div>
         </div>
 
         <div id="deals-grid" class="deals-grid" aria-live="polite"></div>
 
         <section class="wfh-panel" aria-labelledby="wfh-heading">
-          <span class="section-kicker kicker-mint" data-t="wfhKicker">Work From Home Directory</span>
-          <h2 id="wfh-heading" class="section-title" data-t="wfhTitle">22 Website &amp; App User-Testing Platforms</h2>
-          <p class="section-lead" data-t="wfhLead">
+          <span class="section-kicker kicker-mint">Work From Home Directory</span>
+          <h2 id="wfh-heading" class="section-title">22 Website &amp; App User-Testing Platforms</h2>
+          <p class="section-lead">
             Get paid to test websites, apps, and prototypes from home. Click any platform below to apply directly.
           </p>
           <div id="wfh-chips" class="wfh-chips"></div>
@@ -230,16 +219,16 @@
   <footer class="site-footer" role="contentinfo">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <span class="brand-name">VibeVault</span>
+        <span class="brand-name notranslate">VibeVault</span>
         <p class="footer-meta">
-          © <span id="footer-year">2026</span> vibevaultco · Bulgaria.
-          <span data-t="noTracking">Built without tracking cookies.</span>
+          © <span id="footer-year">2026</span> <span class="notranslate">vibevaultco</span> · Bulgaria.
+          Essential cookies only (language preference).
         </p>
       </div>
       <div class="footer-links">
-        <button type="button" class="footer-link-btn" id="open-privacy-btn" data-t="privacy">Privacy Policy (EU/GDPR)</button>
-        <button type="button" class="footer-link-btn" id="open-consent-btn" data-t="cookies">Cookie Preferences</button>
-        <a href="../" class="footer-link-btn">vibevaultco.com</a>
+        <button type="button" class="footer-link-btn" id="open-privacy-btn">Privacy Policy (EU/GDPR)</button>
+        <button type="button" class="footer-link-btn" id="open-consent-btn">Cookie Preferences</button>
+        <a href="../" class="footer-link-btn notranslate">vibevaultco.com</a>
       </div>
     </div>
   </footer>
@@ -247,551 +236,68 @@
   <div id="gdpr-banner-root"></div>
   <div id="privacy-modal-root"></div>
 
-  <script type="module" src="../assets/js/gdpr.js?v=7"></script>
+  <script type="module" src="../assets/js/gdpr.js?v=8"></script>
   <script type="module">
-    import { DEALS, WFH_TESTING_SITES } from "../data/deals.js?v=7";
-
-    const LANGS = [
-      { code: "en", short: "EN", name: "English", dir: "ltr" },
-      { code: "bg", short: "BG", name: "Български", dir: "ltr" },
-      { code: "es", short: "ES", name: "Español", dir: "ltr" },
-      { code: "de", short: "DE", name: "Deutsch", dir: "ltr" },
-      { code: "fr", short: "FR", name: "Français", dir: "ltr" },
-      { code: "pt", short: "PT", name: "Português", dir: "ltr" },
-      { code: "zh", short: "中文", name: "简体中文", dir: "ltr" },
-      { code: "hi", short: "HI", name: "हिन्दी", dir: "ltr" },
-      { code: "ar", short: "AR", name: "العربية", dir: "rtl" },
-      { code: "ja", short: "JA", name: "日本語", dir: "ltr" }
-    ];
-
-    const UI = {
-      en: {
-        backHome: "← Back to VibeVault Hub", navVault: "The Vault", navBooks: "Digital Books", navDeals: "Best Digital Deals", navContact: "Contact",
-        eyebrow: "Best Digital Deals · Full Catalog",
-        title: "Hosting deals, WordPress plugins & every digital book in one fast hub.",
-        subtitle: "Everything from our Best Digital Deals collection now lives right here on VibeVault—filter by hosting & SEO tools, favorite WordPress plugins, online success books, health & free meal plans, self-help, or Amazon KDP kids' books.",
-        searchPh: "Search GreenGeeks, WPML, SEO, meal plans, KDP…",
-        tabAll: "All", tabHosting: "Hosting & SEO", tabPlugins: "WordPress Plugins", tabOnline: "Online Success", tabHealth: "Health & Free Meals", tabSelfHelp: "Self Help", tabKids: "Kids & Amazon KDP",
-        wfhKicker: "Work From Home Directory", wfhTitle: "22 Website & App User-Testing Platforms", wfhLead: "Get paid to test websites, apps, and prototypes from home. Click any platform below to apply directly.",
-        noTracking: "Built without tracking cookies.", privacy: "Privacy Policy (EU/GDPR)", cookies: "Cookie Preferences", empty: "No matching deals found—try another keyword or tab."
-      },
-      bg: {
-        backHome: "← Обратно към VibeVault", navVault: "Инструменти", navBooks: "Книги", navDeals: "Най-добри дигитални оферти", navContact: "Контакт",
-        eyebrow: "Best Digital Deals · Пълен каталог",
-        title: "Хостинг оферти, WordPress плъгини и всички дигитални книги на едно място.",
-        subtitle: "Цялата колекция от Best Digital Deals вече е директно във VibeVault — филтрирайте по хостинг и SEO, WordPress плъгини, книги за онлайн успех, здраве и безплатни хранителни планове, самопомощ или детски книги в Amazon KDP.",
-        searchPh: "Търси GreenGeeks, WPML, SEO, хранителни планове, KDP…",
-        tabAll: "Всички", tabHosting: "Хостинг и SEO", tabPlugins: "WordPress плъгини", tabOnline: "Онлайн успех", tabHealth: "Здраве и диети", tabSelfHelp: "Самопомощ", tabKids: "Детски и KDP",
-        wfhKicker: "Работа от вкъщи", wfhTitle: "22 платформи за тестване на сайтове и приложения", wfhLead: "Получавайте заплащане за тестване на сайтове и приложения от вкъщи.",
-        noTracking: "Създаден без проследяващи бисквитки.", privacy: "Политика за поверителност (ЕС/GDPR)", cookies: "Настройки за бисквитки", empty: "Няма намерени резултати — опитайте друга дума или категория."
-      },
-      es: {
-        backHome: "← Volver a VibeVault", navVault: "La Bóveda", navBooks: "Libros", navDeals: "Best Digital Deals", navContact: "Contacto",
-        eyebrow: "Best Digital Deals · Catálogo Completo",
-        title: "Ofertas de hosting, plugins de WordPress y todos los libros digitales en un solo lugar.",
-        subtitle: "Filtra por hosting y SEO, plugins favoritos de WordPress, éxito online, salud y menús gratis, autoayuda o libros infantiles en Amazon KDP.",
-        searchPh: "Buscar GreenGeeks, WPML, SEO, dietas, KDP…",
-        tabAll: "Todo", tabHosting: "Hosting y SEO", tabPlugins: "Plugins WordPress", tabOnline: "Éxito Online", tabHealth: "Salud y Menús Gratis", tabSelfHelp: "Autoayuda", tabKids: "Niños y Amazon KDP",
-        wfhKicker: "Trabajo desde Casa", wfhTitle: "22 Plataformas de Pruebas de Sitios y Apps", wfhLead: "Gana dinero probando sitios web y aplicaciones desde casa.",
-        noTracking: "Creado sin cookies de rastreo.", privacy: "Política de Privacidad (UE/RGPD)", cookies: "Preferencias de Cookies", empty: "No se encontraron resultados."
-      },
-      de: {
-        backHome: "← Zurück zu VibeVault", navVault: "Der Vault", navBooks: "E-Books", navDeals: "Best Digital Deals", navContact: "Kontakt",
-        eyebrow: "Best Digital Deals · Gesamtkatalog",
-        title: "Hosting-Deals, WordPress-Plugins & alle E-Books an einem schnellen Ort.",
-        subtitle: "Filtere nach Hosting & SEO-Tools, WordPress-Plugins, Online-Business-Büchern, Gesundheit & Gratis-Essensplänen, Selbsthilfe oder Amazon-KDP-Kinderbüchern.",
-        searchPh: "Suche nach GreenGeeks, WPML, SEO, KDP…",
-        tabAll: "Alle", tabHosting: "Hosting & SEO", tabPlugins: "WordPress-Plugins", tabOnline: "Online-Erfolg", tabHealth: "Gesundheit", tabSelfHelp: "Selbsthilfe", tabKids: "Kinder & KDP",
-        wfhKicker: "Homeoffice-Verzeichnis", wfhTitle: "22 Plattformen für Website- & App-Tests", wfhLead: "Teste Websites und Apps von zu Hause gegen Bezahlung.",
-        noTracking: "Ohne Tracking-Cookies gebaut.", privacy: "Datenschutz (EU/DSGVO)", cookies: "Cookie-Einstellungen", empty: "Keine passenden Einträge gefunden."
-      },
-      fr: {
-        backHome: "← Retour à VibeVault", navVault: "Le Coffre", navBooks: "Livres", navDeals: "Best Digital Deals", navContact: "Contact",
-        eyebrow: "Best Digital Deals · Catalogue Complet",
-        title: "Offres d'hébergement, plugins WordPress et livres numériques réunis au même endroit.",
-        subtitle: "Filtrez par hébergement & SEO, plugins WordPress, réussite en ligne, santé & plans repas gratuits, développement personnel ou livres jeunesse Amazon KDP.",
-        searchPh: "Rechercher GreenGeeks, WPML, SEO, KDP…",
-        tabAll: "Tout", tabHosting: "Hébergement & SEO", tabPlugins: "Plugins WordPress", tabOnline: "Succès en Ligne", tabHealth: "Santé & Repas", tabSelfHelp: "Développement Personnel", tabKids: "Enfants & KDP",
-        wfhKicker: "Travail à Domicile", wfhTitle: "22 Plateformes de Tests de Sites et d'Apps", wfhLead: "Soyez rémunéré pour tester des sites web et applications depuis chez vous.",
-        noTracking: "Conçu sans cookies de suivi.", privacy: "Confidentialité (UE/RGPD)", cookies: "Préférences Cookies", empty: "Aucun résultat trouvé."
-      },
-      pt: {
-        backHome: "← Voltar ao VibeVault", navVault: "O Cofre", navBooks: "Livros", navDeals: "Best Digital Deals", navContact: "Contato",
-        eyebrow: "Best Digital Deals · Catálogo Completo",
-        title: "Ofertas de hospedagem, plugins WordPress e todos os livros digitais em um só lugar.",
-        subtitle: "Filtre por hospedagem e SEO, plugins WordPress, sucesso online, saúde e planos alimentares grátis, autoajuda ou livros infantis na Amazon KDP.",
-        searchPh: "Buscar GreenGeeks, WPML, SEO, KDP…",
-        tabAll: "Tudo", tabHosting: "Hospedagem & SEO", tabPlugins: "Plugins WordPress", tabOnline: "Sucesso Online", tabHealth: "Saúde", tabSelfHelp: "Autoajuda", tabKids: "Infantil & KDP",
-        wfhKicker: "Trabalho Remoto", wfhTitle: "22 Plataformas de Testes de Sites e Apps", wfhLead: "Receba para testar sites e aplicativos trabalhando de casa.",
-        noTracking: "Construído sem cookies de rastreamento.", privacy: "Privacidade (UE/RGPD)", cookies: "Preferências de Cookies", empty: "Nenhum resultado encontrado."
-      },
-      zh: {
-        backHome: "← 返回 VibeVault 主页", navVault: "工具库", navBooks: "电子书", navDeals: "Best Digital Deals", navContact: "联系",
-        eyebrow: "Best Digital Deals · 完整目录",
-        title: "主机优惠、WordPress 插件与全部电子书一站直达。",
-        subtitle: "按主机与 SEO 工具、常用 WordPress 插件、线上创业电子书、健康与免费食谱、自我成长或 Amazon KDP 儿童读物快速筛选。",
-        searchPh: "搜索 GreenGeeks、WPML、SEO、KDP…",
-        tabAll: "全部", tabHosting: "主机与 SEO", tabPlugins: "WordPress 插件", tabOnline: "线上成功", tabHealth: "健康与免费食谱", tabSelfHelp: "自我成长", tabKids: "儿童与 KDP",
-        wfhKicker: "居家远程副业目录", wfhTitle: "22 个网站与应用用户体验测试平台", wfhLead: "在家测试网站和 App 赚取报酬，点击下方链接直接申请。",
-        noTracking: "本站不使用追踪 Cookie。", privacy: "隐私政策 (EU/GDPR)", cookies: "Cookie 设置", empty: "未找到匹配项目。"
-      },
-      hi: {
-        backHome: "← VibeVault होम पर लौटें", navVault: "वॉल्ट", navBooks: "बुक्स", navDeals: "Best Digital Deals", navContact: "संपर्क",
-        eyebrow: "Best Digital Deals · पूरा कैटलॉग",
-        title: "होस्टिंग डील्स, WordPress प्लगइन्स और सभी डिजिटल किताबें एक ही जगह।",
-        subtitle: "होस्टिंग व SEO टूल्स, WordPress प्लगइन्स, ऑनलाइन बिज़नेस, हेल्थ व फ्री मील प्लान्स, सेल्फ-हेल्प और Amazon KDP किड्स बुक्स के अनुसार फ़िल्टर करें।",
-        searchPh: "GreenGeeks, WPML, SEO, KDP खोजें…",
-        tabAll: "सभी", tabHosting: "होस्टिंग व SEO", tabPlugins: "WordPress प्लगइन्स", tabOnline: "ऑनलाइन सफलता", tabHealth: "हेल्थ व मील प्लान्स", tabSelfHelp: "सेल्फ-हेल्प", tabKids: "किड्स व KDP",
-        wfhKicker: "वर्क फ्रॉम होम डायरेक्टरी", wfhTitle: "22 वेबसाइट और ऐप टेस्टिंग प्लेटफ़ॉर्म", wfhLead: "घर बैठे वेबसाइट और ऐप टेस्ट करके कमाई करें।",
-        noTracking: "बिना ट्रैकिंग कुकीज़ के बनाया गया।", privacy: "गोपनीयता नीति (EU/GDPR)", cookies: "कुकी सेटिंग्स", empty: "कोई मिलान नहीं मिला।"
-      },
-      ar: {
-        backHome: "العودة إلى VibeVault →", navVault: "الخزنة", navBooks: "الكتب", navDeals: "Best Digital Deals", navContact: "تواصل",
-        eyebrow: "Best Digital Deals · الدليل الكامل",
-        title: "عروض الاستضافة وإضافات ووردبريس وجميع الكتب الرقمية في مكان واحد سريع.",
-        subtitle: "صفِّ العروض حسب الاستضافة والسيو، إضافات ووردبريس، كتب النجاح عبر الإنترنت، الصحة وخطط الوجبات المجانية، تطوير الذات، وكتب الأطفال على Amazon KDP.",
-        searchPh: "ابحث عن GreenGeeks أو WPML أو SEO أو KDP…",
-        tabAll: "الكل", tabHosting: "الاستضافة والسيو", tabPlugins: "إضافات ووردبريس", tabOnline: "النجاح عبر الإنترنت", tabHealth: "الصحة والوجبات", tabSelfHelp: "تطوير الذات", tabKids: "الأطفال وKDP",
-        wfhKicker: "دليل العمل من المنزل", wfhTitle: "22 منصة لاختبار المواقع والتطبيقات", wfhLead: "احصل على مقابل مادي لاختبار المواقع والتطبيقات من المنزل.",
-        noTracking: "مبني دون ملفات تتبع.", privacy: "سياسة الخصوصية (EU/GDPR)", cookies: "تفضيلات ملفات الارتباط", empty: "لم يتم العثور على نتائج مطابقة."
-      },
-      ja: {
-        backHome: "← VibeVaultホームへ戻る", navVault: "ツール庫", navBooks: "書籍", navDeals: "Best Digital Deals", navContact: "お問い合わせ",
-        eyebrow: "Best Digital Deals · 全カタログ",
-        title: "ホスティング特典・WordPressプラグイン・電子書籍を1か所に集約。",
-        subtitle: "ホスティング＆SEO、WordPressプラグイン、オンラインビジネス書籍、健康・無料ミールプラン、自己啓発、Amazon KDPキッズ書籍で絞り込めます。",
-        searchPh: "GreenGeeks, WPML, SEO, KDP などを検索…",
-        tabAll: "すべて", tabHosting: "ホスティング & SEO", tabPlugins: "WordPressプラグイン", tabOnline: "オンライン実践", tabHealth: "健康・食事プラン", tabSelfHelp: "自己啓発", tabKids: "キッズ & KDP",
-        wfhKicker: "在宅ワーク向け一覧", wfhTitle: "22のサイト・アプリユーザーテストプラットフォーム", wfhLead: "自宅からWebサイトやアプリをテストして報酬を得られるサービス一覧です。",
-        noTracking: "トラッキングCookie不使用。", privacy: "プライバシーポリシー (EU/GDPR)", cookies: "Cookie設定", empty: "一致する項目が見つかりませんでした。"
-      }
-    };
-
-    /* Built-in full Bulgarian translations for all 42 cards (zero external fetch) */
-    const BG_DEALS = {
-      "deal-greengeeks": {
-        badge: "Топ избор · Еко хостинг",
-        price: "Специална оферта",
-        title: "GreenGeeks Web Hosting",
-        description: "Бърз, сигурен и екологичен уеб хостинг — нашият №1 избор след реални тестове за WordPress и контентни сайтове.",
-        cta: "Започни сега"
-      },
-      "deal-siteground": {
-        badge: "Високоскоростен хостинг",
-        price: "До 500% по-бърз",
-        title: "SiteGround Hosting",
-        description: "Управляван WordPress хостинг, създаден за висока скорост, стабилен ъптайм и лесно разрастване.",
-        cta: "Виж SiteGround"
-      },
-      "deal-systeme": {
-        badge: "Всичко в едно маркетинг",
-        price: "Безплатен завинаги",
-        title: "Systeme.io",
-        description: "Фунии, имейл маркетинг, курсове и сайт на едно място — започнете безплатно без кредитна карта.",
-        cta: "Безплатен акаунт"
-      },
-      "deal-surfer": {
-        badge: "AI SEO инструмент",
-        price: "Виж плановете",
-        title: "Surfer SEO",
-        description: "AI платформа за SEO оптимизация на съдържание, която помага на статиите ви да се класират по-високо в Google.",
-        cta: "Изпробвай Surfer",
-        secondaryCta: "Виж цени"
-      },
-      "deal-moneyrobot": {
-        badge: "SEO автоматизация",
-        price: "Партньорска оферта",
-        title: "Money Robot SEO Software",
-        description: "Софтуер за автоматизирани SEO кампании и изграждане на линкове за по-добра онлайн видимост.",
-        cta: "Виж Money Robot"
-      },
-      "deal-mlgs": {
-        badge: "Генериране на лийдове",
-        price: "Дневни лийдове",
-        title: "MyLeadGenSecret",
-        description: "Система за ежедневни opt-in лийдове с вграден инструмент за имейл кампании за афилиейт маркетинг.",
-        cta: "Виж офертата"
-      },
-      "deal-appcreator": {
-        badge: "Създаване на приложения",
-        price: "Безплатен инструмент",
-        title: "Създай свое приложение (AppCreator24)",
-        description: "Създавайте и публикувайте мобилни приложения без да пишете код от нулата.",
-        cta: "Отвори инструмента"
-      },
-      "deal-sidehustlestack": {
-        badge: "Каталог с ресурси",
-        price: "Безплатен каталог",
-        title: "Side Hustle Stack",
-        description: "Подбран каталог от платформи и гъвкави начини за допълнителен онлайн доход.",
-        cta: "Разгледай каталога",
-        secondaryCta: "Чаша чай"
-      },
-      "deal-blog": {
-        badge: "SEO и хостинг блог",
-        price: "Безплатни статии",
-        title: "Best SEO & Hosting Blog",
-        description: "Практически статии, съвети за хостинг и SEO ръководства в нашия блог.",
-        cta: "Чети блога"
-      },
-      "wp-wpml": {
-        badge: "Многоезичност · WP плъгин",
-        price: "Мигновен достъп",
-        title: "WPML Multilingual Plugin",
-        description: "Превърнете всеки WordPress сайт в многоезичен с управление на преводи и SEO-приятелски URL адреси.",
-        cta: "Вземи плъгина",
-        secondaryCta: "Официално демо"
-      },
-      "wp-smartcrawl": {
-        badge: "SEO и анализи · WP плъгин",
-        price: "Мигновен достъп",
-        title: "SmartCrawl Pro SEO",
-        description: "Автоматизиран WordPress SEO пакет от WPMU DEV с карти на сайта, schema и проверки за четимост.",
-        cta: "Вземи плъгина",
-        secondaryCta: "Официално демо"
-      },
-      "wp-crawler": {
-        badge: "AI и автоматизация · WP плъгин",
-        price: "Мигновен достъп",
-        title: "WP Content Crawler",
-        description: "Автоматично събиране и организиране на уеб съдържание директно във вашия WordPress сайт по график.",
-        cta: "Вземи плъгина",
-        secondaryCta: "Официално демо"
-      },
-      "wp-hummingbird": {
-        badge: "Скорост и кеширане · WP плъгин",
-        price: "Мигновен достъп",
-        title: "WP Hummingbird Pro",
-        description: "Пълно кеширане на страници, оптимизация на ресурси и Core Web Vitals за по-бърз WordPress.",
-        cta: "Вземи плъгина",
-        secondaryCta: "Официално демо"
-      },
-      "wp-seopress": {
-        badge: "SEO пакет · WP плъгин",
-        price: "Мигновен достъп",
-        title: "SEOPress PRO",
-        description: "Бърз и лек WordPress SEO плъгин със структурирани данни, WooCommerce SEO и пренасочвания.",
-        cta: "Вземи плъгина",
-        secondaryCta: "Официално демо"
-      },
-      "wp-w3tc": {
-        badge: "Кеширане · WP плъгин",
-        price: "Мигновен достъп",
-        title: "W3 Total Cache",
-        description: "Професионално кеширане на страници, обекти и бази данни с CDN интеграция за натоварени сайтове.",
-        cta: "Вземи плъгина",
-        secondaryCta: "Официално демо"
-      },
-      "wp-optimize": {
-        badge: "Оптимизация · WP плъгин",
-        price: "Мигновен достъп",
-        title: "WP-Optimize",
-        description: "Всичко в едно инструмент за компресия на изображения, почистване на база данни и кеширане.",
-        cta: "Вземи плъгина",
-        secondaryCta: "Официално демо"
-      },
-      "wp-perfmatters": {
-        badge: "Управление на скриптове · WP плъгин",
-        price: "Мигновен достъп",
-        title: "Perfmatters",
-        description: "Изключете ненужните WordPress скриптове по страници и намалете заявките за максимален PageSpeed резултат.",
-        cta: "Вземи плъгина",
-        secondaryCta: "Официално демо"
-      },
-      "book-attraction-market": {
-        badge: "Онлайн успех · Е-книга",
-        price: "Мигновено изтегляне",
-        title: "Attraction Market",
-        description: "Спрете студените продажби и изградете позициониране и съдържание, което само привлича клиенти.",
-        cta: "Вземи е-книгата"
-      },
-      "book-side-hustle-success": {
-        badge: "Онлайн успех · Е-книга + Аудио",
-        price: "Мигновено изтегляне",
-        title: "Side Hustle Success",
-        description: "Практическо ръководство за печеливш страничен проект успоредно с основната ви работа — налично и като аудиокнига.",
-        cta: "Вземи е-книгата",
-        secondaryCta: "Аудиокнига"
-      },
-      "book-web-domination": {
-        badge: "Онлайн успех · Е-книга",
-        price: "Мигновено изтегляне",
-        title: "Web Domination",
-        description: "План стъпка по стъпка за изграждане на устойчив онлайн бизнес, таргетиран трафик и продажби.",
-        cta: "Вземи е-книгата"
-      },
-      "book-niche-research": {
-        badge: "Онлайн успех · Е-книга + Аудио",
-        price: "Мигновено изтегляне",
-        title: "Niche Research",
-        description: "Открийте как бързо да намирате печеливши ниши и да проверявате реалното търсене преди старта.",
-        cta: "Вземи е-книгата",
-        secondaryCta: "Аудиокнига"
-      },
-      "book-business-startup-kit": {
-        badge: "Онлайн успех · Комплект",
-        price: "Мигновено изтегляне",
-        title: "Business Startup Kit",
-        description: "От празна страница до работещ онлайн магазин — домейни, хостинг, SEO основи и списъци за старт.",
-        cta: "Вземи комплекта"
-      },
-      "book-marketing-secrets": {
-        badge: "Онлайн успех · Е-книга",
-        price: "Мигновено изтегляне",
-        title: "Internet Marketing Secrets",
-        description: "Ключови принципи на дигиталния маркетинг, фунии и конверсии, които работят независимо от алгоритмите.",
-        cta: "Вземи е-книгата"
-      },
-      "book-seo-1": {
-        badge: "SEO поредица · Част 1",
-        price: "Мигновено изтегляне",
-        title: "SEO Strategies — Част 1",
-        description: "Основни on-page SEO техники, ключови думи и структура на сайта за по-добро класиране.",
-        cta: "Вземи Част 1"
-      },
-      "book-seo-2": {
-        badge: "SEO поредица · Част 2",
-        price: "$6.99",
-        title: "SEO Strategies — Част 2",
-        description: "Напреднали тактики за класиране, авторитет и оптимизация за дългосрочен органичен трафик.",
-        cta: "Вземи Част 2"
-      },
-      "book-chatgpt-guide": {
-        badge: "AI наръчник · Е-книга",
-        price: "Мигновено изтегляне",
-        title: "ChatGPT: Пълно ръководство за NLP и текст",
-        description: "Практическо обяснение как да пишете промптове, автоматизирате текстове и получавате по-точни резултати.",
-        cta: "Вземи наръчника"
-      },
-      "book-500-prompts": {
-        badge: "AI промптове · Пакет",
-        price: "$6.99",
-        title: "Пакет с 500+ GPT промпта",
-        description: "Над 500 готови ChatGPT промпта за маркетинг, създаване на съдържание, продуктивност и онлайн бизнес.",
-        cta: "Вземи 500+ промпта",
-        secondaryCta: "Чаша чай"
-      },
-      "book-free-ebooks": {
-        badge: "Безплатно изтегляне",
-        price: "БЕЗПЛАТНО",
-        title: "Стартов пакет безплатни е-книги",
-        description: "Изтеглете безплатната ни стартова дигитална книга директно от Google Drive — без регистрация.",
-        cta: "Изтегли безплатно"
-      },
-      "health-free-meals": {
-        badge: "Безплатно · Здраве",
-        price: "БЕЗПЛАТНО",
-        title: "БЕЗПЛАТНИ хранителни планове",
-        description: "Готови дневни хранителни планове за балансирано хранене без колебания — мигновено безплатно PDF изтегляне.",
-        cta: "Изтегли безплатно"
-      },
-      "health-belly-diet": {
-        badge: "Здраве · Deluxe е-книга",
-        price: "Мигновено изтегляне",
-        title: "Lose Your Belly Diet Deluxe",
-        description: "Ясно ръководство за хранене и устойчиви навици за намаляване на коремните мазнини.",
-        cta: "Поръчай копие"
-      },
-      "health-diet-bundle": {
-        badge: "Най-добра стойност · 3 книги",
-        price: "$27 (Всички 3 книги)",
-        title: "Diet Plan Secrets — Пълен пакет от 3 книги",
-        description: "Вземете Detox Diet Basics, Exercise Without Effort и Low Carb Diet Book заедно с отстъпка.",
-        cta: "Вземи 3-те ($27)"
-      },
-      "health-detox": {
-        badge: "Diet Plan Secrets · Е-книга",
-        price: "Мигновено изтегляне",
-        title: "Detox Diet Basics",
-        description: "Лек и ясен план за рестарт на хранителните навици и премахване на умората от преработени храни.",
-        cta: "Вземи е-книгата"
-      },
-      "health-exercise": {
-        badge: "Diet Plan Secrets · Е-книга",
-        price: "Мигновено изтегляне",
-        title: "Exercise Without Effort",
-        description: "Лесни за следване двигателни рутини, които се вписват дори в най-натоварените работни дни.",
-        cta: "Вземи е-книгата"
-      },
-      "health-lowcarb": {
-        badge: "Diet Plan Secrets · Е-книга",
-        price: "Мигновено изтегляне",
-        title: "Low Carb Diet Book",
-        description: "Практични нисковъглехидратни заместители и структура на храненията без сложно броене.",
-        cta: "Вземи е-книгата"
-      },
-      "self-make-it-happen": {
-        badge: "Самопомощ · Бонус пакет",
-        price: "Специална оферта",
-        title: "Make It Happen",
-        description: "Превърнете отлагането в действие с практическо ръководство за нагласа и включени бонус ресурси.",
-        cta: "Започни днес"
-      },
-      "self-law-attraction": {
-        badge: "Самопомощ · Е-книга",
-        price: "$9.99",
-        title: "Law of Attraction — Вашето истинско призвание",
-        description: "Съчетайте фокус, ежедневни навици и ясни цели, за да постигате значими лични и професионални резултати.",
-        cta: "Вземи ($9.99)"
-      },
-      "self-true-potential": {
-        badge: "Самопомощ · Е-книга",
-        price: "Мигновено изтегляне",
-        title: "Your True Potential",
-        description: "Преодолейте съмненията и изградете практична увереност, която расте всяка седмица.",
-        cta: "Вземи е-книгата"
-      },
-      "kids-kdp-store": {
-        badge: "Amazon KDP · Авторски магазин",
-        price: "Хартиени и Kindle",
-        title: "Inkwell Press в Amazon KDP",
-        description: "Разгледайте пълния каталог от печатни и Kindle книги на Inkwell Press директно в Amazon.",
-        cta: "Към Amazon"
-      },
-      "kids-az-adventure": {
-        badge: "Деца · Дигитална книжка",
-        price: "Мигновено изтегляне",
-        title: "A-Z Adventure",
-        description: "Забавна приключенска книжка с азбуката, създадена да помогне на малките читатели да учат буквите с усмивка.",
-        cta: "Вземи книжката"
-      },
-      "kids-counting": {
-        badge: "Деца · Учене чрез игра",
-        price: "Мигновено изтегляне",
-        title: "Counting with Friends",
-        description: "Приятелска книжка със задачи за броене, която превръща ученето на числата в игра без екрани.",
-        cta: "Вземи книжката"
-      },
-      "kids-fun-1": {
-        badge: "Деца · Учене чрез игра",
-        price: "Мигновено изтегляне",
-        title: "Learning Made Fun — Издание 1",
-        description: "Занимателна образователна книжка от поредицата Fun With за най-малките.",
-        cta: "Вземи книжката"
-      },
-      "kids-fun-2": {
-        badge: "Деца · Учене чрез игра",
-        price: "Мигновено изтегляне",
-        title: "Learning Made Fun — Издание 2",
-        description: "Допълнително заглавие от колекцията Fun With за ранно обучение чрез игра.",
-        cta: "Вземи книжката"
-      }
-    };
-
-    const PHRASES = {
-      es: { "Special Deal": "Oferta especial", "Up to 500% Faster": "Hasta 500% más rápido", "Free Forever Plan": "Gratis para siempre", "Check Plans": "Ver planes", "Instant Access": "Acceso inmediato", "Instant Download": "Descarga inmediata", "FREE": "GRATIS", "Get Started": "Empezar", "Explore SiteGround": "Ver SiteGround", "Get Free Account": "Cuenta gratis", "See Pricing": "Ver precios", "Try Surfer": "Probar Surfer", "Get Plugin": "Obtener plugin", "Official Demo": "Demo oficial", "Get eBook": "Obtener eBook", "Get Audiobook": "Audiolibro", "Download Free": "Descargar gratis", "Get Book": "Obtener libro", "Visit Amazon Store": "Ver en Amazon" },
-      de: { "Special Deal": "Sonderangebot", "Up to 500% Faster": "Bis zu 500 % schneller", "Free Forever Plan": "Dauerhaft kostenlos", "Check Plans": "Tarife ansehen", "Instant Access": "Sofortzugriff", "Instant Download": "Sofort-Download", "FREE": "GRATIS", "Get Started": "Jetzt starten", "Explore SiteGround": "Zu SiteGround", "Get Free Account": "Gratis starten", "See Pricing": "Preise ansehen", "Try Surfer": "Surfer testen", "Get Plugin": "Plugin holen", "Official Demo": "Offizielle Demo", "Get eBook": "E-Book holen", "Get Audiobook": "Hörbuch", "Download Free": "Gratis laden", "Get Book": "Buch holen", "Visit Amazon Store": "Zu Amazon" },
-      fr: { "Special Deal": "Offre spéciale", "Up to 500% Faster": "Jusqu'à 500 % plus rapide", "Free Forever Plan": "Gratuit à vie", "Check Plans": "Voir les offres", "Instant Access": "Accès immédiat", "Instant Download": "Téléchargement immédiat", "FREE": "GRATUIT", "Get Started": "Commencer", "Explore SiteGround": "Voir SiteGround", "Get Free Account": "Compte gratuit", "See Pricing": "Voir tarifs", "Try Surfer": "Essayer Surfer", "Get Plugin": "Obtenir le plugin", "Official Demo": "Démo officielle", "Get eBook": "Obtenir l'eBook", "Get Audiobook": "Livre audio", "Download Free": "Télécharger", "Get Book": "Obtenir le livre", "Visit Amazon Store": "Voir sur Amazon" },
-      pt: { "Special Deal": "Oferta especial", "Up to 500% Faster": "Até 500% mais rápido", "Free Forever Plan": "Grátis para sempre", "Check Plans": "Ver planos", "Instant Access": "Acesso imediato", "Instant Download": "Download imediato", "FREE": "GRÁTIS", "Get Started": "Começar", "Explore SiteGround": "Ver SiteGround", "Get Free Account": "Conta grátis", "See Pricing": "Ver preços", "Try Surfer": "Testar Surfer", "Get Plugin": "Obter plugin", "Official Demo": "Demo oficial", "Get eBook": "Obter eBook", "Get Audiobook": "Audiolivro", "Download Free": "Baixar grátis", "Get Book": "Obter livro", "Visit Amazon Store": "Ir à Amazon" },
-      zh: { "Special Deal": "特惠方案", "Up to 500% Faster": "提速最高 500%", "Free Forever Plan": "永久免费版", "Check Plans": "查看方案", "Instant Access": "即时获取", "Instant Download": "立即下载", "FREE": "免费", "Get Started": "立即开始", "Explore SiteGround": "查看 SiteGround", "Get Free Account": "免费注册", "See Pricing": "查看价格", "Try Surfer": "试用 Surfer", "Get Plugin": "获取插件", "Official Demo": "官方演示", "Get eBook": "获取电子书", "Get Audiobook": "有声书", "Download Free": "免费下载", "Get Book": "获取图书", "Visit Amazon Store": "访问 Amazon" },
-      hi: { "Special Deal": "विशेष ऑफर", "Up to 500% Faster": "500% तक तेज़", "Free Forever Plan": "हमेशा के लिए मुफ्त", "Check Plans": "प्लान देखें", "Instant Access": "तुरंत एक्सेस", "Instant Download": "तुरंत डाउनलोड", "FREE": "मुफ्त", "Get Started": "शुरू करें", "Explore SiteGround": "SiteGround देखें", "Get Free Account": "मुफ्त खाता", "See Pricing": "कीमत देखें", "Try Surfer": "Surfer आज़माएं", "Get Plugin": "प्लगइन लें", "Official Demo": "डेमो देखें", "Get eBook": "ई-बुक लें", "Get Audiobook": "ऑडियोबुक", "Download Free": "मुफ्त डाउनलोड", "Get Book": "किताब लें", "Visit Amazon Store": "Amazon देखें" },
-      ar: { "Special Deal": "عرض خاص", "Up to 500% Faster": "أسرع حتى 500%", "Free Forever Plan": "مجاني للأبد", "Check Plans": "عرض الخطط", "Instant Access": "وصول فوري", "Instant Download": "تحميل فوري", "FREE": "مجاني", "Get Started": "ابدأ الآن", "Explore SiteGround": "استكشف SiteGround", "Get Free Account": "حساب مجاني", "See Pricing": "عرض الأسعار", "Try Surfer": "جرّب Surfer", "Get Plugin": "احصل على الإضافة", "Official Demo": "العرض الرسمي", "Get eBook": "احصل على الكتاب", "Get Audiobook": "الكتاب الصوتي", "Download Free": "تحميل مجاني", "Get Book": "احصل على الكتاب", "Visit Amazon Store": "متجر أمازون" },
-      ja: { "Special Deal": "特別オファー", "Up to 500% Faster": "最大500%高速化", "Free Forever Plan": "ずっと無料", "Check Plans": "プランを見る", "Instant Access": "即時アクセス", "Instant Download": "即時ダウンロード", "FREE": "無料", "Get Started": "今すぐ始める", "Explore SiteGround": "SiteGroundを見る", "Get Free Account": "無料アカウント", "See Pricing": "料金を見る", "Try Surfer": "Surferを試す", "Get Plugin": "プラグイン入手", "Official Demo": "公式デモ", "Get eBook": "電子書籍を入手", "Get Audiobook": "オーディオブック", "Download Free": "無料ダウンロード", "Get Book": "本を入手", "Visit Amazon Store": "Amazonへ" }
-    };
+    import { DEALS, WFH_TESTING_SITES } from "../data/deals.js?v=8";
 
     const escapeHTML = (s = "") =>
-      String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      String(s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
 
     let activeCat = "all";
     let searchTerm = "";
-    let activeLang = "en";
-
-    function getLocalizedDeal(item) {
-      if (activeLang === "bg" && BG_DEALS[item.id]) {
-        return { ...item, ...BG_DEALS[item.id] };
-      }
-      const pMap = PHRASES[activeLang];
-      if (pMap) {
-        return {
-          ...item,
-          price: pMap[item.price] || item.price,
-          cta: pMap[item.cta] || item.cta,
-          secondaryCta: item.secondaryCta ? (pMap[item.secondaryCta] || item.secondaryCta) : item.secondaryCta
-        };
-      }
-      return item;
-    }
-
-    function detectLang() {
-      const codes = new Set(LANGS.map((l) => l.code));
-      const norm = (t) => { const b = String(t || "").toLowerCase().split("-")[0]; return codes.has(b) ? b : null; };
-      const q = norm(new URLSearchParams(location.search).get("lang"));
-      if (q) return q;
-      try { const saved = norm(localStorage.getItem("vv_lang")); if (saved) return saved; } catch {}
-      for (const tag of navigator.languages || [navigator.language]) {
-        const m = norm(tag);
-        if (m) return m;
-      }
-      return "en";
-    }
-
-    function applyLang(code, persist = false) {
-      const meta = LANGS.find((l) => l.code === code) || LANGS[0];
-      activeLang = meta.code;
-      if (persist) { try { localStorage.setItem("vv_lang", meta.code); } catch {} }
-      document.documentElement.lang = meta.code;
-      document.documentElement.dir = meta.dir;
-      const dict = UI[meta.code] || UI.en;
-      document.querySelectorAll("[data-t]").forEach((el) => {
-        const val = dict[el.getAttribute("data-t")];
-        if (val) el.textContent = val;
-      });
-      const searchEl = document.getElementById("deals-search");
-      if (searchEl && dict.searchPh) searchEl.placeholder = dict.searchPh;
-      const codeEl = document.getElementById("current-lang-code");
-      if (codeEl) codeEl.textContent = meta.short;
-      renderDeals();
-    }
 
     function renderDeals() {
       const grid = document.getElementById("deals-grid");
-      const dict = UI[activeLang] || UI.en;
-      const q = searchTerm.trim().toLowerCase();
+      if (!grid) return;
 
+      const q = searchTerm.trim().toLowerCase();
       const filtered = DEALS.filter((item) => {
-        const tItem = getLocalizedDeal(item);
         const catOk = activeCat === "all" || item.category === activeCat;
         const textOk =
           !q ||
           item.title.toLowerCase().includes(q) ||
           item.description.toLowerCase().includes(q) ||
-          item.badge.toLowerCase().includes(q) ||
-          tItem.title.toLowerCase().includes(q) ||
-          tItem.description.toLowerCase().includes(q) ||
-          tItem.badge.toLowerCase().includes(q);
+          item.badge.toLowerCase().includes(q);
         return catOk && textOk;
       });
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<p class="deals-empty">${escapeHTML(dict.empty)}</p>`;
+        grid.innerHTML = `<p class="deals-empty">No matching deals found—try another keyword or tab.</p>`;
         return;
       }
 
       grid.innerHTML = filtered
         .map((item) => {
-          const tItem = getLocalizedDeal(item);
           const badgeClass =
-            item.category === "hosting" ? "badge-ai" :
-            item.category === "plugins" ? "badge-automation" :
-            item.category === "health" ? "badge-emerald" : "badge-ai";
+            item.category === "hosting"
+              ? "badge-ai"
+              : item.category === "plugins"
+              ? "badge-automation"
+              : item.category === "health"
+              ? "badge-emerald"
+              : "badge-ai";
 
           const secondaryBtn = item.secondaryLink
-            ? `<a href="${escapeHTML(item.secondaryLink)}" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm">${escapeHTML(tItem.secondaryCta || "Details")} ↗</a>`
+            ? `<a href="${escapeHTML(item.secondaryLink)}" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm">${escapeHTML(item.secondaryCta || "Details")} ↗</a>`
             : "";
 
           return `
             <article class="deal-card">
               <div>
-                <span class="card-badge ${badgeClass}">${escapeHTML(tItem.badge)}</span>
-                <h3 class="card-title">${escapeHTML(tItem.title)}</h3>
-                <p class="card-desc">${escapeHTML(tItem.description)}</p>
+                <span class="card-badge ${badgeClass}">${escapeHTML(item.badge)}</span>
+                <h3 class="card-title">${escapeHTML(item.title)}</h3>
+                <p class="card-desc">${escapeHTML(item.description)}</p>
               </div>
               <div class="card-footer">
-                <span class="card-price">${escapeHTML(tItem.price)}</span>
+                <span class="card-price">${escapeHTML(item.price)}</span>
                 <div class="deal-actions">
                   ${secondaryBtn}
                   <a href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-                    ${escapeHTML(tItem.cta)} <span aria-hidden="true">↗</span>
+                    ${escapeHTML(item.cta)} <span aria-hidden="true">↗</span>
                   </a>
                 </div>
               </div>
@@ -805,35 +311,8 @@
       const wrap = document.getElementById("wfh-chips");
       if (!wrap) return;
       wrap.innerHTML = WFH_TESTING_SITES.map(
-        (site) => `<a href="${escapeHTML(site.url)}" target="_blank" rel="noopener noreferrer" class="wfh-chip">${escapeHTML(site.name)} <span aria-hidden="true">↗</span></a>`
+        (site) => `<a href="${escapeHTML(site.url)}" target="_blank" rel="noopener noreferrer" class="wfh-chip notranslate">${escapeHTML(site.name)} <span aria-hidden="true">↗</span></a>`
       ).join("");
-    }
-
-    function initLangMenu() {
-      const switcher = document.getElementById("lang-switcher");
-      const toggle = document.getElementById("lang-toggle");
-      const menu = document.getElementById("lang-menu");
-      menu.innerHTML = LANGS.map(
-        (l) => `<li role="none"><button type="button" class="lang-option" role="option" data-lang="${l.code}"><span class="lang-native">${l.name}</span><span class="lang-tag">${l.short}</span></button></li>`
-      ).join("");
-
-      toggle.addEventListener("click", () => {
-        menu.hidden = !menu.hidden;
-        toggle.setAttribute("aria-expanded", String(!menu.hidden));
-      });
-      menu.addEventListener("click", (e) => {
-        const btn = e.target.closest(".lang-option");
-        if (!btn) return;
-        applyLang(btn.dataset.lang, true);
-        menu.hidden = true;
-        toggle.setAttribute("aria-expanded", "false");
-      });
-      document.addEventListener("click", (e) => {
-        if (!menu.hidden && !switcher.contains(e.target)) {
-          menu.hidden = true;
-          toggle.setAttribute("aria-expanded", "false");
-        }
-      });
     }
 
     function boot() {
@@ -867,9 +346,8 @@
       const yearEl = document.getElementById("footer-year");
       if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-      initLangMenu();
+      renderDeals();
       renderWFH();
-      applyLang(detectLang(), false);
     }
 
     if (document.readyState === "loading") {
@@ -878,5 +356,21 @@
       boot();
     }
   </script>
+
+  <!-- GTranslate Auto-Translator Widget -->
+  <div class="gtranslate_wrapper"></div>
+  <script>
+    window.gtranslateSettings = {
+      default_language: "en",
+      native_language_names: true,
+      detect_browser_language: true,
+      languages: ["en", "bg", "es", "de", "fr", "pt", "zh-CN", "hi", "ar", "ja"],
+      wrapper_selector: ".gtranslate_wrapper",
+      switcher_horizontal_position: "right",
+      switcher_vertical_position: "bottom",
+      float_switcher_open_direction: "top"
+    };
+  </script>
+  <script src="https://cdn.gtranslate.net/widgets/latest/float.js" defer></script>
 </body>
 </html>
