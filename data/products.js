@@ -49,7 +49,7 @@ export const TOOLS = [
     title: "AutoSEO Workflow",
     description:
       "Streamlined automated SEO publishing and content workflow designed to save hours of repetitive manual setup.",
-    price: "From €99/mo",
+    price: "From €1/day",
     link: "/autoseo/",
     cta: "Open AutoSEO"
   },
