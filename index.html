@@ -10,10 +10,28 @@
   <link rel="canonical" href="https://vibevaultco.com/" />
   <meta name="robots" content="index, follow" />
 
+  <!-- Browser Tab & Mobile Share Sheet Favicon (Inline SVG) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090B'/%3E%3Cpath d='M12 18h10l10 20 10-20h10L32 52 12 18z' fill='%236366F1'/%3E%3Cpath d='M22 18h6l4 9 4-9h6L32 38 22 18z' fill='%232DD4BF'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="https://vibevaultco.com/assets/img/og-logo.jpg" />
+
+  <!-- Open Graph / Link Preview Metadata (WhatsApp, LinkedIn, Facebook, iMessage) -->
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VibeVault" />
   <meta property="og:url" content="https://vibevaultco.com/" />
   <meta property="og:title" content="VibeVault — Practical AI Tools, Automations &amp; Digital Guides" />
-  <meta property="og:description" content="Browse AI tools, SEO checkers, Make.com workflows, digital books, and curated hosting deals." />
+  <meta property="og:description" content="Browse Cadence AI LinkedIn Ghostwriter, SEO checkers, Make.com workflows, digital books, and curated hosting deals." />
+  <meta property="og:image" content="https://vibevaultco.com/assets/img/og-logo.jpg" />
+  <meta property="og:image:secure_url" content="https://vibevaultco.com/assets/img/og-logo.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="675" />
+  <meta property="og:image:alt" content="VibeVault — Practical AI Tools, Automations & Digital Guides" />
+
+  <!-- X / Twitter Card Preview -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="VibeVault — Practical AI Tools, Automations &amp; Digital Guides" />
+  <meta name="twitter:description" content="Browse Cadence AI LinkedIn Ghostwriter, SEO checkers, Make.com workflows, digital books, and curated hosting deals." />
+  <meta name="twitter:image" content="https://vibevaultco.com/assets/img/og-logo.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,6 +46,20 @@
 
     section[id] {
       scroll-margin-top: 84px;
+    }
+
+    /* Inline SVG Logo Styling */
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-decoration: none;
+    }
+    .brand-logo-svg {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      display: block;
     }
 
     /* Never hide sections at opacity:0 where links/buttons could be missed */
@@ -68,7 +100,6 @@
       max-width: 740px;
     }
 
-    /* Clean, undistorted button styling (never combined with VanillaTilt) */
     /* Clean, undistorted buttons that wrap gracefully in longer languages (BG, DE, ES) */
     .btn {
       display: inline-flex;
@@ -96,6 +127,25 @@
     .btn [aria-hidden="true"] {
       pointer-events: none;
       flex-shrink: 0;
+    }
+
+    .cadence-offer-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      width: 100%;
+    }
+    .cadence-secondary-link {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #2DD4BF;
+      text-decoration: none;
+      text-align: center;
+      transition: color 0.18s ease;
+    }
+    .cadence-secondary-link:hover {
+      color: #5EEAD4;
+      text-decoration: underline;
     }
 
     /* Prevent long translated text or buttons from widening grid columns on mobile */
@@ -279,7 +329,11 @@
   <header class="site-header" role="banner">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="VibeVault Home">
-        <span class="brand-mark" aria-hidden="true"></span>
+        <svg class="brand-logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#141419" stroke="rgba(255,255,255,0.12)" stroke-width="2" />
+          <path d="M12 18H22L32 38L42 18H52L32 52L12 18Z" fill="#6366F1" />
+          <path d="M22 18H28L32 27L36 18H42L32 38L22 18Z" fill="#2DD4BF" />
+        </svg>
         <span class="brand-name notranslate">VibeVault</span>
       </a>
 
@@ -337,12 +391,12 @@
         <div class="cadence-card">
           <div class="cadence-top-ribbon">
             <span class="cadence-dot" aria-hidden="true"></span>
-            <span>Founding Member Pre-Order · Limited to 20 Executives (14 left) · 100% refundable before launch</span>
+            <span>Cadence v1.0 Is Live · Cohort #1 Founding Access (14 of 20 spots left) · 50% off locked for life</span>
           </div>
 
           <div class="cadence-grid">
             <div>
-              <span class="cadence-kicker">FLAGSHIP LAUNCH · <span class="notranslate">CADENCE</span></span>
+              <span class="cadence-kicker">NOW LIVE · <span class="notranslate">CADENCE</span></span>
               <h2 id="cadence-heading" class="cadence-title">
                 <span class="notranslate">Cadence</span> — LinkedIn posts that actually sound like you.
               </h2>
@@ -353,12 +407,17 @@
 
             <div class="cadence-offer">
               <div>
-                <span class="cadence-price-main">€24.50</span>
-                <span class="cadence-price-sub">100% refundable before launch</span>
+                <span class="cadence-price-main">€24.50/mo</span>
+                <span class="cadence-price-sub">Locked for life (50% off €49/mo) · 14-day guarantee</span>
               </div>
-              <a href="/cadence/" class="btn btn-cadence">
-                Reserve Early Accesss <span aria-hidden="true">→</span>
-              </a>
+              <div class="cadence-offer-actions">
+                <a href="https://cadence.vibevaultco.com" class="btn btn-cadence">
+                  Launch Cadence Studio <span aria-hidden="true">→</span>
+                </a>
+                <a href="/cadence/" class="cadence-secondary-link">
+                  Compare AI vs. Cloned Voice →
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -475,15 +534,24 @@
   <footer class="site-footer" role="contentinfo">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <span class="brand-name notranslate">VibeVault</span>
+        <a href="#top" class="brand" aria-label="VibeVault Home">
+          <svg class="brand-logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#141419" stroke="rgba(255,255,255,0.12)" stroke-width="2" />
+            <path d="M12 18H22L32 38L42 18H52L32 52L12 18Z" fill="#6366F1" />
+            <path d="M22 18H28L32 27L36 18H42L32 38L22 18Z" fill="#2DD4BF" />
+          </svg>
+          <span class="brand-name notranslate">VibeVault</span>
+        </a>
         <p class="footer-meta">
-  © <span id="footer-year">2026</span> <span class="notranslate">VibeVault</span> · Operated by <span class="notranslate">Ashantefashion</span> (Bulgaria).
-  Payments &amp; receipts are processed securely via Stripe under <span class="notranslate">Ashantefashion</span>. Essential cookies only.
-</p>
+          © <span id="footer-year">2026</span> <span class="notranslate">VibeVault</span> · Operated by <span class="notranslate">Ashantefashion</span> (Bulgaria).
+          Payments &amp; receipts are processed securely via Stripe under <span class="notranslate">Ashantefashion</span>. Essential cookies only.
+        </p>
       </div>
       <div class="footer-links">
+        <a href="https://cadence.vibevaultco.com" class="footer-link-btn">Cadence App</a>
         <a href="/deals/" class="footer-link-btn">Best Digital Deals</a>
-        <button type="button" class="footer-link-btn" id="open-privacy-btn">Privacy Policy (EU/GDPR)</button>
+        <a href="/privacy.html" class="footer-link-btn">Privacy Policy</a>
+        <button type="button" class="footer-link-btn" id="open-privacy-btn">GDPR Notice</button>
         <button type="button" class="footer-link-btn" id="open-consent-btn">Cookie Preferences</button>
       </div>
     </div>
@@ -524,6 +592,6 @@
   <script type="module" src="/assets/js/hero-3d.js?v=11"></script>
   <script type="module" src="/assets/js/gdpr.js?v=11"></script>
 
- <script src="/assets/js/auto-translate.js?v=1" defer></script>
+  <script src="/assets/js/auto-translate.js?v=1" defer></script>
 </body>
 </html>
