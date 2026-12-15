@@ -5,170 +5,345 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — Cadence by VibeVault</title>
   <meta name="description" content="Privacy Policy for Cadence (cadence.vibevaultco.com) and VibeVault (vibevaultco.com)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #fafafa;
-      --card: #ffffff;
-      --text: #111827;
-      --muted: #4b5563;
-      --border: #e5e7eb;
-      --accent: #0f172a;
+      --bg-base: #080c16;
+      --bg-card: rgba(14, 21, 38, 0.78);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-glass: rgba(255, 255, 255, 0.12);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --teal-text: #2dd4bf;
+      --teal-bg: rgba(20, 184, 166, 0.1);
+      --teal-border: rgba(45, 212, 191, 0.25);
+      --indigo-start: #6366f1;
+      --indigo-end: #8b5cf6;
+      --link-accent: #818cf8;
     }
+
     * {
       box-sizing: border-box;
     }
+
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      padding: 2rem 1rem 4rem;
+      min-height: 100vh;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(20, 184, 166, 0.11) 0%, transparent 42%),
+        radial-gradient(circle at 82% 18%, rgba(99, 102, 241, 0.14) 0%, transparent 46%);
+      color: var(--text-primary);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
     }
-    .container {
-      max-width: 760px;
+
+    /* Top Header matching vibevaultco.com */
+    .site-header {
+      max-width: 1120px;
       margin: 0 auto;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 2.5rem 2rem;
-    }
-    .top-nav {
+      padding: 1.35rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 2rem;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.9rem;
+      gap: 1rem;
     }
-    .top-nav a {
-      color: var(--accent);
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
       text-decoration: none;
+      color: var(--text-primary);
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.3);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-glass);
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--indigo-start) 0%, var(--indigo-end) 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.875rem;
       font-weight: 600;
+      box-shadow: 0 4px 18px rgba(99, 102, 241, 0.35);
+      transition: opacity 0.15s ease, transform 0.15s ease;
     }
-    .top-nav a:hover {
-      text-decoration: underline;
+
+    .btn-primary:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
     }
+
+    /* Main Content Container */
+    .wrapper {
+      max-width: 800px;
+      margin: 1rem auto 4.5rem;
+      padding: 0 1.25rem;
+    }
+
+    .policy-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 2.75rem 2.5rem;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      background: var(--teal-bg);
+      border: 1px solid var(--teal-border);
+      color: var(--teal-text);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
     h1 {
-      font-size: 1.85rem;
-      line-height: 1.25;
-      margin: 0 0 0.4rem;
-      letter-spacing: -0.02em;
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-size: 2.15rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      margin: 0 0 0.5rem;
+      color: var(--text-primary);
     }
+
     .updated {
-      color: var(--muted);
+      color: var(--text-muted);
       font-size: 0.9rem;
       margin: 0 0 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-subtle);
     }
+
     h2 {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
       font-size: 1.15rem;
-      margin: 1.75rem 0 0.5rem;
-      color: var(--accent);
+      font-weight: 600;
+      margin: 2rem 0 0.6rem;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
     }
+
     p, li {
-      color: var(--muted);
-      font-size: 0.98rem;
+      color: var(--text-secondary);
+      font-size: 0.97rem;
     }
+
     ul {
       padding-left: 1.25rem;
-      margin: 0.5rem 0 1rem;
+      margin: 0.5rem 0 1.1rem;
     }
+
     li {
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.45rem;
     }
+
     strong {
-      color: var(--text);
+      color: var(--text-primary);
+      font-weight: 600;
     }
+
+    code {
+      background: rgba(45, 212, 191, 0.1);
+      border: 1px solid rgba(45, 212, 191, 0.2);
+      color: var(--teal-text);
+      padding: 0.1rem 0.4rem;
+      border-radius: 5px;
+      font-size: 0.85em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
     a {
-      color: var(--accent);
+      color: var(--link-accent);
+      text-decoration: none;
     }
-    footer {
-      margin-top: 2.5rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--border);
-      font-size: 0.88rem;
-      color: var(--muted);
+
+    a:hover {
+      text-decoration: underline;
     }
-    @media (max-width: 600px) {
-      .container {
-        padding: 1.75rem 1.25rem;
+
+    .policy-footer {
+      margin-top: 2.75rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .policy-footer-links {
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    .policy-footer-links a {
+      color: var(--text-secondary);
+    }
+
+    .policy-footer-links a:hover {
+      color: var(--text-primary);
+    }
+
+    @media (max-width: 640px) {
+      .site-header {
+        padding: 1.1rem 1rem;
+      }
+      .btn-secondary {
+        display: none;
+      }
+      .policy-card {
+        padding: 1.85rem 1.35rem;
       }
       h1 {
-        font-size: 1.5rem;
+        font-size: 1.65rem;
       }
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <nav class="top-nav">
-      <a href="https://vibevaultco.com">&larr; Back to VibeVault</a>
-      <a href="https://cadence.vibevaultco.com">Open Cadence Studio</a>
+  <header class="site-header">
+    <a class="brand" href="https://vibevaultco.com">
+      <span class="brand-icon" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <path d="M5 7L12 18L19 7" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span>VibeVault</span>
+    </a>
+    <nav class="nav-actions">
+      <a class="btn-secondary" href="https://vibevaultco.com">&larr; Back to VibeVault</a>
+      <a class="btn-primary" href="https://cadence.vibevaultco.com">Open Cadence Studio</a>
     </nav>
+  </header>
 
-    <h1>Privacy Policy</h1>
-    <p class="updated">Effective Date: December 15, 2026</p>
+  <main class="wrapper">
+    <article class="policy-card">
+      <span class="eyebrow">Legal &amp; Data Privacy</span>
+      <h1>Privacy Policy</h1>
+      <p class="updated">Effective Date: December 15, 2026</p>
 
-    <p>
-      This Privacy Policy explains how <strong>VibeVault</strong> ("we," "us," or "our") collects, uses, and protects your information when you visit <strong>vibevaultco.com</strong> or use <strong>Cadence</strong> at <strong>cadence.vibevaultco.com</strong> (collectively, the "Service").
-    </p>
+      <p>
+        This Privacy Policy explains how <strong>VibeVault</strong> ("we," "us," or "our") collects, uses, and protects your information when you visit <strong>vibevaultco.com</strong> or use <strong>Cadence</strong> at <strong>cadence.vibevaultco.com</strong> (collectively, the "Service").
+      </p>
 
-    <h2>1. Information We Collect</h2>
-    <ul>
-      <li><strong>Account &amp; Authentication Information:</strong> When you create an account or sign in (including via Google Sign-In), we receive your name, email address, profile avatar URL, and unique authentication identifier.</li>
-      <li><strong>Brand Voice &amp; Content Inputs:</strong> We store the executive role, writing samples, topic prompts, and generated LinkedIn post drafts you save inside Cadence so your workspace persists across sessions.</li>
-      <li><strong>Subscription &amp; Billing Metadata:</strong> Paid memberships are processed by Stripe. We store your subscription status and customer/subscription reference IDs, but we never collect or store your full credit card number on our servers.</li>
-      <li><strong>Basic Technical Logs:</strong> Standard request metadata (such as IP address, browser type, and timestamps) may be processed temporarily by our hosting providers to keep the Service secure and reliable.</li>
-    </ul>
+      <h2>1. Information We Collect</h2>
+      <ul>
+        <li><strong>Account &amp; Authentication Information:</strong> When you create an account or sign in (including via Google Sign-In), we receive your name, email address, profile avatar URL, and unique authentication identifier.</li>
+        <li><strong>Brand Voice &amp; Content Inputs:</strong> We store the executive role, writing samples, topic prompts, and generated LinkedIn post drafts you save inside Cadence so your workspace persists across sessions.</li>
+        <li><strong>Subscription &amp; Billing Metadata:</strong> Paid memberships are processed by Stripe. We store your subscription status and customer/subscription reference IDs, and we do not collect or store your full credit card number on our servers.</li>
+        <li><strong>Basic Technical Logs:</strong> Standard request metadata (such as IP address, browser type, and timestamps) may be processed temporarily by our hosting providers to keep the Service secure and reliable.</li>
+      </ul>
 
-    <h2>2. Google Sign-In &amp; Google User Data</h2>
-    <p>
-      If you choose to sign in with Google, Cadence requests only basic profile scopes (<code>openid</code>, <code>email</code>, and <code>profile</code>) solely to authenticate your account and display your profile inside the app.
-    </p>
-    <ul>
-      <li>We do <strong>not</strong> access, read, or modify your Gmail messages, Google Drive files, contacts, or calendar data.</li>
-      <li>We do <strong>not</strong> sell your Google user data or share it with third parties for advertising or marketing purposes.</li>
-    </ul>
+      <h2>2. Google Sign-In &amp; Google User Data</h2>
+      <p>
+        If you choose to sign in with Google, Cadence requests only basic profile scopes (<code>openid</code>, <code>email</code>, and <code>profile</code>) solely to authenticate your account and display your profile inside the app.
+      </p>
+      <ul>
+        <li>We do <strong>not</strong> access, read, or modify your Gmail messages, Google Drive files, contacts, or calendar data.</li>
+        <li>We do <strong>not</strong> sell your Google user data or share it with third parties for advertising or marketing purposes.</li>
+      </ul>
 
-    <h2>3. How We Use Your Information</h2>
-    <ul>
-      <li>To create, authenticate, and maintain your Cadence user account.</li>
-      <li>To save your Brand Voice calibration samples and generate tailored LinkedIn drafts on your request.</li>
-      <li>To manage active subscriptions, receipts, and billing support.</li>
-      <li>To prevent fraud, debug technical errors, and maintain Service security.</li>
-    </ul>
+      <h2>3. How We Use Your Information</h2>
+      <ul>
+        <li>To create, authenticate, and maintain your Cadence user account.</li>
+        <li>To save your Brand Voice calibration samples and generate tailored LinkedIn drafts on your request.</li>
+        <li>To manage active subscriptions, receipts, and billing support.</li>
+        <li>To prevent fraud, debug technical errors, and maintain Service security.</li>
+      </ul>
 
-    <h2>4. Third-Party Service Providers</h2>
-    <p>
-      We rely on trusted infrastructure providers to operate Cadence. Each provider processes data only as needed to deliver its component of the Service:
-    </p>
-    <ul>
-      <li><strong>Clerk:</strong> User authentication and session management.</li>
-      <li><strong>Supabase:</strong> Encrypted database storage for your Brand Voice profile, saved drafts, and subscription status.</li>
-      <li><strong>Google Gemini API:</strong> AI text generation used to produce LinkedIn post drafts from your prompts and writing samples.</li>
-      <li><strong>Stripe:</strong> Payment processing and recurring subscription billing.</li>
-      <li><strong>Netlify &amp; GitHub Pages:</strong> Web application and static site hosting.</li>
-    </ul>
+      <h2>4. Third-Party Service Providers</h2>
+      <p>
+        We rely on trusted infrastructure providers to operate Cadence. Each provider processes data only as needed to deliver its component of the Service:
+      </p>
+      <ul>
+        <li><strong>Clerk:</strong> User authentication and session management.</li>
+        <li><strong>Supabase:</strong> Encrypted database storage for your Brand Voice profile, saved drafts, and subscription status.</li>
+        <li><strong>Google Gemini API:</strong> AI text generation used to produce LinkedIn post drafts from your prompts and writing samples.</li>
+        <li><strong>Stripe:</strong> Payment processing and recurring subscription billing.</li>
+        <li><strong>Netlify &amp; GitHub Pages:</strong> Web application and static site hosting.</li>
+      </ul>
 
-    <h2>5. Data Retention &amp; Security</h2>
-    <p>
-      We retain your Brand Voice inputs and saved drafts for as long as your account remains active so you can access your history. All traffic to and from the Service is encrypted over HTTPS, and access to backend databases and API keys is restricted to authorized server environments.
-    </p>
+      <h2>5. Data Retention &amp; Security</h2>
+      <p>
+        We retain your Brand Voice inputs and saved drafts for as long as your account remains active so you can access your history. Traffic to and from the Service is encrypted over HTTPS, and access to backend databases and API keys is restricted to authorized server environments.
+      </p>
 
-    <h2>6. Your Rights &amp; Choices</h2>
-    <p>
-      Depending on your location, you may have the right to access, correct, export, or delete the personal data associated with your account. You can update your Brand Voice samples directly inside Cadence at any time, or email us to request full account and data deletion.
-    </p>
+      <h2>6. Your Rights &amp; Choices</h2>
+      <p>
+        Depending on your location, you may have the right to access, correct, export, or delete the personal data associated with your account. You can update your Brand Voice samples directly inside Cadence at any time, or email us to request full account and data deletion.
+      </p>
 
-    <h2>7. Changes to This Policy &amp; Contact Us</h2>
-    <p>
-      We may update this Privacy Policy from time to time by posting the revised version on this page with an updated effective date. If you have any questions or data deletion requests, contact us at <a href="mailto:support@vibevaultco.com">support@vibevaultco.com</a>.
-    </p>
+      <h2>7. Changes to This Policy &amp; Contact Us</h2>
+      <p>
+        We may update this Privacy Policy from time to time by posting the revised version on this page with an updated effective date. If you have any questions or data deletion requests, contact us at <a href="mailto:support@vibevaultco.com">support@vibevaultco.com</a>.
+      </p>
 
-    <footer>
-      &copy; 2026 VibeVault &middot; <a href="https://vibevaultco.com">vibevaultco.com</a> &middot; <a href="https://cadence.vibevaultco.com">cadence.vibevaultco.com</a>
-    </footer>
+      <footer class="policy-footer">
+        <span>&copy; 2026 VibeVault. All rights reserved.</span>
+        <div class="policy-footer-links">
+          <a href="https://vibevaultco.com">Home</a>
+          <a href="https://cadence.vibevaultco.com">Cadence</a>
+          <a href="mailto:office.lltd@gmail.com">Contact</a>
+        </div>
+      </footer>
+    </article>
   </main>
 </body>
 </html>
