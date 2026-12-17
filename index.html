@@ -39,6 +39,11 @@
 
   <link rel="stylesheet" href="/assets/css/styles.css?v=11" />
   <style>
+    html,
+    body {
+      overflow-x: clip;
+    }
+
     html {
       scroll-behavior: smooth;
       scroll-padding-top: 84px;
@@ -201,7 +206,7 @@
     .hero-live-strip {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
+      justify-content: flex-start;
       gap: 0.65rem;
       margin: 0.95rem 0 0.25rem;
       position: relative;
@@ -294,16 +299,19 @@
       z-index: 2;
     }
 
-    /* Continuous Launch Announcement Ticker */
+    /* Continuous Launch Announcement Ticker (Left → Right) */
     .vv-ticker {
       position: relative;
       overflow: hidden;
       width: 100%;
+      max-width: 100%;
+      contain: layout paint;
       background: linear-gradient(90deg, rgba(99, 102, 241, 0.14) 0%, rgba(20, 20, 25, 0.92) 50%, rgba(45, 212, 191, 0.14) 100%);
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       padding: 0.72rem 0;
       user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
     .vv-ticker::before,
     .vv-ticker::after {
@@ -311,7 +319,7 @@
       position: absolute;
       top: 0;
       bottom: 0;
-      width: 72px;
+      width: 44px;
       z-index: 2;
       pointer-events: none;
     }
@@ -325,15 +333,25 @@
     }
     .vv-ticker-track {
       display: flex;
+      flex-wrap: nowrap;
       width: max-content;
-      animation: vvMarquee 34s linear infinite;
+      will-change: transform;
+      backface-visibility: hidden;
+      animation: vvMarqueeLeftToRight 24s linear infinite;
     }
-    .vv-ticker:hover .vv-ticker-track,
-    .vv-ticker:focus-within .vv-ticker-track {
+    @media (hover: hover) and (pointer: fine) {
+      .vv-ticker:hover .vv-ticker-track,
+      .vv-ticker:focus-within .vv-ticker-track {
+        animation-play-state: paused;
+      }
+    }
+    .vv-ticker:active .vv-ticker-track {
       animation-play-state: paused;
     }
     .vv-ticker-group {
       display: flex;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
       align-items: center;
       gap: 2.2rem;
       padding-right: 2.2rem;
@@ -341,6 +359,7 @@
     }
     .vv-ticker-item {
       display: inline-flex;
+      flex-shrink: 0;
       align-items: center;
       gap: 0.55rem;
       font-size: 0.85rem;
@@ -353,11 +372,13 @@
       color: #2DD4BF;
     }
     .vv-ticker-sep {
+      flex-shrink: 0;
       color: rgba(45, 212, 191, 0.45);
       font-size: 0.8rem;
     }
     .vv-ticker-tag {
       display: inline-block;
+      flex-shrink: 0;
       padding: 0.15rem 0.52rem;
       border-radius: 999px;
       font-size: 0.68rem;
@@ -543,17 +564,6 @@
     .vault-card p,
     .vault-card h3 {
       overflow-wrap: break-word;
-    }
-    @media (max-width: 640px) {
-      .cadence-offer .btn,
-      .hero-actions .btn,
-      .contact-actions .btn {
-        width: 100%;
-        padding: 0.85rem 1.15rem;
-      }
-      .vv-orb {
-        opacity: 0.22;
-      }
     }
 
     /* Vault Grid + Playful Card Motion */
@@ -768,9 +778,9 @@
       0% { transform: scale(0.8); opacity: 0.78; }
       75%, 100% { transform: scale(2.15); opacity: 0; }
     }
-    @keyframes vvMarquee {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+    @keyframes vvMarqueeLeftToRight {
+      0% { transform: translate3d(-50%, 0, 0); }
+      100% { transform: translate3d(0, 0, 0); }
     }
     @keyframes vvFloatOrbA {
       0%, 100% { transform: translate(0, 0) scale(1); }
@@ -831,8 +841,79 @@
       color: #F8FAFC;
     }
 
+    /* Mobile optimizations (placed after desktop rules so overrides apply cleanly) */
+    @media (max-width: 640px) {
+      .cadence-offer .btn,
+      .hero-actions .btn,
+      .contact-actions .btn {
+        width: 100%;
+        padding: 0.85rem 1.15rem;
+      }
+      .vv-orb {
+        opacity: 0.22;
+      }
+      .hero-live-strip {
+        gap: 0.5rem;
+        margin: 1rem 0 0.5rem;
+      }
+      .hero-live-pill {
+        flex: 1 1 auto;
+        justify-content: center;
+        font-size: 0.78rem;
+        padding: 0.44rem 0.75rem;
+      }
+      .vv-ticker {
+        padding: 0.6rem 0;
+      }
+      .vv-ticker::before,
+      .vv-ticker::after {
+        width: 18px;
+      }
+      .vv-ticker-track {
+        animation-duration: 22s;
+      }
+      .vv-ticker-group {
+        gap: 1.35rem;
+        padding-right: 1.35rem;
+      }
+      .vv-ticker-item {
+        font-size: 0.78rem;
+        gap: 0.42rem;
+      }
+      .vv-ticker-tag {
+        font-size: 0.62rem;
+        padding: 0.12rem 0.45rem;
+      }
+      #vv-back-top {
+        width: 40px;
+        height: 40px;
+        right: 0.85rem;
+        bottom: 0.85rem;
+        font-size: 1rem;
+      }
+    }
+
     /* Respect accessibility motion settings */
     @media (prefers-reduced-motion: reduce) {
+      .vv-ticker {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .vv-ticker::-webkit-scrollbar {
+        display: none;
+      }
+      .vv-ticker::before,
+      .vv-ticker::after {
+        display: none;
+      }
+      .vv-ticker-group[aria-hidden="true"] {
+        display: none;
+      }
+      .vv-ticker-group {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
       .vv-ticker-track,
       .vv-orb,
       .vv-ping-dot::after,
