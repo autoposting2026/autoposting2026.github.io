@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#09090B" />
 
   <title>VibeVault — Practical AI Tools, Automations &amp; Digital Guides</title>
-  <meta name="description" content="Practical AI tools, SEO checkers, Make.com automations, and straightforward digital books built to save you hours without adding another dashboard." />
+  <meta name="description" content="Practical AI tools, Cadence LinkedIn Ghostwriter, AutoSEO daily WordPress publisher, SEO checkers, Make.com automations, and digital guides built to save you hours." />
   <link rel="canonical" href="https://vibevaultco.com/" />
   <meta name="robots" content="index, follow" />
 
@@ -19,7 +19,7 @@
   <meta property="og:site_name" content="VibeVault" />
   <meta property="og:url" content="https://vibevaultco.com/" />
   <meta property="og:title" content="VibeVault — Practical AI Tools, Automations &amp; Digital Guides" />
-  <meta property="og:description" content="Browse Cadence AI LinkedIn Ghostwriter, SEO checkers, Make.com workflows, digital books, and curated hosting deals." />
+  <meta property="og:description" content="Browse Cadence AI LinkedIn Ghostwriter, AutoSEO daily WordPress publisher, SEO checkers, Make.com workflows, digital books, and curated deals." />
   <meta property="og:image" content="https://vibevaultco.com/assets/img/og-logo.jpg" />
   <meta property="og:image:secure_url" content="https://vibevaultco.com/assets/img/og-logo.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -30,7 +30,7 @@
   <!-- X / Twitter Card Preview -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="VibeVault — Practical AI Tools, Automations &amp; Digital Guides" />
-  <meta name="twitter:description" content="Browse Cadence AI LinkedIn Ghostwriter, SEO checkers, Make.com workflows, digital books, and curated hosting deals." />
+  <meta name="twitter:description" content="Browse Cadence AI LinkedIn Ghostwriter, AutoSEO daily WordPress publisher, SEO checkers, Make.com workflows, digital books, and curated deals." />
   <meta name="twitter:image" content="https://vibevaultco.com/assets/img/og-logo.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -60,6 +60,26 @@
       height: 28px;
       flex-shrink: 0;
       display: block;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .brand:hover .brand-logo-svg {
+      transform: rotate(-8deg) scale(1.08);
+    }
+
+    /* Top Scroll Progress Bar */
+    #vv-scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, #6366F1 0%, #2DD4BF 55%, #5EEAD4 100%);
+      box-shadow: 0 0 12px rgba(45, 212, 191, 0.55);
+      z-index: 10001;
+      pointer-events: none;
+      will-change: transform;
     }
 
     /* Never hide sections at opacity:0 where links/buttons could be missed */
@@ -102,6 +122,8 @@
 
     /* Clean, undistorted buttons that wrap gracefully in longer languages (BG, DE, ES) */
     .btn {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -115,11 +137,11 @@
       overflow-wrap: anywhere;
       transform: none;
       will-change: background-color, border-color, box-shadow, color;
-      transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+      transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.22s ease, color 0.18s ease;
     }
     .btn:hover {
       transform: none !important;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
     }
     .btn:active {
       transform: scale(0.985) !important;
@@ -127,6 +149,360 @@
     .btn [aria-hidden="true"] {
       pointer-events: none;
       flex-shrink: 0;
+      transition: transform 0.22s ease;
+    }
+    .btn:hover [aria-hidden="true"] {
+      transform: translateX(3px);
+    }
+
+    /* Diagonal gloss sweep on key CTAs (never distorts wrapped text) */
+    .btn-primary::before,
+    .btn-cadence::before,
+    .btn-autoseo::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        transparent 35%,
+        rgba(255, 255, 255, 0.26) 50%,
+        transparent 65%,
+        transparent 100%
+      );
+      transform: translateX(-120%);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .btn-primary:hover::before,
+    .btn-cadence:hover::before,
+    .btn-autoseo:hover::before {
+      transform: translateX(120%);
+    }
+
+    /* AutoSEO Mint CTA Button */
+    .btn-autoseo {
+      background: linear-gradient(135deg, #2DD4BF 0%, #5EEAD4 100%);
+      color: #09090B;
+      border: 1px solid rgba(45, 212, 191, 0.65);
+      border-radius: 999px;
+      padding: 0.9rem 1.45rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 10px 26px rgba(45, 212, 191, 0.24);
+    }
+    .btn-autoseo:hover {
+      background: linear-gradient(135deg, #5EEAD4 0%, #99F6E4 100%);
+      color: #09090B;
+      box-shadow: 0 14px 32px rgba(45, 212, 191, 0.34);
+    }
+
+    /* Hero Live Apps Strip */
+    .hero-live-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+      margin: 0.95rem 0 0.25rem;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.44rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(20, 20, 25, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #F8FAFC;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      backdrop-filter: blur(10px);
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .hero-live-pill:hover {
+      border-color: rgba(45, 212, 191, 0.55);
+      background: rgba(28, 28, 36, 0.95);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+      transform: translateY(-2px);
+    }
+    .hero-live-pill--indigo:hover {
+      border-color: rgba(129, 140, 248, 0.7);
+    }
+
+    /* Radar ping live dots */
+    .vv-ping-dot {
+      position: relative;
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #2DD4BF;
+      flex-shrink: 0;
+    }
+    .vv-ping-dot::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 999px;
+      border: 2px solid #2DD4BF;
+      opacity: 0;
+      animation: vvRadarPing 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+    .vv-ping-dot--indigo {
+      background: #818CF8;
+    }
+    .vv-ping-dot--indigo::after {
+      border-color: #818CF8;
+      animation-delay: 0.9s;
+    }
+
+    /* Hero subtle floating glow orbs */
+    .hero {
+      position: relative;
+      overflow-x: clip;
+    }
+    .vv-orb {
+      position: absolute;
+      border-radius: 999px;
+      pointer-events: none;
+      filter: blur(72px);
+      opacity: 0.34;
+      z-index: 0;
+      will-change: transform;
+    }
+    .vv-orb-1 {
+      width: 320px;
+      height: 320px;
+      top: 10%;
+      left: -60px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.75) 0%, transparent 70%);
+      animation: vvFloatOrbA 11s ease-in-out infinite;
+    }
+    .vv-orb-2 {
+      width: 300px;
+      height: 300px;
+      bottom: 8%;
+      right: -50px;
+      background: radial-gradient(circle, rgba(45, 212, 191, 0.65) 0%, transparent 70%);
+      animation: vvFloatOrbB 13s ease-in-out infinite;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Continuous Launch Announcement Ticker */
+    .vv-ticker {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      background: linear-gradient(90deg, rgba(99, 102, 241, 0.14) 0%, rgba(20, 20, 25, 0.92) 50%, rgba(45, 212, 191, 0.14) 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 0.72rem 0;
+      user-select: none;
+    }
+    .vv-ticker::before,
+    .vv-ticker::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 72px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .vv-ticker::before {
+      left: 0;
+      background: linear-gradient(90deg, #09090B 0%, transparent 100%);
+    }
+    .vv-ticker::after {
+      right: 0;
+      background: linear-gradient(270deg, #09090B 0%, transparent 100%);
+    }
+    .vv-ticker-track {
+      display: flex;
+      width: max-content;
+      animation: vvMarquee 34s linear infinite;
+    }
+    .vv-ticker:hover .vv-ticker-track,
+    .vv-ticker:focus-within .vv-ticker-track {
+      animation-play-state: paused;
+    }
+    .vv-ticker-group {
+      display: flex;
+      align-items: center;
+      gap: 2.2rem;
+      padding-right: 2.2rem;
+      white-space: nowrap;
+    }
+    .vv-ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #E2E8F0;
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+    .vv-ticker-item:hover {
+      color: #2DD4BF;
+    }
+    .vv-ticker-sep {
+      color: rgba(45, 212, 191, 0.45);
+      font-size: 0.8rem;
+    }
+    .vv-ticker-tag {
+      display: inline-block;
+      padding: 0.15rem 0.52rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(45, 212, 191, 0.16);
+      color: #2DD4BF;
+      border: 1px solid rgba(45, 212, 191, 0.35);
+    }
+    .vv-ticker-tag--indigo {
+      background: rgba(99, 102, 241, 0.2);
+      color: #A5B4FC;
+      border-color: rgba(129, 140, 248, 0.4);
+    }
+
+    /* Interactive Card Spotlight + Animated Flagship Cards */
+    .cadence-card,
+    .autoseo-card,
+    .vault-card,
+    .book-item,
+    .pillar-item,
+    .about-card,
+    .contact-pass {
+      position: relative;
+      overflow: hidden;
+      --mx: 50%;
+      --my: 50%;
+      --spot-opacity: 0;
+    }
+    .cadence-card::after,
+    .vault-card::after,
+    .book-item::after,
+    .pillar-item::after,
+    .contact-pass::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: var(--spot-opacity);
+      transition: opacity 0.28s ease;
+      background: radial-gradient(
+        420px circle at var(--mx) var(--my),
+        rgba(45, 212, 191, 0.13),
+        rgba(99, 102, 241, 0.08) 38%,
+        transparent 70%
+      );
+      z-index: 0;
+    }
+    .cadence-card > *,
+    .vault-card > *,
+    .book-item > *,
+    .pillar-item > *,
+    .contact-pass > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Cadence & AutoSEO spacing so they read as twin live flagship banners */
+    .section-cadence {
+      padding-bottom: 1.5rem !important;
+    }
+    .section-autoseo {
+      padding-top: 1.25rem !important;
+    }
+    .cadence-dot {
+      position: relative;
+    }
+    .cadence-dot::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 999px;
+      border: 2px solid currentColor;
+      opacity: 0;
+      animation: vvRadarPing 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+    .cadence-card {
+      border-color: rgba(129, 140, 248, 0.34);
+      animation: vvPulseIndigoBorder 6s ease-in-out infinite;
+    }
+
+    /* Distinct Cyber-Mint flagship theme for AutoSEO banner */
+    .autoseo-card {
+      border: 1px solid rgba(45, 212, 191, 0.38) !important;
+      background:
+        radial-gradient(620px 300px at 92% 0%, rgba(45, 212, 191, 0.16), transparent 62%),
+        radial-gradient(500px 280px at 8% 100%, rgba(99, 102, 241, 0.16), transparent 60%),
+        #141419 !important;
+      animation: vvPulseMintBorder 6s ease-in-out infinite;
+    }
+    .autoseo-top-ribbon {
+      background: linear-gradient(90deg, rgba(45, 212, 191, 0.16), rgba(99, 102, 241, 0.14)) !important;
+      border-bottom: 1px solid rgba(45, 212, 191, 0.24) !important;
+      color: #99F6E4 !important;
+    }
+    .autoseo-dot {
+      background: #2DD4BF !important;
+      color: #2DD4BF !important;
+      box-shadow: 0 0 10px rgba(45, 212, 191, 0.85) !important;
+    }
+    .autoseo-kicker {
+      color: #2DD4BF !important;
+    }
+    .autoseo-offer {
+      border-color: rgba(45, 212, 191, 0.28) !important;
+      background: rgba(9, 9, 11, 0.56) !important;
+    }
+    .autoseo-price-main {
+      color: #2DD4BF !important;
+    }
+    .autoseo-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 1.05rem;
+    }
+    .autoseo-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #E2E8F0;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .autoseo-chip:hover {
+      border-color: rgba(45, 212, 191, 0.45);
+      transform: translateY(-2px);
+    }
+    .autoseo-billing-link {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #94A3B8;
+      text-decoration: none;
+      text-align: center;
+      transition: color 0.18s ease;
+    }
+    .autoseo-billing-link:hover {
+      color: #2DD4BF;
+      text-decoration: underline;
     }
 
     .cadence-offer-actions {
@@ -175,8 +551,12 @@
         width: 100%;
         padding: 0.85rem 1.15rem;
       }
+      .vv-orb {
+        opacity: 0.22;
+      }
     }
 
+    /* Vault Grid + Playful Card Motion */
     .vault-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -191,14 +571,25 @@
       border-radius: var(--radius-lg);
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: border-color 0.22s ease, box-shadow 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
     }
     .vault-card:hover {
-      border-color: rgba(45, 212, 191, 0.35);
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.38);
+      border-color: rgba(45, 212, 191, 0.42);
+      box-shadow: 0 22px 42px rgba(0, 0, 0, 0.44);
     }
 
-    /* Fix 3D book card layout so book cover and text never collide */
+    /* Pillar hover lift */
+    .pillar-item {
+      transition: border-color 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease;
+    }
+    .pillar-item:hover {
+      border-color: rgba(45, 212, 191, 0.38);
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.32);
+    }
+
+    /* Fix 3D book card layout so book cover and text never collide + tactile shelf hover */
     .books-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -215,6 +606,12 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       min-width: 0;
+      transition: border-color 0.22s ease, box-shadow 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .book-item:hover {
+      border-color: rgba(99, 102, 241, 0.42);
+      box-shadow: 0 22px 42px rgba(0, 0, 0, 0.44);
+      transform: translateY(-4px);
     }
     .book-stage {
       display: flex !important;
@@ -223,6 +620,7 @@
       width: 100%;
       padding: 0.75rem 0;
       flex-shrink: 0;
+      perspective: 800px;
     }
     .book-3d {
       position: relative;
@@ -231,6 +629,24 @@
       border-radius: 6px 12px 12px 6px;
       overflow: hidden;
       box-shadow: 0 18px 34px rgba(0, 0, 0, 0.5);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+      will-change: transform;
+    }
+    .book-3d::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.22) 0%, transparent 45%);
+      opacity: 0;
+      transition: opacity 0.28s ease;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .book-item:hover .book-3d {
+      box-shadow: 0 26px 46px rgba(0, 0, 0, 0.6);
+    }
+    .book-item:hover .book-3d::after {
+      opacity: 1;
     }
     .book-cover {
       position: relative;
@@ -279,11 +695,102 @@
       overflow-wrap: anywhere;
     }
 
+    /* Filter Pills with snappy micro-spring */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 0.55rem;
       margin-bottom: 1.75rem;
+    }
+    .filter-pill {
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .filter-pill:hover {
+      transform: translateY(-2px);
+    }
+    .filter-pill.is-active {
+      box-shadow: 0 0 18px rgba(45, 212, 191, 0.25);
+    }
+
+    /* Floating Back-to-Top Button */
+    #vv-back-top {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      background: rgba(20, 20, 25, 0.92);
+      color: #2DD4BF;
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px) scale(0.9);
+      transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+      z-index: 900;
+    }
+    #vv-back-top.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+    #vv-back-top:hover {
+      border-color: #5EEAD4;
+      box-shadow: 0 0 22px rgba(45, 212, 191, 0.35);
+      transform: translateY(-3px) scale(1.06);
+    }
+
+    /* Copy Email Sparkles */
+    .vv-sparkle {
+      position: fixed;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 10000;
+      will-change: transform, opacity;
+    }
+
+    /* Non-blocking pop-in animation (always keeps opacity: 1) */
+    .vv-pop-in {
+      animation: vvCardPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes vvRadarPing {
+      0% { transform: scale(0.8); opacity: 0.78; }
+      75%, 100% { transform: scale(2.15); opacity: 0; }
+    }
+    @keyframes vvMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes vvFloatOrbA {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(38px, -24px) scale(1.09); }
+    }
+    @keyframes vvFloatOrbB {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-34px, -28px) scale(1.08); }
+    }
+    @keyframes vvPulseIndigoBorder {
+      0%, 100% { box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42), 0 0 0 0 rgba(99, 102, 241, 0); }
+      50% { box-shadow: 0 20px 48px rgba(0, 0, 0, 0.48), 0 0 36px -6px rgba(99, 102, 241, 0.28); }
+    }
+    @keyframes vvPulseMintBorder {
+      0%, 100% { box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42), 0 0 0 0 rgba(45, 212, 191, 0); }
+      50% { box-shadow: 0 20px 48px rgba(0, 0, 0, 0.48), 0 0 36px -6px rgba(45, 212, 191, 0.28); }
+    }
+    @keyframes vvCardPop {
+      0% { transform: translateY(16px) scale(0.98); }
+      100% { transform: translateY(0) scale(1); }
     }
 
     /* Integrated dark-glass GTranslate pill inside the top navbar */
@@ -323,9 +830,33 @@
       background-color: #141419;
       color: #F8FAFC;
     }
+
+    /* Respect accessibility motion settings */
+    @media (prefers-reduced-motion: reduce) {
+      .vv-ticker-track,
+      .vv-orb,
+      .vv-ping-dot::after,
+      .cadence-dot::after,
+      .cadence-card,
+      .autoseo-card,
+      .vv-pop-in {
+        animation: none !important;
+      }
+      .btn-primary::before,
+      .btn-cadence::before,
+      .btn-autoseo::before,
+      .book-3d,
+      .vault-card,
+      .book-item,
+      .pillar-item {
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 <body>
+  <div id="vv-scroll-progress" aria-hidden="true"></div>
+
   <header class="site-header" role="banner">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="VibeVault Home">
@@ -339,6 +870,7 @@
 
       <nav class="main-nav" aria-label="Primary Navigation">
         <a href="#cadence" class="notranslate">Cadence</a>
+        <a href="#autoseo" class="notranslate">AutoSEO</a>
         <a href="#vault">The Vault</a>
         <a href="#books">Digital Books</a>
         <a href="/deals/">Best Digital Deals</a>
@@ -356,6 +888,7 @@
 
     <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile Navigation" hidden>
       <a href="#cadence" class="notranslate">Cadence</a>
+      <a href="#autoseo" class="notranslate">AutoSEO</a>
       <a href="#vault">The Vault</a>
       <a href="#books">Digital Books</a>
       <a href="/deals/">Best Digital Deals</a>
@@ -366,25 +899,87 @@
 
   <main id="main-content">
     <section id="top" class="hero">
+      <div class="vv-orb vv-orb-1" aria-hidden="true"></div>
+      <div class="vv-orb vv-orb-2" aria-hidden="true"></div>
       <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+
       <div class="container hero-content">
         <span class="eyebrow">Tools, Automations &amp; Guides</span>
         <h1 class="hero-title">
           Practical AI tools and automations built to save you hours, not add another dashboard.
         </h1>
         <p class="hero-subtitle">
-          Welcome to <span class="notranslate">VibeVault</span>. Everything here started as a workflow I needed myself—from quick SEO checkers and Make.com scenarios to straightforward digital guides. Browse the vault, grab what fits your stack, and get back to the work that actually matters.
+          Welcome to <span class="notranslate">VibeVault</span>. Everything here started as a workflow I needed myself—from <span class="notranslate">Cadence</span> and <span class="notranslate">AutoSEO</span> to quick SEO checkers, Make.com scenarios, and straightforward digital guides. Browse the vault, grab what fits your stack, and get back to the work that actually matters.
         </p>
+
+        <div class="hero-live-strip" aria-label="Live apps">
+          <a href="#cadence" class="hero-live-pill hero-live-pill--indigo">
+            <span class="vv-ping-dot vv-ping-dot--indigo" aria-hidden="true"></span>
+            <span><span class="notranslate">Cadence</span> v1.0 · Live</span>
+          </a>
+          <a href="#autoseo" class="hero-live-pill">
+            <span class="vv-ping-dot" aria-hidden="true"></span>
+            <span><span class="notranslate">AutoSEO</span> · Live</span>
+          </a>
+        </div>
+
         <div class="hero-actions">
           <a href="#vault" class="btn btn-primary">Explore the Vault</a>
           <a href="#books" class="btn btn-glass">Browse Digital Books</a>
         </div>
         <a href="#cadence" class="scroll-cue">
           <span class="scroll-mouse" aria-hidden="true"><span class="scroll-wheel"></span></span>
-          <span>Scroll to explore the 3D vault</span>
+          <span>Scroll to explore live apps &amp; the 3D vault</span>
         </a>
       </div>
     </section>
+
+    <!-- Continuous Dual-Launch Announcement Banner -->
+    <div class="vv-ticker" role="region" aria-label="Live launches ticker">
+      <div class="vv-ticker-track">
+        <div class="vv-ticker-group">
+          <a href="#autoseo" class="vv-ticker-item">
+            <span class="vv-ticker-tag">Now Live</span>
+            <span><span class="notranslate">AutoSEO</span> — Daily WordPress SEO Autopilot (€31/mo)</span>
+          </a>
+          <span class="vv-ticker-sep" aria-hidden="true">✦</span>
+          <a href="#cadence" class="vv-ticker-item">
+            <span class="vv-ticker-tag vv-ticker-tag--indigo">Now Live</span>
+            <span><span class="notranslate">Cadence</span> v1.0 — LinkedIn Posts in Your Voice (€24.50/mo)</span>
+          </a>
+          <span class="vv-ticker-sep" aria-hidden="true">✦</span>
+          <a href="/autoseo/" class="vv-ticker-item">
+            <span>2-min WordPress Setup · 50+ Languages · Cancel Anytime</span>
+          </a>
+          <span class="vv-ticker-sep" aria-hidden="true">✦</span>
+          <a href="/deals/" class="vv-ticker-item">
+            <span>Curated Deals, SEO Checkers &amp; Make.com Scenarios</span>
+          </a>
+          <span class="vv-ticker-sep" aria-hidden="true">✦</span>
+        </div>
+
+        <div class="vv-ticker-group" aria-hidden="true">
+          <a href="#autoseo" class="vv-ticker-item" tabindex="-1">
+            <span class="vv-ticker-tag">Now Live</span>
+            <span><span class="notranslate">AutoSEO</span> — Daily WordPress SEO Autopilot (€31/mo)</span>
+          </a>
+          <span class="vv-ticker-sep">✦</span>
+          <a href="#cadence" class="vv-ticker-item" tabindex="-1">
+            <span class="vv-ticker-tag vv-ticker-tag--indigo">Now Live</span>
+            <span><span class="notranslate">Cadence</span> v1.0 — LinkedIn Posts in Your Voice (€24.50/mo)</span>
+          </a>
+          <span class="vv-ticker-sep">✦</span>
+          <a href="/autoseo/" class="vv-ticker-item" tabindex="-1">
+            <span>2-min WordPress Setup · 50+ Languages · Cancel Anytime</span>
+          </a>
+          <span class="vv-ticker-sep">✦</span>
+          <a href="/deals/" class="vv-ticker-item" tabindex="-1">
+            <span>Curated Deals, SEO Checkers &amp; Make.com Scenarios</span>
+          </a>
+          <span class="vv-ticker-sep">✦</span>
+        </div>
+      </div>
+    </div>
 
     <section id="cadence" class="section section-cadence reveal-on-scroll" aria-labelledby="cadence-heading">
       <div class="container">
@@ -416,6 +1011,52 @@
                 </a>
                 <a href="/cadence/" class="cadence-secondary-link">
                   Compare AI vs. Cloned Voice →
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="autoseo" class="section section-autoseo reveal-on-scroll" aria-labelledby="autoseo-heading">
+      <div class="container">
+        <div class="cadence-card autoseo-card">
+          <div class="cadence-top-ribbon autoseo-top-ribbon">
+            <span class="cadence-dot autoseo-dot" aria-hidden="true"></span>
+            <span>AutoSEO Is Live · Automated Daily WordPress Blog Publishing · Month-to-Month via Stripe</span>
+          </div>
+
+          <div class="cadence-grid">
+            <div>
+              <span class="cadence-kicker autoseo-kicker">NOW LIVE · <span class="notranslate">AUTOSEO</span></span>
+              <h2 id="autoseo-heading" class="cadence-title">
+                <span class="notranslate">AutoSEO</span> — Daily SEO posts published to WordPress on autopilot.
+              </h2>
+              <p class="cadence-lead">
+                Connect your WordPress site in about two minutes with a revocable Application Password. <span class="notranslate">AutoSEO</span> writes niche-targeted, formatted HTML articles in your brand voice and publishes one fresh post daily (up to 31 per cycle) in 50+ languages.
+              </p>
+              <div class="autoseo-chips" aria-label="AutoSEO highlights">
+                <span class="autoseo-chip"><span aria-hidden="true">⚡</span> ~2-min setup</span>
+                <span class="autoseo-chip"><span aria-hidden="true">🌐</span> 50+ languages</span>
+                <span class="autoseo-chip"><span aria-hidden="true">🔒</span> WordPress native</span>
+              </div>
+            </div>
+
+            <div class="cadence-offer autoseo-offer">
+              <div>
+                <span class="cadence-price-main autoseo-price-main">€31/mo</span>
+                <span class="cadence-price-sub">Month-to-month · Self-serve cancellation in Stripe</span>
+              </div>
+              <div class="cadence-offer-actions">
+                <a href="https://buy.stripe.com/00w14n1Jn3A79RpbSS9EI0K" class="btn btn-autoseo">
+                  Start AutoSEO — €31/mo <span aria-hidden="true">→</span>
+                </a>
+                <a href="/autoseo/" class="cadence-secondary-link">
+                  See How It Works &amp; FAQ →
+                </a>
+                <a href="https://billing.stripe.com/p/login/bJecN587L8Ur3t19KK9EI00" target="_blank" rel="noopener noreferrer" class="autoseo-billing-link">
+                  Already subscribed? Manage billing
                 </a>
               </div>
             </div>
@@ -549,6 +1190,8 @@
       </div>
       <div class="footer-links">
         <a href="https://cadence.vibevaultco.com" class="footer-link-btn">Cadence App</a>
+        <a href="/autoseo/" class="footer-link-btn">AutoSEO</a>
+        <a href="https://billing.stripe.com/p/login/bJecN587L8Ur3t19KK9EI00" target="_blank" rel="noopener noreferrer" class="footer-link-btn">Manage Billing</a>
         <a href="/deals/" class="footer-link-btn">Best Digital Deals</a>
         <a href="/privacy.html" class="footer-link-btn">Privacy Policy</a>
         <button type="button" class="footer-link-btn" id="open-privacy-btn">GDPR Notice</button>
@@ -556,6 +1199,8 @@
       </div>
     </div>
   </footer>
+
+  <button type="button" id="vv-back-top" aria-label="Back to top">↑</button>
 
   <div id="gdpr-banner-root"></div>
   <div id="privacy-modal-root"></div>
@@ -586,6 +1231,166 @@
         }
       }
     });
+
+    /* Lightweight, non-blocking VibeVault interactive motion layer */
+    (function () {
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const finePointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+      /* 1. Scroll progress bar & floating Back-to-Top button */
+      const progressBar = document.getElementById("vv-scroll-progress");
+      const backTopBtn = document.getElementById("vv-back-top");
+      let scrollTicking = false;
+
+      function updateScrollUI() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        if (progressBar) {
+          progressBar.style.transform = "scaleX(" + Math.min(1, Math.max(0, scrollTop / maxScroll)).toFixed(4) + ")";
+        }
+        if (backTopBtn) {
+          backTopBtn.classList.toggle("is-visible", scrollTop > 480);
+        }
+        scrollTicking = false;
+      }
+
+      window.addEventListener("scroll", function () {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          window.requestAnimationFrame(updateScrollUI);
+        }
+      }, { passive: true });
+      updateScrollUI();
+
+      if (backTopBtn) {
+        backTopBtn.addEventListener("click", function () {
+          window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+        });
+      }
+
+      /* 2. Cursor-tracking spotlight glow & subtle tactile 3D tilt (desktop only) */
+      const boundCards = new WeakSet();
+      const cardSelector = ".cadence-card, .autoseo-card, .vault-card, .book-item, .pillar-item, .contact-pass";
+
+      function bindCard(el) {
+        if (!el || boundCards.has(el) || !finePointer) return;
+        boundCards.add(el);
+
+        const isBook = el.classList.contains("book-item");
+        const isSmallTilt = el.classList.contains("vault-card");
+        const book3d = isBook ? el.querySelector(".book-3d") : null;
+
+        el.addEventListener("pointermove", function (e) {
+          const rect = el.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const x = (e.clientX - rect.left) / rect.width;
+          const y = (e.clientY - rect.top) / rect.height;
+
+          el.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+          el.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+          el.style.setProperty("--spot-opacity", "1");
+
+          if (reducedMotion) return;
+
+          if (book3d) {
+            const rx = ((0.5 - y) * 18).toFixed(2);
+            const ry = ((x - 0.5) * 20).toFixed(2);
+            book3d.style.transform = "translateY(-8px) rotateX(" + rx + "deg) rotateY(" + ry + "deg)";
+          } else if (isSmallTilt) {
+            const rx = ((0.5 - y) * 3.5).toFixed(2);
+            const ry = ((x - 0.5) * 3.5).toFixed(2);
+            el.style.transform = "perspective(900px) translateY(-4px) rotateX(" + rx + "deg) rotateY(" + ry + "deg)";
+          }
+        });
+
+        el.addEventListener("pointerleave", function () {
+          el.style.setProperty("--spot-opacity", "0");
+          if (book3d) book3d.style.transform = "";
+          if (isSmallTilt) el.style.transform = "";
+        });
+      }
+
+      function bindAllCards(root) {
+        (root || document).querySelectorAll(cardSelector).forEach(bindCard);
+      }
+      bindAllCards(document);
+
+      /* 3. Non-blocking scroll pop-in (keeps opacity: 1 always) */
+      if (!reducedMotion && "IntersectionObserver" in window) {
+        const popObserver = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("vv-pop-in");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll(".cadence-card, .autoseo-card, .about-card, .contact-pass").forEach(function (el) {
+          popObserver.observe(el);
+        });
+      }
+
+      /* 4. Watch dynamic grids populated by main.js (re-bind spotlights + stagger pop-in) */
+      function animateNewGridItems(grid) {
+        const items = grid.querySelectorAll(":scope > *");
+        items.forEach(function (item, index) {
+          bindCard(item);
+          if (!reducedMotion) {
+            item.classList.remove("vv-pop-in");
+            item.style.animationDelay = Math.min(index * 55, 330) + "ms";
+            void item.offsetWidth;
+            item.classList.add("vv-pop-in");
+          }
+        });
+      }
+
+      if ("MutationObserver" in window) {
+        ["vault-grid", "books-grid", "resources-grid"].forEach(function (id) {
+          const grid = document.getElementById(id);
+          if (!grid) return;
+          const observer = new MutationObserver(function () {
+            animateNewGridItems(grid);
+          });
+          observer.observe(grid, { childList: true });
+        });
+      }
+
+      /* 5. Playful sparkle burst when copying the email address */
+      const copyBtn = document.getElementById("contact-copy-btn");
+      if (copyBtn && !reducedMotion) {
+        const colors = ["#2DD4BF", "#6366F1", "#5EEAD4", "#A5B4FC", "#F8FAFC"];
+        copyBtn.addEventListener("click", function () {
+          const rect = copyBtn.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+
+          for (let i = 0; i < 16; i++) {
+            const dot = document.createElement("span");
+            dot.className = "vv-sparkle";
+            dot.style.left = cx + "px";
+            dot.style.top = cy + "px";
+            dot.style.background = colors[i % colors.length];
+            document.body.appendChild(dot);
+
+            const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.35;
+            const dist = 42 + Math.random() * 44;
+            const tx = Math.cos(angle) * dist;
+            const ty = Math.sin(angle) * dist - 14;
+
+            dot.animate(
+              [
+                { transform: "translate(-50%, -50%) scale(1)", opacity: 1 },
+                { transform: "translate(calc(-50% + " + tx.toFixed(1) + "px), calc(-50% + " + ty.toFixed(1) + "px)) scale(0.2)", opacity: 0 }
+              ],
+              { duration: 640 + Math.random() * 200, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
+            ).onfinish = function () {
+              dot.remove();
+            };
+          }
+        });
+      }
+    })();
   </script>
 
   <script type="module" src="/assets/js/main.js?v=11"></script>
