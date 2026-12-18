@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#09090B" />
 
   <title>VibeVault — Practical AI Tools &amp; Automations</title>
-  <meta name="description" content="Practical AI tools, Cadence LinkedIn Ghostwriter, AutoSEO daily WordPress publisher, SEO checkers, and Make.com automations built to save you hours." />
+  <meta name="description" content="Practical AI tools, Cadence LinkedIn Ghostwriter, AutoSEO daily WordPress publisher, Deep SEO Analyzer, and Make.com automations built to save you hours." />
   <link rel="canonical" href="https://vibevaultco.com/" />
   <meta name="robots" content="index, follow" />
 
@@ -19,7 +19,7 @@
   <meta property="og:site_name" content="VibeVault" />
   <meta property="og:url" content="https://vibevaultco.com/" />
   <meta property="og:title" content="VibeVault — Practical AI Tools &amp; Automations" />
-  <meta property="og:description" content="Cadence AI LinkedIn Ghostwriter, AutoSEO daily WordPress publisher, lightweight SEO checkers, and Make.com workflows." />
+  <meta property="og:description" content="Cadence AI LinkedIn Ghostwriter, AutoSEO daily WordPress publisher, free Deep SEO Analyzer, and Make.com workflows." />
   <meta property="og:image" content="https://vibevaultco.com/assets/img/og-logo.jpg" />
   <meta property="og:image:secure_url" content="https://vibevaultco.com/assets/img/og-logo.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -30,7 +30,7 @@
   <!-- X / Twitter Card Preview -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="VibeVault — Practical AI Tools &amp; Automations" />
-  <meta name="twitter:description" content="Cadence AI LinkedIn Ghostwriter, AutoSEO daily WordPress publisher, lightweight SEO checkers, and Make.com workflows." />
+  <meta name="twitter:description" content="Cadence AI LinkedIn Ghostwriter, AutoSEO daily WordPress publisher, free Deep SEO Analyzer, and Make.com workflows." />
   <meta name="twitter:image" content="https://vibevaultco.com/assets/img/og-logo.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -93,7 +93,7 @@
       will-change: transform;
     }
 
-    /* Never hide sections at opacity:0 where links/buttons could be missed */
+    /* Keep sections visible so links/buttons stay clickable */
     .reveal-on-scroll,
     .reveal {
       opacity: 1 !important;
@@ -151,10 +151,11 @@
       transform: translateX(3px);
     }
 
-    /* Diagonal gloss sweep on key CTAs (never distorts wrapped text) */
+    /* Diagonal gloss sweep on key CTAs */
     .btn-primary::before,
     .btn-cadence::before,
-    .btn-autoseo::before {
+    .btn-autoseo::before,
+    .btn-seo-strip::before {
       content: "";
       position: absolute;
       inset: 0;
@@ -162,7 +163,7 @@
         115deg,
         transparent 0%,
         transparent 35%,
-        rgba(255, 255, 255, 0.26) 50%,
+        rgba(255, 255, 255, 0.24) 50%,
         transparent 65%,
         transparent 100%
       );
@@ -172,7 +173,8 @@
     }
     .btn-primary:hover::before,
     .btn-cadence:hover::before,
-    .btn-autoseo:hover::before {
+    .btn-autoseo:hover::before,
+    .btn-seo-strip:hover::before {
       transform: translateX(120%);
     }
 
@@ -388,10 +390,16 @@
       color: #A5B4FC;
       border-color: rgba(129, 140, 248, 0.4);
     }
+    .vv-ticker-tag--sky {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7DD3FC;
+      border-color: rgba(56, 189, 248, 0.38);
+    }
 
     /* Interactive Card Spotlight + Animated Flagship Cards */
     .cadence-card,
     .autoseo-card,
+    .seo-strip-card,
     .vault-card,
     .pillar-item,
     .about-card,
@@ -403,6 +411,7 @@
       --spot-opacity: 0;
     }
     .cadence-card::after,
+    .seo-strip-card::after,
     .vault-card::after,
     .pillar-item::after,
     .contact-pass::after {
@@ -421,6 +430,7 @@
       z-index: 0;
     }
     .cadence-card > *,
+    .seo-strip-card > *,
     .vault-card > *,
     .pillar-item > *,
     .contact-pass > * {
@@ -434,6 +444,7 @@
     }
     .section-autoseo {
       padding-top: 1.25rem !important;
+      padding-bottom: 1.5rem !important;
     }
     .cadence-dot {
       position: relative;
@@ -536,11 +547,111 @@
       text-decoration: underline;
     }
 
+    /* Slim Free Tool Banner: Deep SEO Analyzer */
+    .section-seo-strip {
+      padding-top: 0.25rem !important;
+      padding-bottom: 2.5rem !important;
+    }
+    .seo-strip-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem 1.75rem;
+      padding: 1.35rem 1.6rem;
+      border-radius: var(--radius-lg, 20px);
+      background:
+        radial-gradient(460px 200px at 0% 50%, rgba(56, 189, 248, 0.13), transparent 65%),
+        radial-gradient(380px 180px at 100% 50%, rgba(99, 102, 241, 0.12), transparent 65%),
+        rgba(20, 20, 25, 0.94);
+      border: 1px solid rgba(56, 189, 248, 0.30);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.36);
+      transition: border-color 0.22s ease, box-shadow 0.26s ease, transform 0.24s ease;
+    }
+    .seo-strip-card:hover {
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.44), 0 0 28px -8px rgba(56, 189, 248, 0.26);
+      transform: translateY(-2px);
+    }
+    .seo-strip-main {
+      flex: 1 1 360px;
+      min-width: 0;
+    }
+    .seo-strip-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.45rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #38BDF8;
+    }
+    .seo-strip-title {
+      margin: 0 0 0.3rem;
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: clamp(1.18rem, 2.2vw, 1.45rem);
+      font-weight: 700;
+      color: #F8FAFC;
+      line-height: 1.2;
+    }
+    .seo-strip-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #CBD5E1;
+      max-width: 650px;
+    }
+    .seo-strip-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.75rem;
+    }
+    .seo-strip-chip {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #E0F2FE;
+      padding: 0.22rem 0.62rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.11);
+      border: 1px solid rgba(56, 189, 248, 0.26);
+    }
+    .seo-strip-action {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.35rem;
+    }
+    .btn-seo-strip {
+      background: rgba(56, 189, 248, 0.14);
+      color: #E0F2FE;
+      border: 1px solid rgba(56, 189, 248, 0.48);
+      border-radius: 999px;
+      padding: 0.78rem 1.35rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      box-shadow: 0 8px 22px rgba(56, 189, 248, 0.16);
+    }
+    .btn-seo-strip:hover {
+      background: rgba(56, 189, 248, 0.24);
+      border-color: #7DD3FC;
+      color: #FFFFFF;
+    }
+    .seo-strip-note {
+      font-size: 0.73rem;
+      color: #94A3B8;
+    }
+
     /* Prevent long translated text or buttons from widening grid columns on mobile */
     .cadence-card,
     .cadence-grid,
     .cadence-grid > *,
     .cadence-offer,
+    .seo-strip-card,
     .vault-card,
     .about-card,
     .contact-pass {
@@ -551,6 +662,8 @@
     .cadence-card p,
     .cadence-card h2,
     .cadence-card span,
+    .seo-strip-card p,
+    .seo-strip-card h2,
     .vault-card p,
     .vault-card h3 {
       overflow-wrap: break-word;
@@ -653,7 +766,7 @@
       will-change: transform, opacity;
     }
 
-    /* Non-blocking pop-in animation (always keeps opacity: 1) */
+    /* Non-blocking pop-in animation */
     .vv-pop-in {
       animation: vvCardPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
@@ -729,9 +842,21 @@
     @media (max-width: 640px) {
       .cadence-offer .btn,
       .hero-actions .btn,
-      .contact-actions .btn {
+      .contact-actions .btn,
+      .seo-strip-action .btn {
         width: 100%;
         padding: 0.85rem 1.15rem;
+      }
+      .seo-strip-card {
+        padding: 1.15rem;
+        gap: 1rem;
+      }
+      .seo-strip-action {
+        width: 100%;
+        align-items: stretch;
+      }
+      .seo-strip-note {
+        text-align: center;
       }
       .vv-orb {
         opacity: 0.22;
@@ -790,6 +915,8 @@
       .btn-primary::before,
       .btn-cadence::before,
       .btn-autoseo::before,
+      .btn-seo-strip::before,
+      .seo-strip-card,
       .vault-card,
       .pillar-item {
         transition: none !important;
@@ -814,6 +941,7 @@
       <nav class="main-nav" aria-label="Primary Navigation">
         <a href="#cadence" class="notranslate">Cadence</a>
         <a href="#autoseo" class="notranslate">AutoSEO</a>
+        <a href="/seo-checker/">SEO Analyzer</a>
         <a href="#vault">The Vault</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
@@ -830,6 +958,7 @@
     <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile Navigation" hidden>
       <a href="#cadence" class="notranslate">Cadence</a>
       <a href="#autoseo" class="notranslate">AutoSEO</a>
+      <a href="/seo-checker/">SEO Analyzer</a>
       <a href="#vault">The Vault</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
@@ -848,7 +977,7 @@
           Practical AI tools and automations built to save you hours, not add another dashboard.
         </h1>
         <p class="hero-subtitle">
-          Welcome to <span class="notranslate">VibeVault</span>. Everything here started as a workflow I needed myself—from <span class="notranslate">Cadence</span> and <span class="notranslate">AutoSEO</span> to quick SEO checkers and Make.com scenarios. Browse the vault, grab what fits your stack, and get back to the work that actually matters.
+          Welcome to <span class="notranslate">VibeVault</span>. Everything here started as a workflow I needed myself—from <span class="notranslate">Cadence</span> and <span class="notranslate">AutoSEO</span> to the free <span class="notranslate">Deep SEO Analyzer</span> and Make.com scenarios. Browse the vault, grab what fits your stack, and get back to the work that actually matters.
         </p>
 
         <div class="hero-live-strip" aria-label="Live apps">
@@ -887,12 +1016,13 @@
             <span><span class="notranslate">Cadence</span> v1.0 — LinkedIn Posts in Your Voice (€24.50/mo)</span>
           </a>
           <span class="vv-ticker-sep" aria-hidden="true">✦</span>
-          <a href="/autoseo/" class="vv-ticker-item">
-            <span>2-min WordPress Setup · 50+ Languages · Cancel Anytime</span>
+          <a href="/seo-checker/" class="vv-ticker-item">
+            <span class="vv-ticker-tag vv-ticker-tag--sky">Free Tool</span>
+            <span><span class="notranslate">Deep SEO Analyzer</span> — Core Web Vitals, Schema &amp; AI Crawlers</span>
           </a>
           <span class="vv-ticker-sep" aria-hidden="true">✦</span>
           <a href="#vault" class="vv-ticker-item">
-            <span>Lightweight SEO Checkers &amp; Make.com Automations</span>
+            <span>Make.com Automations &amp; Zero-Bloat Vault Tools</span>
           </a>
           <span class="vv-ticker-sep" aria-hidden="true">✦</span>
         </div>
@@ -908,12 +1038,13 @@
             <span><span class="notranslate">Cadence</span> v1.0 — LinkedIn Posts in Your Voice (€24.50/mo)</span>
           </a>
           <span class="vv-ticker-sep">✦</span>
-          <a href="/autoseo/" class="vv-ticker-item" tabindex="-1">
-            <span>2-min WordPress Setup · 50+ Languages · Cancel Anytime</span>
+          <a href="/seo-checker/" class="vv-ticker-item" tabindex="-1">
+            <span class="vv-ticker-tag vv-ticker-tag--sky">Free Tool</span>
+            <span><span class="notranslate">Deep SEO Analyzer</span> — Core Web Vitals, Schema &amp; AI Crawlers</span>
           </a>
           <span class="vv-ticker-sep">✦</span>
           <a href="#vault" class="vv-ticker-item" tabindex="-1">
-            <span>Lightweight SEO Checkers &amp; Make.com Automations</span>
+            <span>Make.com Automations &amp; Zero-Bloat Vault Tools</span>
           </a>
           <span class="vv-ticker-sep">✦</span>
         </div>
@@ -1004,11 +1135,40 @@
       </div>
     </section>
 
+    <!-- Slim Lead-Magnet Banner: Deep SEO Analyzer -->
+    <section id="seo-analyzer" class="section section-seo-strip reveal-on-scroll" aria-labelledby="seo-strip-heading">
+      <div class="container">
+        <div class="seo-strip-card">
+          <div class="seo-strip-main">
+            <span class="seo-strip-eyebrow">FREE TOOL · NO SIGNUP</span>
+            <h2 id="seo-strip-heading" class="seo-strip-title">
+              <span class="notranslate">Deep SEO Analyzer</span>
+            </h2>
+            <p class="seo-strip-desc">
+              Audit Core Web Vitals (LCP, INP, CLS), Lighthouse SEO checks, JSON-LD schema, Open Graph previews, and AI crawler rules directly in your browser.
+            </p>
+            <div class="seo-strip-chips" aria-label="Analyzer highlights">
+              <span class="seo-strip-chip">35+ HTML &amp; CWV Checks</span>
+              <span class="seo-strip-chip">10 AI Crawlers / robots.txt</span>
+              <span class="seo-strip-chip">JSON / CSV / Fix Prompt</span>
+            </div>
+          </div>
+
+          <div class="seo-strip-action">
+            <a href="/seo-checker/" class="btn btn-seo-strip">
+              Run Free Audit <span aria-hidden="true">→</span>
+            </a>
+            <span class="seo-strip-note">Live URL or Paste HTML mode</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="vault" class="section reveal-on-scroll" aria-labelledby="vault-heading">
       <div class="container">
         <div class="section-header">
           <span class="section-kicker">The Vault</span>
-          <h2 id="vault-heading" class="section-title">AI Tools, SEO Checkers &amp; Automations</h2>
+          <h2 id="vault-heading" class="section-title">AI Tools, SEO Analyzer &amp; Automations</h2>
           <p class="section-lead">
             Lightweight, zero-bloat tools you can open in seconds—filter by category below.
           </p>
@@ -1032,7 +1192,7 @@
             <span class="section-kicker">About <span class="notranslate">VibeVault</span></span>
             <h2 id="about-heading" class="section-title">Built for speed, clarity, and real output.</h2>
             <p class="about-body">
-              <strong class="notranslate">VibeVault</strong> is an independent digital workshop based in Bulgaria. Every AI app, SEO checker, and Make.com automation here was created to solve a real bottleneck—cutting repetitive work, speeding up content workflows, and keeping your stack lean without subscriptions you forget to cancel.
+              <strong class="notranslate">VibeVault</strong> is an independent digital workshop based in Bulgaria. Every AI app, SEO utility, and Make.com automation here was created to solve a real bottleneck—cutting repetitive work, speeding up content workflows, and keeping your stack lean without subscriptions you forget to cancel.
             </p>
           </div>
 
@@ -1103,6 +1263,7 @@
       <div class="footer-links">
         <a href="https://cadence.vibevaultco.com" class="footer-link-btn">Cadence App</a>
         <a href="/autoseo/" class="footer-link-btn">AutoSEO</a>
+        <a href="/seo-checker/" class="footer-link-btn">SEO Analyzer</a>
         <a href="https://billing.stripe.com/p/login/bJecN587L8Ur3t19KK9EI00" target="_blank" rel="noopener noreferrer" class="footer-link-btn">Manage Billing</a>
         <a href="/deals/" class="footer-link-btn">Deals &amp; Archive</a>
         <a href="/privacy.html" class="footer-link-btn">Privacy Policy</a>
@@ -1121,7 +1282,7 @@
     try { localStorage.removeItem("vv_lang"); } catch {}
     window.__VIBEVAULT_LANG__ = "en";
 
-    /* Reliable same-page anchor & mobile nav handler so links never get blocked */
+    /* Reliable same-page anchor & mobile nav handler */
     document.addEventListener("click", function (event) {
       const link = event.target.closest("a[href]");
       if (!link) return;
@@ -1182,7 +1343,7 @@
 
       /* 2. Cursor-tracking spotlight glow & subtle tactile tilt (desktop only) */
       const boundCards = new WeakSet();
-      const cardSelector = ".cadence-card, .autoseo-card, .vault-card, .pillar-item, .contact-pass";
+      const cardSelector = ".cadence-card, .autoseo-card, .seo-strip-card, .vault-card, .pillar-item, .contact-pass";
 
       function bindCard(el) {
         if (!el || boundCards.has(el) || !finePointer) return;
@@ -1218,7 +1379,7 @@
       }
       bindAllCards(document);
 
-      /* 3. Non-blocking scroll pop-in (keeps opacity: 1 always) */
+      /* 3. Non-blocking scroll pop-in */
       if (!reducedMotion && "IntersectionObserver" in window) {
         const popObserver = new IntersectionObserver(function (entries, observer) {
           entries.forEach(function (entry) {
@@ -1229,7 +1390,7 @@
           });
         }, { threshold: 0.12 });
 
-        document.querySelectorAll(".cadence-card, .autoseo-card, .about-card, .contact-pass").forEach(function (el) {
+        document.querySelectorAll(".cadence-card, .autoseo-card, .seo-strip-card, .about-card, .contact-pass").forEach(function (el) {
           popObserver.observe(el);
         });
       }
