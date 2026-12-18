@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#09090B" />
 
-  <title>VibeVault — Practical AI Tools, Automations &amp; Digital Guides</title>
-  <meta name="description" content="Practical AI tools, Cadence LinkedIn Ghostwriter, AutoSEO daily WordPress publisher, SEO checkers, Make.com automations, and digital guides built to save you hours." />
+  <title>VibeVault — Practical AI Tools &amp; Automations</title>
+  <meta name="description" content="Practical AI tools, Cadence LinkedIn Ghostwriter, AutoSEO daily WordPress publisher, SEO checkers, and Make.com automations built to save you hours." />
   <link rel="canonical" href="https://vibevaultco.com/" />
   <meta name="robots" content="index, follow" />
 
@@ -18,19 +18,19 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="VibeVault" />
   <meta property="og:url" content="https://vibevaultco.com/" />
-  <meta property="og:title" content="VibeVault — Practical AI Tools, Automations &amp; Digital Guides" />
-  <meta property="og:description" content="Browse Cadence AI LinkedIn Ghostwriter, AutoSEO daily WordPress publisher, SEO checkers, Make.com workflows, digital books, and curated deals." />
+  <meta property="og:title" content="VibeVault — Practical AI Tools &amp; Automations" />
+  <meta property="og:description" content="Cadence AI LinkedIn Ghostwriter, AutoSEO daily WordPress publisher, lightweight SEO checkers, and Make.com workflows." />
   <meta property="og:image" content="https://vibevaultco.com/assets/img/og-logo.jpg" />
   <meta property="og:image:secure_url" content="https://vibevaultco.com/assets/img/og-logo.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="675" />
-  <meta property="og:image:alt" content="VibeVault — Practical AI Tools, Automations & Digital Guides" />
+  <meta property="og:image:alt" content="VibeVault — Practical AI Tools & Automations" />
 
   <!-- X / Twitter Card Preview -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="VibeVault — Practical AI Tools, Automations &amp; Digital Guides" />
-  <meta name="twitter:description" content="Browse Cadence AI LinkedIn Ghostwriter, AutoSEO daily WordPress publisher, SEO checkers, Make.com workflows, digital books, and curated deals." />
+  <meta name="twitter:title" content="VibeVault — Practical AI Tools &amp; Automations" />
+  <meta name="twitter:description" content="Cadence AI LinkedIn Ghostwriter, AutoSEO daily WordPress publisher, lightweight SEO checkers, and Make.com workflows." />
   <meta name="twitter:image" content="https://vibevaultco.com/assets/img/og-logo.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -51,6 +51,12 @@
 
     section[id] {
       scroll-margin-top: 84px;
+    }
+
+    /* Strictly keep hidden legacy mount nodes invisible even if styles.css sets display:grid */
+    #vv-legacy-mounts,
+    #vv-legacy-mounts > * {
+      display: none !important;
     }
 
     /* Inline SVG Logo Styling */
@@ -108,21 +114,6 @@
     .section-header .section-lead {
       margin: 0 !important;
       max-width: 100%;
-    }
-    .section-header-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 1.25rem;
-      margin-bottom: 2rem;
-    }
-    .section-header-row > div {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.75rem;
-      max-width: 740px;
     }
 
     /* Clean, undistorted buttons that wrap gracefully in longer languages (BG, DE, ES) */
@@ -399,7 +390,6 @@
     .cadence-card,
     .autoseo-card,
     .vault-card,
-    .book-item,
     .pillar-item,
     .about-card,
     .contact-pass {
@@ -411,7 +401,6 @@
     }
     .cadence-card::after,
     .vault-card::after,
-    .book-item::after,
     .pillar-item::after,
     .contact-pass::after {
       content: "";
@@ -430,7 +419,6 @@
     }
     .cadence-card > *,
     .vault-card > *,
-    .book-item > *,
     .pillar-item > *,
     .contact-pass > * {
       position: relative;
@@ -551,7 +539,6 @@
     .cadence-grid > *,
     .cadence-offer,
     .vault-card,
-    .book-item,
     .about-card,
     .contact-pass {
       min-width: 0;
@@ -597,112 +584,6 @@
       border-color: rgba(45, 212, 191, 0.38);
       transform: translateY(-4px);
       box-shadow: 0 14px 30px rgba(0, 0, 0, 0.32);
-    }
-
-    /* Fix 3D book card layout so book cover and text never collide + tactile shelf hover */
-    .books-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1.65rem;
-      align-items: stretch;
-    }
-    .book-item {
-      display: flex !important;
-      flex-direction: column !important;
-      justify-content: space-between !important;
-      gap: 1.25rem;
-      padding: 1.4rem;
-      border-radius: var(--radius-lg);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      min-width: 0;
-      transition: border-color 0.22s ease, box-shadow 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .book-item:hover {
-      border-color: rgba(99, 102, 241, 0.42);
-      box-shadow: 0 22px 42px rgba(0, 0, 0, 0.44);
-      transform: translateY(-4px);
-    }
-    .book-stage {
-      display: flex !important;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      padding: 0.75rem 0;
-      flex-shrink: 0;
-      perspective: 800px;
-    }
-    .book-3d {
-      position: relative;
-      width: 150px;
-      height: 205px;
-      border-radius: 6px 12px 12px 6px;
-      overflow: hidden;
-      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.5);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
-      will-change: transform;
-    }
-    .book-3d::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(125deg, rgba(255, 255, 255, 0.22) 0%, transparent 45%);
-      opacity: 0;
-      transition: opacity 0.28s ease;
-      pointer-events: none;
-      z-index: 3;
-    }
-    .book-item:hover .book-3d {
-      box-shadow: 0 26px 46px rgba(0, 0, 0, 0.6);
-    }
-    .book-item:hover .book-3d::after {
-      opacity: 1;
-    }
-    .book-cover {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      width: 100%;
-      height: 100%;
-      padding: 1rem;
-      color: #F8FAFC;
-    }
-    .book-cover-badge {
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      opacity: 0.9;
-    }
-    .book-cover-title {
-      margin: 0;
-      font-size: 1.05rem;
-      line-height: 1.2;
-      color: #F8FAFC;
-      overflow-wrap: anywhere;
-    }
-    .book-cover-brand {
-      font-size: 0.74rem;
-      opacity: 0.8;
-    }
-    .book-spine,
-    .book-pages {
-      display: none;
-    }
-    .book-meta {
-      display: flex !important;
-      flex-direction: column !important;
-      justify-content: space-between;
-      flex: 1 1 auto;
-      gap: 0.75rem;
-      min-width: 0;
-    }
-    .book-meta .card-title,
-    .book-meta .card-desc {
-      margin: 0;
-      overflow-wrap: anywhere;
     }
 
     /* Filter Pills with snappy micro-spring */
@@ -926,9 +807,7 @@
       .btn-primary::before,
       .btn-cadence::before,
       .btn-autoseo::before,
-      .book-3d,
       .vault-card,
-      .book-item,
       .pillar-item {
         transition: none !important;
       }
@@ -953,8 +832,6 @@
         <a href="#cadence" class="notranslate">Cadence</a>
         <a href="#autoseo" class="notranslate">AutoSEO</a>
         <a href="#vault">The Vault</a>
-        <a href="#books">Digital Books</a>
-        <a href="/deals/">Best Digital Deals</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -971,8 +848,6 @@
       <a href="#cadence" class="notranslate">Cadence</a>
       <a href="#autoseo" class="notranslate">AutoSEO</a>
       <a href="#vault">The Vault</a>
-      <a href="#books">Digital Books</a>
-      <a href="/deals/">Best Digital Deals</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -985,12 +860,12 @@
       <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
 
       <div class="container hero-content">
-        <span class="eyebrow">Tools, Automations &amp; Guides</span>
+        <span class="eyebrow">AI Tools &amp; Automations</span>
         <h1 class="hero-title">
           Practical AI tools and automations built to save you hours, not add another dashboard.
         </h1>
         <p class="hero-subtitle">
-          Welcome to <span class="notranslate">VibeVault</span>. Everything here started as a workflow I needed myself—from <span class="notranslate">Cadence</span> and <span class="notranslate">AutoSEO</span> to quick SEO checkers, Make.com scenarios, and straightforward digital guides. Browse the vault, grab what fits your stack, and get back to the work that actually matters.
+          Welcome to <span class="notranslate">VibeVault</span>. Everything here started as a workflow I needed myself—from <span class="notranslate">Cadence</span> and <span class="notranslate">AutoSEO</span> to quick SEO checkers and Make.com scenarios. Browse the vault, grab what fits your stack, and get back to the work that actually matters.
         </p>
 
         <div class="hero-live-strip" aria-label="Live apps">
@@ -1006,7 +881,7 @@
 
         <div class="hero-actions">
           <a href="#vault" class="btn btn-primary">Explore the Vault</a>
-          <a href="#books" class="btn btn-glass">Browse Digital Books</a>
+          <a href="#cadence" class="btn btn-glass">See Live Apps</a>
         </div>
         <a href="#cadence" class="scroll-cue">
           <span class="scroll-mouse" aria-hidden="true"><span class="scroll-wheel"></span></span>
@@ -1033,8 +908,8 @@
             <span>2-min WordPress Setup · 50+ Languages · Cancel Anytime</span>
           </a>
           <span class="vv-ticker-sep" aria-hidden="true">✦</span>
-          <a href="/deals/" class="vv-ticker-item">
-            <span>Curated Deals, SEO Checkers &amp; Make.com Scenarios</span>
+          <a href="#vault" class="vv-ticker-item">
+            <span>Lightweight SEO Checkers &amp; Make.com Automations</span>
           </a>
           <span class="vv-ticker-sep" aria-hidden="true">✦</span>
         </div>
@@ -1054,8 +929,8 @@
             <span>2-min WordPress Setup · 50+ Languages · Cancel Anytime</span>
           </a>
           <span class="vv-ticker-sep">✦</span>
-          <a href="/deals/" class="vv-ticker-item" tabindex="-1">
-            <span>Curated Deals, SEO Checkers &amp; Make.com Scenarios</span>
+          <a href="#vault" class="vv-ticker-item" tabindex="-1">
+            <span>Lightweight SEO Checkers &amp; Make.com Automations</span>
           </a>
           <span class="vv-ticker-sep">✦</span>
         </div>
@@ -1167,39 +1042,6 @@
       </div>
     </section>
 
-    <section id="books" class="section reveal-on-scroll" aria-labelledby="books-heading">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-kicker kicker-mint">Digital Library</span>
-          <h2 id="books-heading" class="section-title">Featured Digital Books</h2>
-          <p class="section-lead">
-            Actionable guides for online business, niche research, and traffic growth—instant digital delivery via Stripe.
-          </p>
-        </div>
-
-        <div id="books-grid" class="books-grid" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <section id="resources" class="section reveal-on-scroll" aria-labelledby="resources-heading">
-      <div class="container">
-        <div class="section-header-row">
-          <div>
-            <span class="section-kicker kicker-mint">Curated Catalog</span>
-            <h2 id="resources-heading" class="section-title">Best Digital Deals &amp; More Books</h2>
-            <p class="section-lead">
-              Explore our full hosting deals, favorite WordPress plugins, free meal plans, self-help books, and Amazon KDP collection right inside <span class="notranslate">VibeVault</span>.
-            </p>
-          </div>
-          <a href="/deals/" class="btn btn-glass btn-sm">
-            Open Best Digital Deals <span aria-hidden="true">→</span>
-          </a>
-        </div>
-
-        <div id="resources-grid" class="resources-grid" aria-live="polite"></div>
-      </div>
-    </section>
-
     <section id="about" class="section reveal-on-scroll" aria-labelledby="about-heading">
       <div class="container">
         <div class="about-card">
@@ -1207,7 +1049,7 @@
             <span class="section-kicker">About <span class="notranslate">VibeVault</span></span>
             <h2 id="about-heading" class="section-title">Built for speed, clarity, and real output.</h2>
             <p class="about-body">
-              <strong class="notranslate">VibeVault</strong> is an independent digital workshop based in Bulgaria. Every tool, Make.com automation, and guide here was created to solve a real bottleneck—cutting repetitive SEO checks, speeding up content workflows, and keeping your stack lean without subscriptions you forget to cancel.
+              <strong class="notranslate">VibeVault</strong> is an independent digital workshop based in Bulgaria. Every AI app, SEO checker, and Make.com automation here was created to solve a real bottleneck—cutting repetitive work, speeding up content workflows, and keeping your stack lean without subscriptions you forget to cancel.
             </p>
           </div>
 
@@ -1218,7 +1060,7 @@
             </div>
             <div class="pillar-item">
               <span class="pillar-label">Practical First</span>
-              <p>Battle-tested workflows and clear guides you can apply the same day.</p>
+              <p>Battle-tested workflows and lean automations you can put to work the same day.</p>
             </div>
             <div class="pillar-item">
               <span class="pillar-label">Global &amp; Private</span>
@@ -1235,7 +1077,7 @@
           <span class="section-kicker">Direct Line</span>
           <h2 id="contact-heading" class="section-title">Get in Touch</h2>
           <p class="section-lead">
-            Questions about a tool, custom Make.com automation, or digital book? Reach out directly—no contact forms or third-party trackers.
+            Questions about <span class="notranslate">Cadence</span>, <span class="notranslate">AutoSEO</span>, or a custom Make.com automation? Reach out directly—no contact forms or third-party trackers.
           </p>
         </div>
 
@@ -1251,6 +1093,12 @@
         </div>
       </div>
     </section>
+
+    <!-- Hidden legacy mount nodes so main.js?v=11 will not throw errors if it writes to them without a null check -->
+    <div id="vv-legacy-mounts" hidden aria-hidden="true">
+      <div id="books-grid"></div>
+      <div id="resources-grid"></div>
+    </div>
   </main>
 
   <footer class="site-footer" role="contentinfo">
@@ -1273,7 +1121,7 @@
         <a href="https://cadence.vibevaultco.com" class="footer-link-btn">Cadence App</a>
         <a href="/autoseo/" class="footer-link-btn">AutoSEO</a>
         <a href="https://billing.stripe.com/p/login/bJecN587L8Ur3t19KK9EI00" target="_blank" rel="noopener noreferrer" class="footer-link-btn">Manage Billing</a>
-        <a href="/deals/" class="footer-link-btn">Best Digital Deals</a>
+        <a href="/deals/" class="footer-link-btn">Deals &amp; Archive</a>
         <a href="/privacy.html" class="footer-link-btn">Privacy Policy</a>
         <button type="button" class="footer-link-btn" id="open-privacy-btn">GDPR Notice</button>
         <button type="button" class="footer-link-btn" id="open-consent-btn">Cookie Preferences</button>
@@ -1349,17 +1197,15 @@
         });
       }
 
-      /* 2. Cursor-tracking spotlight glow & subtle tactile 3D tilt (desktop only) */
+      /* 2. Cursor-tracking spotlight glow & subtle tactile tilt (desktop only) */
       const boundCards = new WeakSet();
-      const cardSelector = ".cadence-card, .autoseo-card, .vault-card, .book-item, .pillar-item, .contact-pass";
+      const cardSelector = ".cadence-card, .autoseo-card, .vault-card, .pillar-item, .contact-pass";
 
       function bindCard(el) {
         if (!el || boundCards.has(el) || !finePointer) return;
         boundCards.add(el);
 
-        const isBook = el.classList.contains("book-item");
         const isSmallTilt = el.classList.contains("vault-card");
-        const book3d = isBook ? el.querySelector(".book-3d") : null;
 
         el.addEventListener("pointermove", function (e) {
           const rect = el.getBoundingClientRect();
@@ -1371,22 +1217,15 @@
           el.style.setProperty("--my", (y * 100).toFixed(1) + "%");
           el.style.setProperty("--spot-opacity", "1");
 
-          if (reducedMotion) return;
+          if (reducedMotion || !isSmallTilt) return;
 
-          if (book3d) {
-            const rx = ((0.5 - y) * 18).toFixed(2);
-            const ry = ((x - 0.5) * 20).toFixed(2);
-            book3d.style.transform = "translateY(-8px) rotateX(" + rx + "deg) rotateY(" + ry + "deg)";
-          } else if (isSmallTilt) {
-            const rx = ((0.5 - y) * 3.5).toFixed(2);
-            const ry = ((x - 0.5) * 3.5).toFixed(2);
-            el.style.transform = "perspective(900px) translateY(-4px) rotateX(" + rx + "deg) rotateY(" + ry + "deg)";
-          }
+          const rx = ((0.5 - y) * 3.5).toFixed(2);
+          const ry = ((x - 0.5) * 3.5).toFixed(2);
+          el.style.transform = "perspective(900px) translateY(-4px) rotateX(" + rx + "deg) rotateY(" + ry + "deg)";
         });
 
         el.addEventListener("pointerleave", function () {
           el.style.setProperty("--spot-opacity", "0");
-          if (book3d) book3d.style.transform = "";
           if (isSmallTilt) el.style.transform = "";
         });
       }
@@ -1412,29 +1251,22 @@
         });
       }
 
-      /* 4. Watch dynamic grids populated by main.js (re-bind spotlights + stagger pop-in) */
-      function animateNewGridItems(grid) {
-        const items = grid.querySelectorAll(":scope > *");
-        items.forEach(function (item, index) {
-          bindCard(item);
-          if (!reducedMotion) {
-            item.classList.remove("vv-pop-in");
-            item.style.animationDelay = Math.min(index * 55, 330) + "ms";
-            void item.offsetWidth;
-            item.classList.add("vv-pop-in");
-          }
-        });
-      }
-
-      if ("MutationObserver" in window) {
-        ["vault-grid", "books-grid", "resources-grid"].forEach(function (id) {
-          const grid = document.getElementById(id);
-          if (!grid) return;
-          const observer = new MutationObserver(function () {
-            animateNewGridItems(grid);
+      /* 4. Watch Vault grid populated by main.js (re-bind spotlights + stagger pop-in) */
+      const vaultGrid = document.getElementById("vault-grid");
+      if (vaultGrid && "MutationObserver" in window) {
+        const observer = new MutationObserver(function () {
+          const items = vaultGrid.querySelectorAll(":scope > *");
+          items.forEach(function (item, index) {
+            bindCard(item);
+            if (!reducedMotion) {
+              item.classList.remove("vv-pop-in");
+              item.style.animationDelay = Math.min(index * 55, 330) + "ms";
+              void item.offsetWidth;
+              item.classList.add("vv-pop-in");
+            }
           });
-          observer.observe(grid, { childList: true });
         });
+        observer.observe(vaultGrid, { childList: true });
       }
 
       /* 5. Playful sparkle burst when copying the email address */
