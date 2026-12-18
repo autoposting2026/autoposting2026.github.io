@@ -128,7 +128,7 @@ const CARD_TR = {
       price: "Виж цени",
       cta: "Отвори AI Hub"
     },
-    "seo-checker": {
+    "Deep SEO Analyzer": {
       badge: "SEO инструмент",
       title: "Бърз SEO анализатор",
       description: "Мигновена проверка на заглавия, мета тагове, структура и технически SEO сигнали директно в браузъра.",
