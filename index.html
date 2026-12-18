@@ -323,21 +323,24 @@
       background: linear-gradient(270deg, #09090B 0%, transparent 100%);
     }
     .vv-ticker-track {
-      display: flex;
-      flex-wrap: nowrap;
-      width: max-content;
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      width: max-content !important;
       will-change: transform;
       backface-visibility: hidden;
-      animation: vvMarqueeLeftToRight 24s linear infinite;
+      animation-name: vvMarqueeLeftToRight !important;
+      animation-duration: 24s !important;
+      animation-timing-function: linear !important;
+      animation-iteration-count: infinite !important;
+      animation-play-state: running !important;
     }
     @media (hover: hover) and (pointer: fine) {
-      .vv-ticker:hover .vv-ticker-track,
-      .vv-ticker:focus-within .vv-ticker-track {
-        animation-play-state: paused;
+      .vv-ticker:hover .vv-ticker-track {
+        animation-play-state: paused !important;
       }
     }
     .vv-ticker:active .vv-ticker-track {
-      animation-play-state: paused;
+      animation-play-state: paused !important;
     }
     .vv-ticker-group {
       display: flex;
@@ -751,7 +754,7 @@
         width: 18px;
       }
       .vv-ticker-track {
-        animation-duration: 22s;
+        animation-duration: 22s !important;
       }
       .vv-ticker-group {
         gap: 1.35rem;
@@ -774,28 +777,8 @@
       }
     }
 
-    /* Respect accessibility motion settings */
+    /* Respect accessibility motion settings on decorative effects */
     @media (prefers-reduced-motion: reduce) {
-      .vv-ticker {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-      }
-      .vv-ticker::-webkit-scrollbar {
-        display: none;
-      }
-      .vv-ticker::before,
-      .vv-ticker::after {
-        display: none;
-      }
-      .vv-ticker-group[aria-hidden="true"] {
-        display: none;
-      }
-      .vv-ticker-group {
-        padding-left: 1rem;
-        padding-right: 1rem;
-      }
-      .vv-ticker-track,
       .vv-orb,
       .vv-ping-dot::after,
       .cadence-dot::after,
